@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bachao</string>
+    <string name="title_activity_main">Bachao</string>
+    <string name="package_name">com.noorullah.bachao</string>
+    <string name="custom_url_scheme">com.noorullah.bachao</string>
+</resources>

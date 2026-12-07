@@ -1,0 +1,19 @@
+{
+  "name": "Bachao — Gunah se Hifazat",
+  "short_name": "Bachao",
+  "description": "Gunahon se bachne mein madad: streak, SOS madad, nekiyon ki checklist aur yaad-dihani notifications.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f5c4d",
+  "theme_color": "#0f5c4d",
+  "lang": "ur",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "shortcuts": [
+    {"name": "SOS — abhi madad", "short_name": "SOS", "url": "./#sos", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.noorullah.bachao",
+  "appName": "Bachao",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_bachao", "iconColor": "#0f5c4d" }
+  }
+}

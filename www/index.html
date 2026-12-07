@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c4d">
+<meta name="description" content="Gunahon se bachne mein madad karne wali app — streak, SOS madad, yaad-dihani notifications.">
+<title>Bachao — Gunah se Hifazat</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🌙 <b>Bachao</b><span>Gunah se Hifazat</span></div>
+  <div><a id="apkBtn" class="chip" href="https://github.com/noorullah-ux/bachao/releases/latest/download/Bachao.apk">🤖 Android App</a> <button id="installBtn" class="chip hidden">📲 Install</button></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="card streak">
+      <p class="muted">Aap ki saaf streak</p>
+      <div class="big"><span id="streakDays">0</span><small>din</small></div>
+      <p id="streakHours" class="muted">0 ghante</p>
+      <div class="bar"><div id="goalBar"></div></div>
+      <p class="muted small">Agla target: <b id="goalText">7 din</b> &nbsp;•&nbsp; Sab se lambi: <b id="bestText">0 din</b></p>
+    </div>
+
+    <button id="sosBtn" class="sos">🆘 Dil kar raha hai — abhi madad chahiye</button>
+
+    <div class="card ayat">
+      <p class="arabic" id="ayatAr"></p>
+      <p id="ayatUr"></p>
+      <p class="muted small" id="ayatRef"></p>
+      <button class="link" id="nextAyat">Agla paigham ›</button>
+    </div>
+
+    <div class="card">
+      <h3>Main kyun chhorna chahta hoon 💪</h3>
+      <ul id="reasonList" class="reasons"></ul>
+      <div class="row"><input id="reasonInput" placeholder="Apni wajah likhein (sirf aap dekh sakte hain)"><button id="addReason" class="btn">+</button></div>
+    </div>
+
+    <button id="slipBtn" class="ghost">Mujh se ghalti ho gayi… (streak dobara shuru)</button>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="daily" class="page">
+    <div class="card">
+      <h3>Aaj ki nekiyan ✅</h3>
+      <p class="muted small">Neki gunah ko mita deti hai. Har roz naye sire se.</p>
+      <div id="checklist"></div>
+      <div class="bar"><div id="dailyBar"></div></div>
+      <p class="muted small center" id="dailyText"></p>
+    </div>
+    <div class="card">
+      <h3>Tasbeeh 📿</h3>
+      <p id="tasbeehWord" class="arabic center">سُبْحَانَ ٱللَّٰهِ</p>
+      <button id="tasbeehBtn" class="counter"><span id="tasbeehCount">0</span></button>
+      <div class="row center"><button class="chip" id="tasbeehNext">Agla zikr</button><button class="chip" id="tasbeehReset">Reset</button></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="progress" class="page">
+    <div class="card">
+      <h3>Khwahish kab aati hai? 📊</h3>
+      <p class="muted small">Har baar jab dil kare aur aap bach jayen, yahan likhein. Pattern samajh aayega to bachna aasaan hoga.</p>
+      <div class="stats">
+        <div><b id="statWon">0</b><span>Baar bache</span></div>
+        <div><b id="statSlip">0</b><span>Baar phisle</span></div>
+        <div><b id="statTop">—</b><span>Zyada waqt</span></div>
+      </div>
+      <canvas id="hourChart" height="120"></canvas>
+      <p class="muted small center">Din ke 24 ghante — kis waqt khwahish zyada aati hai</p>
+    </div>
+    <div class="card">
+      <h3>Pichli entries</h3>
+      <ul id="logList" class="log"></ul>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="page">
+    <div class="card">
+      <h3>🔔 Notifications</h3>
+      <p class="muted small">Din bhar yaad-dihani aayegi taake aap mazboot rahein.</p>
+      <button id="notifBtn" class="btn wide">Notifications ON karein</button>
+      <p id="notifStatus" class="muted small center"></p>
+      <label class="lbl">Yaad-dihani ke auqaat</label>
+      <div id="timeList"></div>
+      <div class="row"><input type="time" id="timeInput" value="22:00"><button id="addTime" class="btn">+ Waqt</button></div>
+      <button id="testNotif" class="chip">Test notification bhejein</button>
+      <p class="muted small tip-web">💡 Behtareen natije ke liye app ko <b>Install</b> karein (Chrome menu ⋮ → "Add to Home screen") aur battery saver mein is app ko allow karein.</p>
+    </div>
+    <div class="card">
+      <h3>⚙️ Settings</h3>
+      <label class="lbl">Streak shuru hone ki tareekh</label>
+      <div class="row"><input type="datetime-local" id="startInput"><button id="saveStart" class="btn">Save</button></div>
+      <button id="exportBtn" class="chip">Backup download</button>
+      <label class="chip filelbl">Backup restore<input type="file" id="importFile" accept=".json" hidden></label>
+      <button id="wipeBtn" class="ghost">Sab data mita dein</button>
+      <p class="muted small">🔒 Aap ka sara data sirf aap ke phone mein rehta hai. Kisi server par nahin jata.</p>
+    </div>
+  </section>
+</main>
+
+<!-- SOS OVERLAY -->
+<div id="sos" class="overlay hidden">
+  <div class="sosbox">
+    <button class="close" id="sosClose">✕</button>
+    <div id="sosStep"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<nav class="tabs">
+  <button data-page="home" class="on">🏠<span>Home</span></button>
+  <button data-page="daily">✅<span>Nekiyan</span></button>
+  <button data-page="progress">📊<span>Progress</span></button>
+  <button data-page="settings">🔔<span>Settings</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

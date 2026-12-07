@@ -1,0 +1,57 @@
+name: Android APK banao
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Packages install
+        run: npm ci
+
+      - name: Web files Android mein copy
+        run: npx cap sync android
+
+      - name: APK build
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Bachao.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bachao-APK
+          path: Bachao.apk
+
+      - name: Release (download link)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Bachao v1.0.${{ github.run_number }}
+          make_latest: true
+          files: Bachao.apk
+          body: |
+            🌙 **Bachao — Gunah se Hifazat** (Android)
+
+            📲 Neeche **Bachao.apk** par click kar ke download karein, phir phone mein khol kar Install karein.
+            Agar phone "unknown apps" ka poochhe to Settings mein **Allow from this source** ON kar dein.
