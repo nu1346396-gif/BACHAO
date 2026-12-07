@@ -3,8 +3,8 @@
 Gunahon aur buri aadat se bachne mein madad karne wali **free** app — Android aur website dono.
 
 ## 📲 Download
-- **Android APK:** [Bachao.apk download karein](https://github.com/noorullah-ux/bachao/releases/latest/download/Bachao.apk)
-- **Website (har phone/computer):** https://noorullah-ux.github.io/bachao/
+- **Android APK:** [Bachao.apk download karein](https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Bachao.apk)
+- **Website (har phone/computer):** https://nu1346396-gif.github.io/BACHAO/
 
 APK install karte waqt phone "unknown apps" ka poochhe to **Allow from this source** ON kar dein.
 
