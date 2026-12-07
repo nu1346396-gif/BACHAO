@@ -4,3 +4,7 @@ android/build/
 android/.gradle/
 android/app/src/main/assets/public/
 *.apk
+
+*.pyc
+android/app/src/main/res/raw/v_*.mp3
+www/audio/story-*.mp3

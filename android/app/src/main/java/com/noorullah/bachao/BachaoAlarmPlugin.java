@@ -10,6 +10,7 @@ import android.os.PowerManager;
 import android.provider.Settings;
 
 import com.getcapacitor.JSArray;
+import org.json.JSONArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -31,6 +32,17 @@ public class BachaoAlarmPlugin extends Plugin {
         }
         if (call.hasOption("sound")) e.putBoolean("sound", call.getBoolean("sound", true));
         if (call.hasOption("ongoing")) e.putBoolean("ongoing", call.getBoolean("ongoing", true));
+        if (call.hasOption("voice")) e.putBoolean("voice", call.getBoolean("voice", true));
+        if (call.hasOption("duroodEvery")) e.putInt("duroodEvery", call.getInt("duroodEvery", 0));
+        if (call.hasOption("prayerOn")) e.putBoolean("prayerOn", call.getBoolean("prayerOn", true));
+        if (call.hasOption("asrFactor")) e.putInt("asrFactor", call.getInt("asrFactor", 2));
+        if (call.hasOption("fajrAngle")) e.putString("fajrAngle", String.valueOf(call.getDouble("fajrAngle")));
+        if (call.hasOption("ishaAngle")) e.putString("ishaAngle", String.valueOf(call.getDouble("ishaAngle")));
+        if (call.hasOption("lat") && call.hasOption("lng")) {
+            Double la = call.getDouble("lat"), lo = call.getDouble("lng");
+            if (la != null && lo != null) { e.putString("lat", String.valueOf(la)); e.putString("lng", String.valueOf(lo)); }
+        }
+        JSONArray prayedArr = call.getArray("prayedKeys");
         JSArray times = call.getArray("times");
         if (times != null) e.putString("times", times.toString());
         JSArray msgs = call.getArray("messages");
@@ -38,6 +50,9 @@ public class BachaoAlarmPlugin extends Plugin {
         JSArray morning = call.getArray("morning");
         if (morning != null) e.putString("morning", morning.toString());
         e.apply();
+        if (prayedArr != null) {
+            try { for (int i = 0; i < prayedArr.length(); i++) AlarmScheduler.markPrayed(c, prayedArr.getString(i)); } catch (Exception ignored) {}
+        }
         AlarmScheduler.scheduleAll(c);
         call.resolve(status(c));
     }
@@ -47,8 +62,34 @@ public class BachaoAlarmPlugin extends Plugin {
 
     @PluginMethod
     public void testNow(PluginCall call) {
-        AlarmScheduler.showInterval(getContext());
+        String clip = AlarmScheduler.showInterval(getContext());
+        if (clip != null) AlarmScheduler.playVoice(getContext(), clip, null);
         call.resolve(status(getContext()));
+    }
+
+    @PluginMethod
+    public void testPrayer(PluginCall call) {
+        String clip = AlarmScheduler.showPrayerTest(getContext());
+        if (clip != null) AlarmScheduler.playVoice(getContext(), clip, null);
+        call.resolve(status(getContext()));
+    }
+
+    @PluginMethod
+    public void markPrayed(PluginCall call) {
+        String key = call.getString("key");
+        if (key != null) AlarmScheduler.markPrayed(getContext(), key);
+        AlarmScheduler.schedulePrayer(getContext());
+        call.resolve(status(getContext()));
+    }
+
+    @PluginMethod
+    public void getLaunchTarget(PluginCall call) {
+        JSObject r = new JSObject();
+        android.app.Activity act = getActivity();
+        String t = null;
+        if (act != null && act.getIntent() != null) { t = act.getIntent().getStringExtra("open"); act.getIntent().removeExtra("open"); }
+        r.put("open", t);
+        call.resolve(r);
     }
 
     @PluginMethod
@@ -121,6 +162,9 @@ public class BachaoAlarmPlugin extends Plugin {
         r.put("interval", p.getInt("interval", 0));
         r.put("nextInterval", p.getLong("nextInterval", 0));
         r.put("nextDaily", p.getLong("nextDaily", 0));
+        r.put("nextDurood", p.getLong("nextDurood", 0));
+        r.put("nextPrayer", p.getLong("nextPrayer", 0));
+        r.put("prayed", p.getString("prayed", "{}"));
         r.put("notificationsEnabled", AlarmScheduler.canNotify(c));
         boolean exact = true;
         if (Build.VERSION.SDK_INT >= 31) {

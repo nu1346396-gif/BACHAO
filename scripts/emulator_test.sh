@@ -17,13 +17,22 @@ adb exec-out screencap -p > shots/1_launch.png
 adb shell dumpsys alarm > shots/alarm_dump.txt
 grep -q "$PKG.INTERVAL" shots/alarm_dump.txt && echo "✅ Interval alarm laga hua hai (JS -> native kaam kar raha)" || fail "interval alarm nahin laga"
 grep -q "$PKG.DAILY" shots/alarm_dump.txt && echo "✅ Rozana motivation alarm laga hua hai" || fail "daily alarm nahin laga"
+grep -q "$PKG.PRAYER" shots/alarm_dump.txt && echo "✅ Namaz alarm laga hua hai" || fail "namaz alarm nahin laga"
+grep -q "$PKG.DUROOD" shots/alarm_dump.txt && echo "✅ Durood Sharif alarm laga hua hai" || fail "durood alarm nahin laga"
 
-# Notification turant
+# Notification turant (namaz + interval)
+adb shell am broadcast -a $PKG.TEST_PRAYER -n $PKG/.AlarmReceiver
+sleep 7
+adb shell cmd statusbar expand-notifications; sleep 3
+adb exec-out screencap -p > shots/2a_prayer.png
+adb shell cmd statusbar collapse; sleep 1
 adb shell am broadcast -a $PKG.INTERVAL -n $PKG/.AlarmReceiver
-sleep 4
+sleep 7
+adb logcat -d -s BachaoAlarm > shots/voice_log.txt
+grep -q "voice playing" shots/voice_log.txt && echo "✅ Urdu awaaz chali" || echo "ℹ️ Emulator mein awaaz nahin chali (emulator -noaudio): $(grep voice shots/voice_log.txt | tail -2)"
 adb shell dumpsys notification --noredact > shots/notif_dump.txt
 N=$(grep -c "pkg=$PKG" shots/notif_dump.txt || true)
-[ "$N" -ge 2 ] && echo "✅ Notifications nazar aa rahi hain ($N)" || fail "notification nahin aayi ($N)"
+[ "$N" -ge 3 ] && echo "✅ Notifications nazar aa rahi hain ($N)" || fail "notification nahin aayi ($N)"
 adb shell cmd statusbar expand-notifications; sleep 3
 adb exec-out screencap -p > shots/2_notifications.png
 adb shell cmd statusbar collapse

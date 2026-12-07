@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {"id": 1, "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ", "ro": "Kya woh nahin jaanta ke Allah dekh raha hai?", "ref": "Surah Al-Alaq 96:14", "theme": "night"},
+    {"id": 2, "ar": "وَلَا تَقْرَبُوا۟ ٱلزِّنَىٰٓ ۖ إِنَّهُۥ كَانَ فَٰحِشَةً وَسَآءَ سَبِيلًا", "ro": "Zina ke qareeb bhi na jao — woh behayai aur bura rasta hai", "ref": "Surah Al-Isra 17:32", "theme": "rose"},
+    {"id": 3, "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَٰرِهِمْ", "ro": "Momino se keh do ke apni nigahein neechi rakhein", "ref": "Surah An-Nur 24:30", "theme": "emerald"},
+    {"id": 4, "ar": "لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا", "ro": "Allah ki rehmat se mayoos na ho — Allah sab gunah maaf kar deta hai", "ref": "Surah Az-Zumar 39:53", "theme": "dawn"},
+    {"id": 5, "ar": "إِنَّ ٱلْحَسَنَٰتِ يُذْهِبْنَ ٱلسَّيِّـَٔاتِ", "ro": "Beshak nekiyan buraiyon ko mita deti hain", "ref": "Surah Hud 11:114", "theme": "gold"},
+    {"id": 6, "ar": "أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ", "ro": "Suno! Allah ke zikr hi se dilon ko sukoon milta hai", "ref": "Surah Ar-Ra'd 13:28", "theme": "ocean"},
+    {"id": 7, "ar": "وَمَن يَتَّقِ ٱللَّهَ يَجْعَل لَّهُۥ مَخْرَجًا", "ro": "Jo Allah se darta hai, Allah us ke liye rasta nikal deta hai", "ref": "Surah At-Talaq 65:2", "theme": "emerald"},
+    {"id": 8, "ar": "إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ", "ro": "Beshak namaz behayai aur burai se rokti hai", "ref": "Surah Al-Ankabut 29:45", "theme": "night"},
+    {"id": 9, "ar": "إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّٰبِينَ وَيُحِبُّ ٱلْمُتَطَهِّرِينَ", "ro": "Allah tauba karne walon aur paak rehne walon se mohabbat karta hai", "ref": "Surah Al-Baqarah 2:222", "theme": "dawn"},
+    {"id": 10, "ar": "قَالَ مَعَاذَ ٱللَّهِ", "ro": "Yusuf AS ne kaha: Ma'aazallah — main Allah ki panah maangta hoon", "ref": "Surah Yusuf 12:23", "theme": "gold"},
+    {"id": 11, "ar": "إِنِّي أَخَافُ ٱللَّهَ", "ro": "\"Main Allah se darta hoon\" kehne wala Arsh ke saaye mein hoga", "ref": "Sahih Bukhari, Sahih Muslim", "theme": "ocean"},
+    {"id": 12, "ar": "ٱلْحَيَاءُ مِنَ ٱلْإِيمَانِ", "ro": "Haya imaan ka hissa hai", "ref": "Sahih Bukhari, Sahih Muslim", "theme": "rose"},
+    {"id": 13, "ar": "مَنْ يَضْمَنْ لِي مَا بَيْنَ لَحْيَيْهِ وَمَا بَيْنَ رِجْلَيْهِ أَضْمَنْ لَهُ ٱلْجَنَّةَ", "ro": "Zubaan aur sharmgah ki hifazat karo — Nabi ﷺ jannat ki zamanat dete hain", "ref": "Sahih Bukhari", "theme": "emerald"},
+    {"id": 14, "ar": "أَلَمْ يَأْنِ لِلَّذِينَ ءَامَنُوٓا۟ أَن تَخْشَعَ قُلُوبُهُمْ لِذِكْرِ ٱللَّهِ", "ro": "Kya ab bhi waqt nahin aaya ke imaan walon ke dil Allah ki yaad se jhuk jayein?", "ref": "Surah Al-Hadid 57:16", "theme": "night"},
+    {"id": 15, "ar": "ذَكَرُوا۟ ٱللَّهَ فَٱسْتَغْفَرُوا۟ لِذُنُوبِهِمْ", "ro": "Gunah ho jaye to foran Allah ko yaad karo aur maafi maango", "ref": "Surah Aal-e-Imran 3:135", "theme": "dawn"},
+    {"id": 16, "ar": "وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ ٱلْوَرِيدِ", "ro": "Hum us ki shah-rag se bhi zyada qareeb hain", "ref": "Surah Qaf 50:16", "theme": "ocean"},
+    {"id": 17, "ar": "ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ", "ro": "Ek durood par Allah 10 rehmatein nazil farmata hai", "ref": "Sahih Muslim", "theme": "gold"},
+    {"id": 18, "ar": "ٱلْحَمْدُ لِلَّهِ ٱلَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ ٱلنُّشُورُ", "ro": "Sab tareef Allah ki jis ne humein maut (neend) ke baad zindagi di", "ref": "Sahih Bukhari — jaagne ki dua", "theme": "dawn"}
+  ],
+  "remind": [
+    {"title": "🛑 Ruk jaiye — Allah dekh raha hai", "text": "Kya woh nahin jaanta ke Allah dekh raha hai? (96:14)", "urdu": "رکیے! کیا آپ نہیں جانتے کہ اللہ آپ کو دیکھ رہا ہے؟", "card": 1},
+    {"title": "🚫 Qareeb bhi mat jaiye", "text": "Zina ke qareeb bhi na jao — woh behayai aur bura rasta hai (17:32)", "urdu": "گناہ کے قریب بھی مت جائیے۔ یہ بے حیائی اور برا راستہ ہے۔", "card": 2},
+    {"title": "👁️ Nigah neechi, dil saaf", "text": "Apni nigahein neechi rakhiye — yahi dil ki pakeezgi hai (24:30)", "urdu": "اپنی نگاہیں نیچی رکھیے۔ یہی دل کی پاکیزگی ہے۔", "card": 3},
+    {"title": "🌙 Mayoos na hon", "text": "Allah ki rehmat se mayoos na ho — woh sab gunah maaf kar deta hai (39:53)", "urdu": "اللہ کی رحمت سے کبھی مایوس نہ ہوں۔ وہ سب گناہ معاف کر دیتا ہے۔", "card": 4},
+    {"title": "✨ Abhi ek neki kijiye", "text": "Nekiyan buraiyon ko mita deti hain (11:114)", "urdu": "نیکیاں برائیوں کو مٹا دیتی ہیں۔ ابھی ایک نیکی کیجیے۔", "card": 5},
+    {"title": "📿 SubhanAllah kahiye", "text": "Allah ke zikr se hi dilon ko sukoon milta hai (13:28)", "urdu": "اللہ کے ذکر سے ہی دلوں کو سکون ملتا ہے۔ سبحان اللہ کہیے۔", "card": 6},
+    {"title": "🚪 Allah rasta nikal deta hai", "text": "Jo Allah se darta hai, Allah us ke liye rasta nikal deta hai (65:2)", "urdu": "جو اللہ سے ڈرتا ہے، اللہ اس کے لیے ہر مشکل سے نکلنے کا راستہ بنا دیتا ہے۔", "card": 7},
+    {"title": "🕌 Namaz hifazat hai", "text": "Namaz behayai aur burai se rokti hai (29:45)", "urdu": "نماز بے حیائی اور برائی سے روکتی ہے۔ نماز کو مضبوطی سے پکڑیے۔", "card": 8},
+    {"title": "🤍 Allah aap se mohabbat karta hai", "text": "Allah tauba karne walon se mohabbat karta hai (2:222)", "urdu": "اللہ توبہ کرنے والوں اور پاک رہنے والوں سے محبت کرتا ہے۔", "card": 9},
+    {"title": "🛡️ Kahiye: Ma'aazallah", "text": "Yusuf AS ki tarah kahiye: main Allah ki panah maangta hoon (12:23)", "urdu": "یوسف علیہ السلام کی طرح کہیے: معاذ اللہ، میں اللہ کی پناہ مانگتا ہوں۔", "card": 10},
+    {"title": "☀️ Arsh ka saaya", "text": "\"Main Allah se darta hoon\" kehne wala Arsh ke saaye mein hoga (Bukhari, Muslim)", "urdu": "جو کہے کہ میں اللہ سے ڈرتا ہوں، وہ قیامت کے دن عرش کے سائے میں ہوگا۔", "card": 11},
+    {"title": "🌸 Haya imaan hai", "text": "Haya imaan ka hissa hai (Bukhari, Muslim)", "urdu": "حیا ایمان کا حصہ ہے۔ حیا والا کبھی گناہ کی طرف نہیں جاتا۔", "card": 12},
+    {"title": "🏡 Jannat ki zamanat", "text": "Zubaan aur sharmgah ki hifazat par jannat ki zamanat (Bukhari)", "urdu": "اپنی زبان اور شرمگاہ کی حفاظت کیجیے۔ نبی کریم صلی اللہ علیہ وسلم جنت کی ضمانت دیتے ہیں۔", "card": 13},
+    {"title": "💚 Kya waqt nahin aaya?", "text": "Kya ab bhi waqt nahin aaya ke dil Allah ki yaad se jhuk jayein? (57:16)", "urdu": "کیا ابھی وہ وقت نہیں آیا کہ ہمارا دل اللہ کی یاد سے جھک جائے؟", "card": 14},
+    {"title": "🤲 Astaghfirullah", "text": "Gunah ho jaye to foran Allah ko yaad karo aur maafi maango (3:135)", "urdu": "استغفر اللہ۔ غلطی ہو جائے تو فوراً اللہ سے معافی مانگیے۔", "card": 15},
+    {"title": "❤️ Allah bohat qareeb hai", "text": "Allah aap ki shah-rag se bhi zyada qareeb hai (50:16)", "urdu": "اللہ آپ کی شہ رگ سے بھی زیادہ قریب ہے۔ وہ آپ کو اکیلا نہیں چھوڑتا۔", "card": 16}
+  ],
+  "durood": [
+    {"title": "🌹 Durood Sharif padhiye", "text": "Allahumma salli ala Muhammadin wa ala aali Muhammad — ek durood par 10 rehmatein (Muslim)", "urdu": "درود شریف پڑھیے۔ ایک درود پر اللہ دس رحمتیں نازل فرماتا ہے۔", "card": 17},
+    {"title": "🌹 Sallallahu alaihi wasallam", "text": "Nabi ﷺ par durood bhejiye — dil ko sukoon aur gunahon ki maafi", "urdu": "اللہم صل علی محمد۔ نبی کریم پر درود بھیجیے، دل کو سکون ملے گا۔", "card": 17}
+  ],
+  "morning": [
+    {"title": "☀️ Subah bakhair — Alhamdulillah", "text": "Allah ne naya din diya. Aaj ka din gunah se paak guzarenge InshaAllah", "urdu": "صبح بخیر! الحمد للہ، اللہ نے نیا دن دیا۔ آج کا دن گناہ سے پاک گزاریں گے، ان شاء اللہ۔", "card": 18},
+    {"title": "🌅 Aaj ka irada", "text": "Nigah ki hifazat, 5 namazein, aur ek neki — aaj bhi jeetenge", "urdu": "آج کا ارادہ: نگاہ کی حفاظت، پانچ نمازیں، اور ایک نیکی۔ آج بھی ہم جیتیں گے۔", "card": 3},
+    {"title": "📖 Din ki shuruaat Quran se", "text": "Kuch ayaat padh kar din shuru kijiye — dil roshan rahega", "urdu": "قرآن کی چند آیات پڑھ کر دن شروع کیجیے۔ دل سارا دن روشن رہے گا۔", "card": 6},
+    {"title": "💪 Aap mazboot hain", "text": "Kal se behtar aaj. Aap ki streak barh rahi hai — MashaAllah", "urdu": "کل سے بہتر آج۔ آپ کی کوشش اللہ دیکھ رہا ہے۔ ماشاء اللہ، آگے بڑھتے رہیے۔", "card": 7}
+  ],
+  "prayer": {
+    "names": {"fajr": "Fajr", "dhuhr": "Zuhr", "asr": "Asr", "maghrib": "Maghrib", "isha": "Isha", "jumuah": "Jumu'ah"},
+    "urdu": {"fajr": "فجر", "dhuhr": "ظہر", "asr": "عصر", "maghrib": "مغرب", "isha": "عشاء", "jumuah": "جمعہ"},
+    "pre_title": "⏳ {n} 10 minute mein — wuzu kar lijiye",
+    "pre_text": "{n} ki namaz ka waqt qareeb hai. Sab kaam samet kar tayyar ho jaiye",
+    "pre_urdu": "{u} کی نماز کا وقت دس منٹ میں شروع ہو رہا ہے۔ وضو کر لیجیے۔",
+    "at_title": "🕌 {n} ka waqt ho gaya — Hayya alas-salah",
+    "at_text": "Aaiye namaz ki taraf, aaiye kamyabi ki taraf",
+    "at_urdu": "اللہ اکبر! {u} کی نماز کا وقت ہو گیا ہے۔ سب کام چھوڑ کر نماز کی طرف آئیے۔",
+    "fajr_at_text": "As-salatu khairum minan-naum — namaz neend se behtar hai",
+    "fajr_at_urdu": "اللہ اکبر! فجر کی نماز کا وقت ہو گیا ہے۔ نماز نیند سے بہتر ہے۔ اٹھیے اور نماز ادا کیجیے۔",
+    "jumuah_at_text": "Jumu'ah Mubarak! Masjid ki taraf chaliye — Surah Kahf aur Durood na bhooliye",
+    "jumuah_at_urdu": "جمعہ مبارک! جمعہ کی نماز کا وقت ہو گیا ہے۔ مسجد کی طرف چلیے۔",
+    "late": [
+      {"title": "❓ {n} padh li?", "text": "Aadmi aur kufr ke darmiyan farq namaz chhorna hai (Muslim) — abhi uthiye", "urdu": "کیا آپ نے نماز پڑھ لی؟ نماز کو مت چھوڑیے۔ ابھی اٹھیے اور اپنے رب کے سامنے کھڑے ہو جائیے۔"},
+      {"title": "⏰ {n} ka waqt guzar raha hai", "text": "Qayamat ke din sab se pehle namaz ka hisaab hoga (Tirmidhi)", "urdu": "نماز کا وقت گزر رہا ہے۔ قیامت کے دن سب سے پہلے نماز کا حساب ہوگا۔"},
+      {"title": "🤲 Abhi bhi waqt hai — {n}", "text": "Sirf 5 minute nikaliye aur apne Rab se mil lijiye", "urdu": "ابھی بھی وقت ہے۔ صرف پانچ منٹ نکالیے اور اپنے رب سے مل لیجیے۔"}
+    ]
+  }
+}

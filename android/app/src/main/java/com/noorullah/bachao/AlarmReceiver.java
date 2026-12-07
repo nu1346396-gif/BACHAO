@@ -5,25 +5,67 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
-/** Alarm bajne par notification dikhata hai aur agla alarm laga deta hai. Phone restart ke baad bhi sab alarms wapas lagata hai. */
+import androidx.core.app.NotificationManagerCompat;
+
+import org.json.JSONObject;
+
+/**
+ * Alarm bajne par: notification + 5 second Urdu awaaz, phir agla alarm.
+ * Phone restart / app update / time change par sab alarms dobara lagata hai.
+ */
 public class AlarmReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent intent) {
         String a = intent.getAction() == null ? "" : intent.getAction();
-        Log.i("BachaoAlarm", "fired " + a);
-        switch (a) {
-            case AlarmScheduler.ACTION_INTERVAL:
-                AlarmScheduler.showInterval(c);
-                AlarmScheduler.scheduleInterval(c);
-                AlarmScheduler.updateOngoing(c);
-                break;
-            case AlarmScheduler.ACTION_DAILY:
-                AlarmScheduler.showDaily(c);
-                AlarmScheduler.scheduleDaily(c);
-                AlarmScheduler.updateOngoing(c);
-                break;
-            default: // BOOT_COMPLETED, MY_PACKAGE_REPLACED, TIME_SET, TIMEZONE_CHANGED, QUICKBOOT
-                AlarmScheduler.scheduleAll(c);
+        Log.i(AlarmScheduler.TAG, "fired " + a);
+        String clip = null;
+        try {
+            switch (a) {
+                case AlarmScheduler.ACTION_INTERVAL:
+                    clip = AlarmScheduler.showInterval(c);
+                    AlarmScheduler.scheduleInterval(c);
+                    break;
+                case AlarmScheduler.ACTION_DUROOD:
+                    clip = AlarmScheduler.showDurood(c);
+                    AlarmScheduler.scheduleDurood(c);
+                    break;
+                case AlarmScheduler.ACTION_DAILY:
+                    clip = AlarmScheduler.showDaily(c);
+                    AlarmScheduler.scheduleDaily(c);
+                    break;
+                case AlarmScheduler.ACTION_PRAYER: {
+                    String pend = AlarmScheduler.prefs(c).getString("pendingPrayer", "");
+                    if (pend != null && !pend.isEmpty()) {
+                        JSONObject e = new JSONObject(pend);
+                        long at = e.optLong("at", 0);
+                        boolean fresh = Math.abs(System.currentTimeMillis() - at) < 30 * 60000L;
+                        if (fresh && !AlarmScheduler.prayed(c, e.optString("key"))) clip = AlarmScheduler.showPrayer(c, e);
+                    }
+                    AlarmScheduler.schedulePrayer(c);
+                    break;
+                }
+                case AlarmScheduler.ACTION_PRAYED: {
+                    String key = intent.getStringExtra("key");
+                    if (key != null) AlarmScheduler.markPrayed(c, key);
+                    NotificationManagerCompat.from(c).cancel(AlarmScheduler.ID_PRAYER);
+                    AlarmScheduler.schedulePrayer(c);
+                    Log.i(AlarmScheduler.TAG, "prayed " + key);
+                    break;
+                }
+                case AlarmScheduler.ACTION_TEST_PRAYER:
+                    clip = AlarmScheduler.showPrayerTest(c);
+                    break;
+                default: // BOOT_COMPLETED, MY_PACKAGE_REPLACED, TIME_SET, TIMEZONE_CHANGED, QUICKBOOT
+                    AlarmScheduler.scheduleAll(c);
+            }
+            AlarmScheduler.updateOngoing(c);
+        } catch (Exception ex) {
+            Log.i(AlarmScheduler.TAG, "receiver error " + ex);
+            try { AlarmScheduler.scheduleAll(c); } catch (Exception ignored) {}
+        }
+        if (clip != null) {
+            PendingResult pr = goAsync();
+            AlarmScheduler.playVoice(c, clip, pr);
         }
     }
 }

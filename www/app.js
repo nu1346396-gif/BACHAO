@@ -68,7 +68,8 @@ const DEFAULT_TIMES = ['05:30','07:00','09:00','13:00','17:00','21:00','23:00'];
 function defaults(){
   return {start:Date.now(), best:0, reasons:['Allah ko raazi karna','Apni izzat aur sukoon ke liye'], log:[], daily:{},
     interval:5, sound:true, ongoing:true, times:DEFAULT_TIMES.slice(), tasbeeh:0, zikr:0, ayat:0, announced:0,
-    onboarded:false, storyDone:[], music:'off', vol:35, font:1.3, autoNext:true, speed:1, naatName:''};
+    onboarded:false, storyDone:[], music:'off', vol:35, font:1.3, autoNext:true, speed:1, naatName:'',
+    lat:null, lng:null, city:'', prayerOn:true, asr:2, duroodEvery:60, voice:true, prayed:{}, geminiKey:'', files:[], lfont:1};
 }
 let S = load();
 function load(){
@@ -96,8 +97,11 @@ let alarmStatus = null;
 async function syncNative(){
   if(!Alarm) return;
   try{
-    alarmStatus = await Alarm.configure({interval:S.interval, start:S.start, sound:S.sound, ongoing:S.ongoing,
-      times:S.times, messages:NOTIF_LINES, morning:MORNING_LINES});
+    const opt = {interval:S.interval, start:S.start, sound:S.sound, ongoing:S.ongoing, times:S.times,
+      messages:NOTIF_LINES, morning:MORNING_LINES, voice:S.voice, duroodEvery:S.duroodEvery, prayerOn:S.prayerOn, asrFactor:S.asr,
+      prayedKeys:Object.keys(S.prayed||{}).slice(-20)};
+    if(S.lat!=null && S.lng!=null){ opt.lat=S.lat; opt.lng=S.lng; }
+    alarmStatus = await Alarm.configure(opt);
   }catch(e){ console.log('alarm configure error', e); }
   renderRemind();
 }
@@ -350,23 +354,35 @@ const BG = $('#bgAudio');
 const idb = { open(){ return new Promise((res,rej)=>{ const r=indexedDB.open('bachao',1); r.onupgradeneeded=()=>r.result.createObjectStore('files'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
   async put(k,v){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction('files','readwrite'); t.objectStore('files').put(v,k); t.oncomplete=res; t.onerror=()=>rej(t.error); }); },
   async get(k){ const db=await this.open(); return new Promise((res,rej)=>{ const q=db.transaction('files').objectStore('files').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); } };
-let naatUrl = null;
+let naatUrl = null, plIdx = 0;
+async function fileUrl(id){ try{ const b=await idb.get(id); return b ? URL.createObjectURL(b) : null; }catch(e){ return null; } }
+async function playFileAt(i){
+  if(!S.files.length) return false;
+  plIdx = ((i % S.files.length) + S.files.length) % S.files.length;
+  naatUrl && URL.revokeObjectURL(naatUrl);
+  naatUrl = await fileUrl(S.files[plIdx].id);
+  if(!naatUrl) return false;
+  BG.loop = S.files.length===1; BG.src = naatUrl; BG.volume=S.vol/100; BG.play().catch(()=>{});
+  S.naatName = S.files[plIdx].name; renderMusic(); return true;
+}
+BG.addEventListener('ended', ()=>{ if(S.music==='naat' && S.files.length>1) playFileAt(plIdx+1); });
 async function setMusic(m, playNow=true){
   S.music = m; save(); renderMusic();
   BG.pause();
   if(m==='off') return;
-  if(m==='rain') BG.src='audio/rain.mp3';
+  if(m==='rain'){ BG.loop=true; BG.src='audio/rain.mp3'; BG.volume=S.vol/100; if(playNow) BG.play().catch(()=>{}); return; }
   if(m==='naat'){
-    if(!naatUrl){ try{ const b=await idb.get('naat'); if(b) naatUrl=URL.createObjectURL(b); }catch(e){} }
-    if(!naatUrl){ toast('Pehle phone se apni naat chunein 📂'); S.music='off'; save(); renderMusic(); return; }
-    BG.src=naatUrl;
+    if(!S.files.length && S.naatName){ S.files=[{id:'naat',name:S.naatName}]; save(); }
+    if(!S.files.length){ toast('Pehle phone se apni naat / file add karein 📂'); S.music='off'; save(); renderMusic(); return; }
+    if(playNow) await playFileAt(plIdx);
   }
-  BG.volume = S.vol/100;
-  if(playNow) BG.play().catch(()=>{});
 }
 function renderMusic(){
   $$('#musicChips .chip').forEach(c=>c.classList.toggle('on', c.dataset.m===S.music));
-  $('#naatName').textContent = S.naatName ? `🕌 Mehfooz naat: ${S.naatName}` : 'Abhi koi naat nahin chuni gayi';
+  $('#naatName').textContent = S.files.length ? (S.music==='naat' && !BG.paused ? `▶ Chal raha hai: ${S.naatName}` : `${S.files.length} file(s) mehfooz`) : 'Abhi koi file add nahin ki gayi';
+  $('#fileList').innerHTML = S.files.map((f,i)=>`<div class="frow"><span>🎧 ${esc(f.name)}</span><button data-play="${i}">▶</button><button data-del="${i}">🗑️</button></div>`).join('');
+  $$('#fileList [data-play]').forEach(b=>b.onclick=()=>{ S.music='naat'; save(); playFileAt(+b.dataset.play); });
+  $$('#fileList [data-del]').forEach(b=>b.onclick=async()=>{ const f=S.files.splice(+b.dataset.del,1)[0]; save(); try{ const db=await idb.open(); db.transaction('files','readwrite').objectStore('files').delete(f.id); }catch(e){} if(!S.files.length && S.music==='naat') setMusic('off'); renderMusic(); });
   $('#musicVol').value = S.vol;
   $('#musicBtn').textContent = S.music==='off' ? '🎵' : (S.music==='rain' ? '🌧️' : '🕌');
 }
@@ -378,9 +394,11 @@ $('#musicSheet').onclick = e => { if(e.target.id==='musicSheet') $('#musicSheet'
 $$('#musicChips .chip').forEach(c=>c.onclick=()=>setMusic(c.dataset.m));
 $('#musicVol').oninput = e => { S.vol=+e.target.value; BG.volume=S.vol/100; save(); };
 $('#naatFile').onchange = async e => {
-  const f=e.target.files[0]; if(!f) return;
-  try{ await idb.put('naat', f); naatUrl && URL.revokeObjectURL(naatUrl); naatUrl=URL.createObjectURL(f); S.naatName=f.name; save(); setMusic('naat'); toast('Naat save ho gayi — ab hamesha chalegi 🕌'); }
-  catch(err){ toast('Yeh file save nahin ho saki'); }
+  const fs=[...e.target.files]; if(!fs.length) return;
+  let added=0;
+  for(const f of fs){ const id='f'+Date.now()+Math.random().toString(36).slice(2,6); try{ await idb.put(id, f); S.files.push({id,name:f.name}); added++; }catch(err){} }
+  save(); e.target.value='';
+  if(added){ S.music='naat'; save(); playFileAt(S.files.length-added); toast(`${added} file(s) save ho gayin — app inhein yaad rakhegi 🕌`); } else toast('File save nahin ho saki');
 };
 
 /* ------------------------------------------------------------------ reminders UI */
@@ -388,7 +406,9 @@ function renderRemind(){
   $('#intervalChips').innerHTML = INTERVALS.map(([v,l])=>`<button class="chip ${S.interval===v?'on':''}" data-v="${v}">${l}</button>`).join('')
     + (INTERVALS.some(([v])=>v===S.interval)?'':`<button class="chip on">${S.interval} min</button>`);
   $$('#intervalChips [data-v]').forEach(b=>b.onclick=()=>{ S.interval=+b.dataset.v; save(); vib(15); syncNative(); startWebTimers(); renderRemind(); toast(S.interval?`Har ${S.interval} minute baad yaad-dihani ⏰`:'Interval yaad-dihani band'); });
-  $('#optSound').checked = S.sound; $('#optOngoing').checked = S.ongoing;
+  $('#optSound').checked = S.sound; $('#optOngoing').checked = S.ongoing; $('#optVoice').checked = S.voice;
+  $('#duroodChips').innerHTML = [[0,'Band'],[15,'15 min'],[30,'30 min'],[60,'Har ghanta'],[120,'2 ghante'],[180,'3 ghante']].map(([v,l])=>`<button class="chip ${S.duroodEvery===v?'on':''}" data-d="${v}">${l}</button>`).join('');
+  $$('#duroodChips [data-d]').forEach(b=>b.onclick=()=>{ S.duroodEvery=+b.dataset.d; save(); syncNative(); renderRemind(); toast(S.duroodEvery?'Durood Sharif ki yaad-dihani ON 🌹':'Durood yaad-dihani band'); });
   $('#timeList').innerHTML = S.times.slice().sort().map(t=>`<div class="timeitem"><span>${t>='04:00'&&t<'11:00'?'🌅':(t<'17:00'&&t>='11:00'?'☀️':'🌙')} ${fmt12(t)}</span><button data-t="${t}">✕</button></div>`).join('') || '<p class="muted small">Koi waqt nahin</p>';
   $$('#timeList button').forEach(b=>b.onclick=()=>{ S.times=S.times.filter(x=>x!==b.dataset.t); save(); syncNative(); renderRemind(); });
   $('#pillInterval').textContent = S.interval ? `🔔 Har ${S.interval>=60?(S.interval/60)+' ghanta':S.interval+' min'}` : '🔔 Interval band';
@@ -410,6 +430,7 @@ const fmt12 = t => { const [h,m]=t.split(':').map(Number); return `${h%12||12}:$
 $('#setCustom').onclick = () => { const v=parseInt($('#customInterval').value,10); if(!v||v<1||v>1440) return toast('1 se 1440 minute ke darmiyan likhein'); S.interval=v; save(); syncNative(); startWebTimers(); renderRemind(); $('#customInterval').value=''; toast(`Har ${v} minute baad yaad-dihani ⏰`); };
 $('#optSound').onchange = e => { S.sound=e.target.checked; save(); syncNative(); };
 $('#optOngoing').onchange = e => { S.ongoing=e.target.checked; save(); syncNative(); };
+$('#optVoice').onchange = e => { S.voice=e.target.checked; save(); syncNative(); };
 $('#addTime').onclick = () => { const v=$('#timeInput').value; if(v && !S.times.includes(v)){ S.times.push(v); save(); syncNative(); renderRemind(); toast('Waqt add ho gaya ⏰'); } };
 $('#testNotif').onclick = async () => { if(NATIVE){ try{ await Alarm.testNow(); toast('Notification bhej di — upar dekhein 🔔'); }catch(e){ toast('Pehle notifications allow karein'); } } else if(window.Notification && Notification.permission==='granted') webNotify(rnd(NOTIF_LINES)); else toast('Pehle notifications allow karein'); };
 $('#setupCard').addEventListener('click', async e => {

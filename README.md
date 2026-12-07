@@ -9,6 +9,12 @@ Gunahon aur buri aadat se bachne mein madad karne wali **free** app — Android 
 APK install karte waqt phone "unknown apps" ka poochhe to **Allow from this source** ON kar dein.
 
 ## Features
+- 🕌 **Namaz:** aap ke shehar/GPS ke hisaab se offline auqaat, agli namaz ka countdown, har namaz par 5 yaad-dihaniyan ("✅ Padh li" button ke saath), hafte ka record
+- 🎙️ **Notification ke saath 5 second Urdu awaaz** aur khoobsurat Quran/Hadees tasveeri cards
+- 🌹 Durood Sharif ki yaad-dihani (har 15 min se 3 ghante tak)
+- 🎓 **Seekhein:** namaz/wuzu ka tareeqa, Durood, subah-shaam azkaar, masnoon duaen, kabeera gunah, haya ki ahadees, Arsh ke saaye wale 7 log, nafs par qaboo, Jumu'ah ke aadaab — sab maakhaz ke saath
+- 💬 **Sawal-Jawab:** mustanad offline jawabat + ikhtiyari AI (apni free Gemini key se)
+- 🎧 Apni naat / nasheed / bayan files add karein — playlist ki tarah chalein
 - ⏱️ Live streak timer (din : ghante : minute : second) — notification bar mein bhi chalta hua
 - ⏰ Alarm jaisi yaad-dihani — har 1, 5, 10… minute (apni marzi), app band ho / net off ho / phone restart ho tab bhi
 - 🌅 Subah aur rozana motivation ke kai auqaat

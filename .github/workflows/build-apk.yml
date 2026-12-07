@@ -32,7 +32,8 @@ jobs:
         run: |
           pip install edge-tts
           python scripts/make_audio.py
-          ls -la www/audio
+          python scripts/make_voice.py
+          ls -la www/audio android/app/src/main/res/raw | head -60
 
       - name: Packages install
         run: npm ci
@@ -104,14 +105,14 @@ jobs:
       - name: Release (download link)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: Bachao v2.0.${{ github.run_number }}
+          tag_name: v3.0.${{ github.run_number }}
+          name: Bachao v3.0.${{ github.run_number }}
           make_latest: true
           files: Bachao.apk
           body: |
             🌙 **Bachao — Gunah se Hifazat** (Android)
 
-            ✅ Is version ko Android 14 emulator par khol kar test kiya gaya: app khulti hai, alarm lagte hain, aur app band hone par bhi notification aati hai.
+            ✅ Android 14 emulator par test: app khulti hai, namaz/Durood/interval alarms lagte hain, aur app band hone par bhi notification aati hai.
 
             📲 Neeche **Bachao.apk** par click kar ke download karein.
             **Xiaomi / POCO / Redmi:** download ke baad **File Manager** app kholein → Downloads → Bachao.apk par tap karein → "Allow from this source" ON → Install.

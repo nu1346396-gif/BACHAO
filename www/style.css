@@ -200,3 +200,49 @@ canvas#hourChart{width:100%}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(30px);background:rgba(20,30,28,.95);color:#fff;padding:12px 18px;border-radius:14px;opacity:0;transition:.3s;z-index:70;max-width:90%;text-align:center;border:1px solid var(--line)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .native .web-only{display:none}
+
+/* ---- v3 ---- */
+.nextp{display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:linear-gradient(135deg,rgba(27,168,134,.35),rgba(255,255,255,.06))}
+.nextp b{display:block;font-size:1.25rem}
+.cd{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.35rem;color:var(--gold2)}
+.cd.big{font-size:2.6rem;margin:6px 0}
+.prayer-hero{text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,226,154,.25),transparent 60%),var(--glass)}
+.prayer-hero h2{font-size:1.5rem;margin-top:4px}
+.prow{display:flex;justify-content:space-between;align-items:center;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:12px;transition:.3s}
+.prow.next{background:linear-gradient(90deg,rgba(232,181,77,.25),transparent);border-bottom-color:transparent}
+.prow.past{opacity:.6}
+.prow .pn{font-weight:700;font-size:1.05rem}.prow .pu{font-family:Nastaliq,serif;font-size:1rem;color:var(--mut);margin-left:8px}
+.prow .pt{font-variant-numeric:tabular-nums;font-weight:700}
+.pcheck{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:transparent;color:#fff;font-size:1rem;margin-left:10px}
+.pcheck.on{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent;color:#2b2006}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.7rem}
+.week div{background:rgba(0,0,0,.15);border-radius:10px;padding:6px 2px}
+.week b{display:block;font-size:1rem;color:var(--gold2)}
+.ghost-btn{background:var(--glass);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.tile,.lcard{text-align:left;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--glass);color:var(--txt);display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(12px);transition:.2s;cursor:pointer}
+.tile:active,.lcard:active{transform:scale(.96)}
+.tile i,.lcard i{font-style:normal;font-size:1.9rem}
+.tile b,.lcard b{font-size:.98rem}.tile small,.lcard small{color:var(--mut);font-size:.74rem}
+.lcard{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.litem{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.litem h4{font-size:1rem;margin-bottom:6px;color:var(--gold2)}
+.litem .arabic{font-size:1.5em;line-height:2.2;text-align:right}
+.litem .ro{font-style:italic;color:#d3ece4;font-size:.92em;margin:4px 0;line-height:1.6}
+.litem .ur{line-height:1.7;white-space:pre-line}
+.litem .ref{font-size:.78em;color:var(--mut);margin-top:8px}
+.litem .say{float:right;margin:0 0 4px 8px}
+.lnote{background:rgba(255,226,154,.12);border-right:4px solid var(--gold);padding:10px 12px;border-radius:12px;font-size:.85em;margin-bottom:12px;line-height:1.6}
+#lrBody{font-size:1rem}
+.ans{border-left:4px solid var(--e4)}
+.ans.ai{border-left-color:var(--gold)}
+.ans .q{font-weight:700;margin-bottom:6px}
+.ans .a{line-height:1.7;white-space:pre-line}
+.ans .ref{font-size:.78rem;color:var(--mut);margin-top:8px}
+.citylist{max-height:46vh;overflow-y:auto;margin:10px 0}
+.citylist button{display:block;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt);font-size:1rem}
+.frow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem;gap:8px}
+.frow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow button{background:none;border:0;color:var(--mut);font-size:1rem}
+.typing::after{content:"▋";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}

@@ -1,0 +1,134 @@
+[
+{
+"id": "namaz", "emoji": "🕌", "title": "Namaz ka Tareeqa", "sub": "Qadam ba qadam — Hanafi tareeqa (mard)",
+"note": "Yeh Hanafi fiqh ke mutabiq aam tareeqa hai. Doosre maslak mein kuch tafseelat (jaise haath baandhne ki jagah, rafa-ul-yadain) mukhtalif hain. Khawateen ke tareeqe mein bhi kuch farq hai — kisi mustanad aalim se seekh lijiye.",
+"items": [
+  {"h": "1. Tayyari", "ur": "Badan, kapde aur jagah paak ho. Wuzu ho. Satar dhanka ho (mard ke liye naaf se ghutnon tak). Qibla ki taraf rukh karein. Dil mein niyyat karein ke main falan namaz Allah ke liye padh raha hoon — zubaan se kehna zaroori nahin."},
+  {"h": "2. Takbeer-e-Tahreema", "ar": "اللّٰهُ أَكْبَرُ", "ro": "Allahu Akbar", "ur": "Dono haath kaanon tak utha kar Allahu Akbar kahein, phir haath naaf ke neeche baandh lein (daayan haath baayein ke upar)."},
+  {"h": "3. Sana", "ar": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ", "ro": "Subhanakallahumma wa bihamdika wa tabarakasmuka wa ta'ala jadduka wa la ilaha ghairuk", "ur": "Aye Allah, Tu paak hai, sab tareef Teri hai, Tera naam barkat wala hai, Teri shaan buland hai aur Tere siwa koi mabood nahin.", "ref": "Abu Dawud, Tirmidhi"},
+  {"h": "4. Ta'awwuz aur Tasmiya", "ar": "أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ، بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ", "ro": "A'oozu billahi minash shaitanir rajeem. Bismillahir Rahmanir Raheem", "ur": "Main mardood shaitan se Allah ki panah maangta hoon. Allah ke naam se jo bohat meharban, nihayat reham wala hai."},
+  {"h": "5. Surah Fatiha", "ar": "الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "ro": "Alhamdu lillahi Rabbil 'alameen. Ar-Rahmanir Raheem. Maliki yaumid deen. Iyyaka na'budu wa iyyaka nasta'een. Ihdinas siratal mustaqeem. Siratal lazeena an'amta 'alaihim, ghairil maghdoobi 'alaihim wa lad-dalleen", "ur": "Sab tareef Allah ke liye jo saare jahanon ka Rab hai... Hum Teri hi ibadat karte hain aur Tujh hi se madad maangte hain. Humein seedha rasta dikha. Phir aahista 'Aameen' kahein.", "ref": "Surah Al-Fatiha 1:1-7"},
+  {"h": "6. Koi Surah milayein", "ar": "قُلْ هُوَ اللّٰهُ أَحَدٌ ۝ اللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ", "ro": "Qul huwallahu ahad. Allahus samad. Lam yalid wa lam yoolad. Wa lam yakun lahu kufuwan ahad", "ur": "Farz ki pehli 2 rakaton mein (aur sunnat/nafl/witr ki har rakat mein) Fatiha ke baad koi surah ya kam az kam 3 chhoti ayaat padhein. Misal: Surah Ikhlas.", "ref": "Surah Al-Ikhlas 112"},
+  {"h": "7. Ruku", "ar": "سُبْحَانَ رَبِّيَ الْعَظِيمِ", "ro": "Subhana Rabbiyal 'Azeem (3 baar)", "ur": "Allahu Akbar keh kar jhukein, haathon se ghutne pakdein, kamar seedhi. 'Paak hai mera Rab jo azmat wala hai.'", "ref": "Muslim, Abu Dawud"},
+  {"h": "8. Qauma (ruku se uthna)", "ar": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ، رَبَّنَا لَكَ الْحَمْدُ", "ro": "Sami'allahu liman hamidah — Rabbana lakal hamd", "ur": "Seedhe khade ho jayein. 'Allah ne us ki sun li jis ne us ki tareef ki. Aye hamare Rab, sab tareef Teri hai.'", "ref": "Bukhari"},
+  {"h": "9. Do Sajde", "ar": "سُبْحَانَ رَبِّيَ الْأَعْلٰى", "ro": "Subhana Rabbiyal A'la (3 baar)", "ur": "Allahu Akbar keh kar sajde mein jayein: peshani, naak, dono haath, ghutne aur paon ki ungliyan zameen par. Phir Allahu Akbar keh kar seedha baith jayein (jalsa), phir doosra sajda.", "ref": "Muslim, Abu Dawud"},
+  {"h": "10. Doosri rakat", "ur": "Allahu Akbar keh kar khade ho jayein. Isi tarah Bismillah, Fatiha, surah, ruku aur do sajde karein (Sana nahin padhni)."},
+  {"h": "11. Qaida — Tashahhud (Attahiyyat)", "ar": "التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "ro": "Attahiyyatu lillahi was-salawatu wat-tayyibat. Assalamu 'alaika ayyuhan-Nabiyyu wa rahmatullahi wa barakatuh. Assalamu 'alaina wa 'ala 'ibadillahis saliheen. Ash-hadu alla ilaha illallahu wa ash-hadu anna Muhammadan 'abduhu wa rasooluh", "ur": "2 rakat ke baad baith kar Attahiyyat padhein. 3 ya 4 rakat wali namaz mein yahan se khade ho jayein; aakhri qaida mein aage Durood aur dua padhein.", "ref": "Bukhari, Muslim"},
+  {"h": "12. Durood-e-Ibrahimi", "ar": "اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ", "ro": "Allahumma salli 'ala Muhammadin wa 'ala aali Muhammadin kama sallaita 'ala Ibraheema wa 'ala aali Ibraheema innaka Hameedum Majeed. Allahumma barik 'ala Muhammadin wa 'ala aali Muhammadin kama barakta 'ala Ibraheema wa 'ala aali Ibraheema innaka Hameedum Majeed", "ref": "Bukhari, Muslim"},
+  {"h": "13. Dua (aakhri qaida mein)", "ar": "اللّٰهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ", "ro": "Allahumma inni zalamtu nafsi zulman kaseeran wa la yaghfiruz zunooba illa anta, faghfir li maghfiratam min 'indika warhamni, innaka antal Ghafoorur Raheem", "ur": "Aye Allah, main ne apni jaan par bohat zulm kiya, aur Tere siwa koi gunah maaf nahin karta, to apni taraf se mujhe maaf kar de aur mujh par reham farma. Beshak Tu bohat maaf karne wala, reham karne wala hai. (Nabi ﷺ ne yeh dua Abu Bakr RA ko namaz ke liye sikhayi)", "ref": "Bukhari, Muslim"},
+  {"h": "14. Salam", "ar": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ", "ro": "Assalamu 'alaikum wa rahmatullah", "ur": "Pehle daayein phir baayein taraf munh pher kar salam kahein. Namaz mukammal."},
+  {"h": "📋 Rakaton ka nizam", "ur": "Fajr: 2 Sunnat + 2 Farz\nZuhr: 4 Sunnat + 4 Farz + 2 Sunnat + 2 Nafl\nAsr: 4 Sunnat (ghair muakkadah) + 4 Farz\nMaghrib: 3 Farz + 2 Sunnat + 2 Nafl\nIsha: 4 Sunnat (ghair muakkadah) + 4 Farz + 2 Sunnat + 2 Nafl + 3 Witr + 2 Nafl\nJumu'ah: 4 Sunnat + 2 Farz + 4 Sunnat + 2 Sunnat + 2 Nafl\n(Farz, Sunnat-e-muakkadah aur Witr ki khaas ahmiyat hai)"},
+  {"h": "🤲 Dua-e-Qunoot (Witr ki teesri rakat mein, ruku se pehle)", "ar": "اللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، اللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعٰى وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ", "ur": "Hanafi tareeqe mein teesri rakat mein Fatiha aur surah ke baad Allahu Akbar keh kar haath kaanon tak uthayein, phir haath baandh kar yeh dua padhein, phir ruku karein.", "ref": "Musannaf Ibn Abi Shaybah, Sunan al-Bayhaqi"}
+]},
+{
+"id": "wuzu", "emoji": "💧", "title": "Wuzu ka Tareeqa", "sub": "Paaki — namaz ki chaabi",
+"items": [
+  {"h": "Fazilat", "ur": "Jab banda wuzu karta hai to chehre, haathon aur paon ke gunah paani ke saath (ya aakhri qatre ke saath) nikal jaate hain, yahan tak ke woh gunahon se paak ho kar nikalta hai.", "ref": "Sahih Muslim"},
+  {"h": "1. Niyyat aur Bismillah", "ar": "بِسْمِ اللّٰهِ", "ur": "Dil mein paaki ki niyyat karein aur Bismillah kahein."},
+  {"h": "2. Haath", "ur": "Dono haath kalaiyon tak 3 baar dhoyein, ungliyon mein khilal karein."},
+  {"h": "3. Kulli", "ur": "3 baar kulli karein (roza na ho to gharara bhi). Miswak karna sunnat hai."},
+  {"h": "4. Naak", "ur": "3 baar naak mein paani daal kar baayein haath se saaf karein."},
+  {"h": "5. Chehra", "ur": "3 baar poora chehra dhoyein — peshani ke baalon se thodi ke neeche tak, aur ek kaan ki lau se doosre tak. Daadhi ho to khilal karein."},
+  {"h": "6. Bazu", "ur": "Pehle daayan phir baayan bazu kohni samait 3-3 baar dhoyein."},
+  {"h": "7. Masah", "ur": "Geele haathon se sar ka masah karein, phir kaanon ka (andar shahadat ki ungli, bahar angoothe se)."},
+  {"h": "8. Paon", "ur": "Pehle daayan phir baayan paon takhnon samait 3-3 baar dhoyein, ungliyon mein khilal karein."},
+  {"h": "Wuzu ke baad ki dua", "ar": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "ro": "Ash-hadu alla ilaha illallahu wahdahu la shareeka lahu wa ash-hadu anna Muhammadan 'abduhu wa rasooluh", "ur": "Jo yeh padhe us ke liye jannat ke aathon darwaze khol diye jaate hain, jis se chahe dakhil ho.", "ref": "Sahih Muslim"},
+  {"h": "Wuzu ke 4 farz (Hanafi)", "ur": "1) Chehra dhona 2) Kohniyon samait bazu dhona 3) Chauthai sar ka masah 4) Takhnon samait paon dhona.", "ref": "Surah Al-Ma'idah 5:6"},
+  {"h": "Wuzu kin cheezon se toot jata hai (Hanafi)", "ur": "Peshab, pakhana ya hawa ka nikalna; khoon ya peep ka nikal kar beh jana; munh bhar ke ulti; let kar ya tek laga kar gehri neend; behoshi; namaz mein qehqaha (zor se hansna)."}
+]},
+{
+"id": "durood", "emoji": "🌹", "title": "Durood Sharif", "sub": "Nabi ﷺ par salaam — fazail ke saath",
+"items": [
+  {"h": "Quran ka hukm", "ar": "إِنَّ اللّٰهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا", "ur": "Beshak Allah aur us ke farishte Nabi par durood bhejte hain. Aye imaan walo, tum bhi un par durood aur khoob salaam bhejo.", "ref": "Surah Al-Ahzab 33:56"},
+  {"h": "Ek durood = 10 rehmatein", "ur": "Jo mujh par ek baar durood bheje, Allah us par 10 rehmatein nazil farmata hai.", "ref": "Sahih Muslim"},
+  {"h": "Bakheel kaun?", "ur": "Asal bakheel woh hai jis ke saamne mera zikr ho aur woh mujh par durood na bheje.", "ref": "Jami Tirmidhi"},
+  {"h": "Jumu'ah ko kasrat se", "ur": "Jumu'ah ke din mujh par kasrat se durood bheja karo, kyunke tumhara durood mujh par pesh kiya jata hai.", "ref": "Sunan Abu Dawud"},
+  {"h": "Durood-e-Ibrahimi (sab se afzal)", "ar": "اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ", "ref": "Bukhari, Muslim"},
+  {"h": "Mukhtasar durood", "ar": "صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ", "ro": "Sallallahu 'alaihi wa sallam", "ur": "Jab bhi Nabi ﷺ ka naam aaye ya suniye, yeh kahiye."}
+]},
+{
+"id": "azkar", "emoji": "📿", "title": "Subah-Shaam ke Azkaar", "sub": "Din aur raat ki hifazat",
+"items": [
+  {"h": "Ayat-ul-Kursi", "ar": "اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", "ur": "Sote waqt padhne wale par Allah ki taraf se ek muhafiz rehta hai aur subah tak shaitan qareeb nahin aata. Har farz namaz ke baad bhi padhiye.", "ref": "Surah Al-Baqarah 2:255 — Sahih Bukhari"},
+  {"h": "Teen Qul (subah-shaam 3-3 baar)", "ar": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ", "ur": "Surah Ikhlas, Surah Falaq aur Surah Naas subah aur shaam 3-3 baar padhna har cheez se kaafi ho jata hai. (Upar Surah Falaq hai)", "ref": "Sunan Abu Dawud, Jami Tirmidhi"},
+  {"h": "Surah An-Naas", "ar": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ", "ur": "Waswason (buri soch) se bachne ki sab se behtareen surah.", "ref": "Surah An-Naas 114"},
+  {"h": "Sayyid-ul-Istighfar", "ar": "اللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "ur": "Jo yaqeen ke saath din mein padhe aur shaam se pehle mar jaye, ya raat mein padhe aur subah se pehle mar jaye, woh jannati hai.", "ref": "Sahih Bukhari"},
+  {"h": "SubhanAllahi wa bihamdihi (100 baar)", "ar": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ", "ur": "Jo din mein 100 baar kahe, us ke gunah maaf kar diye jaate hain chahe samandar ki jhaag ke barabar hon.", "ref": "Bukhari, Muslim"},
+  {"h": "La ilaha illallah (100 baar)", "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ", "ur": "Din mein 100 baar: 10 ghulam azad karne ka sawab, 100 nekiyan, 100 gunah maaf, aur shaam tak shaitan se hifazat.", "ref": "Bukhari, Muslim"}
+]},
+{
+"id": "duain", "emoji": "🤲", "title": "Masnoon Duaen", "sub": "Rozmarra ki sunnat duaen",
+"items": [
+  {"h": "Sone se pehle", "ar": "بِاسْمِكَ اللّٰهُمَّ أَمُوتُ وَأَحْيَا", "ro": "Bismika Allahumma amootu wa ahya", "ur": "Aye Allah, Tere naam se marta (sota) hoon aur jeeta (jaagta) hoon.", "ref": "Sahih Bukhari"},
+  {"h": "Jaagne par", "ar": "الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "ro": "Alhamdu lillahil lazee ahyana ba'da ma amatana wa ilaihin nushoor", "ref": "Sahih Bukhari"},
+  {"h": "Khane se pehle", "ar": "بِسْمِ اللّٰهِ", "ur": "Bhool jaye to: بِسْمِ اللّٰهِ أَوَّلَهُ وَآخِرَهُ (Bismillahi awwalahu wa aakhirahu)", "ref": "Abu Dawud, Tirmidhi"},
+  {"h": "Khane ke baad", "ar": "الْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنِي هٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "ur": "Jo khane ke baad yeh kahe us ke pichle gunah maaf kar diye jaate hain.", "ref": "Abu Dawud, Tirmidhi"},
+  {"h": "Ghar se nikalte waqt", "ar": "بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ", "ro": "Bismillahi tawakkaltu 'alallahi wa la hawla wa la quwwata illa billah", "ur": "Kaha jata hai: tujhe hidayat di gayi, kifayat ki gayi aur bacha liya gaya — aur shaitan door ho jata hai.", "ref": "Abu Dawud, Tirmidhi"},
+  {"h": "Bait-ul-khala jaate waqt", "ar": "اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "ur": "Nikalte waqt: غُفْرَانَكَ (Ghufranak)", "ref": "Bukhari, Muslim — Abu Dawud, Tirmidhi"},
+  {"h": "Pareshani aur gham mein (Dua-e-Yunus)", "ar": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "ur": "Jo musalman kisi bhi musibat mein yeh dua maange, Allah us ki dua qubool farmata hai.", "ref": "Surah Al-Anbiya 21:87 — Jami Tirmidhi"},
+  {"h": "Dil ki mazbooti (imaan par sabit qadmi)", "ar": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلٰى دِينِكَ", "ro": "Ya Muqallibal quloob, sabbit qalbi 'ala deenik", "ur": "Aye dilon ko palatne wale, mere dil ko apne deen par jama de. (Nabi ﷺ yeh dua kasrat se maangte the)", "ref": "Jami Tirmidhi"},
+  {"h": "Paakdamani ki dua", "ar": "اللّٰهُمَّ إِنِّي أَسْأَلُكَ الْهُدٰى وَالتُّقٰى وَالْعَفَافَ وَالْغِنٰى", "ro": "Allahumma inni as'alukal huda wat-tuqa wal 'afafa wal ghina", "ur": "Aye Allah, main Tujh se hidayat, taqwa, paakdamani aur be-niyazi maangta hoon.", "ref": "Sahih Muslim"},
+  {"h": "Safar ki dua", "ar": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُونَ", "ref": "Surah Az-Zukhruf 43:13-14 — Sahih Muslim"}
+]},
+{
+"id": "kabair", "emoji": "⚠️", "title": "Kabeera Gunah", "sub": "Bade gunah jin se bachna farz hai",
+"items": [
+  {"h": "7 halak karne wale gunah", "ur": "Nabi ﷺ ne farmaya: 7 halak karne wali cheezon se bacho — Allah ke saath shirk, jaadu, nahaq qatl, sood khana, yateem ka maal khana, jang ke din peeth pher kar bhaagna, aur paakdaman bekhabar momin aurton par tohmat lagana.", "ref": "Bukhari, Muslim"},
+  {"h": "Sab se bade gunah", "ur": "Allah ke saath shirk, walidain ki nafarmani, aur jhooti gawahi / jhooti baat.", "ref": "Bukhari, Muslim"},
+  {"h": "Zina", "ur": "Zina ke qareeb bhi na jao. Nazar, baat-cheet aur tanhai — sab us ke raaste hain.", "ref": "Surah Al-Isra 17:32"},
+  {"h": "Namaz chhorna", "ur": "Aadmi aur shirk o kufr ke darmiyan (farq) namaz chhorna hai.", "ref": "Sahih Muslim"},
+  {"h": "Sharab aur nasha", "ur": "Sharab, jua, aastane aur paanse — yeh sab napaak shaitani kaam hain, in se bacho.", "ref": "Surah Al-Ma'idah 5:90"},
+  {"h": "Chugli aur gheebat", "ur": "Chugal-khor jannat mein dakhil nahin hoga. Aur gheebat apne murda bhai ka gosht khane jaisa hai.", "ref": "Sahih Muslim — Surah Al-Hujurat 49:12"},
+  {"h": "Jhoot", "ur": "Jhoot gunah ki taraf le jata hai aur gunah jahannam ki taraf. Sach neki ki taraf aur neki jannat ki taraf.", "ref": "Bukhari, Muslim"},
+  {"h": "Tauba ka darwaza", "ur": "Har gunah ka ilaaj sachi tauba hai: gunah chhorna, sharmindagi, aur dobara na karne ka pakka irada. Agar kisi insaan ka haq hai to woh bhi wapas karna.", "ref": "Surah At-Tahrim 66:8"}
+]},
+{
+"id": "haya", "emoji": "🌸", "title": "Haya aur Nazar ki Hifazat", "sub": "Ahadees — dil ko paak rakhne ke liye",
+"items": [
+  {"h": "Haya imaan hai", "ar": "الْحَيَاءُ مِنَ الْإِيمَانِ", "ur": "Haya imaan ka hissa hai.", "ref": "Bukhari, Muslim"},
+  {"h": "Doosri nazar nahin", "ur": "Nabi ﷺ ne Ali RA se farmaya: aye Ali, ek nazar ke baad doosri nazar na daalo. Pehli (achanak) tumhare liye maaf hai, doosri nahin.", "ref": "Abu Dawud, Tirmidhi"},
+  {"h": "Aankhon ka zina", "ur": "Aankhon ka zina dekhna hai, zubaan ka zina baat karna hai, dil khwahish aur tamanna karta hai, aur sharmgah us ki tasdeeq ya inkaar karti hai.", "ref": "Bukhari, Muslim"},
+  {"h": "Jannat ki zamanat", "ur": "Jo mujhe apni zubaan aur sharmgah ki zamanat de, main use jannat ki zamanat deta hoon.", "ref": "Sahih Bukhari"},
+  {"h": "Nojawanon ko nasihat", "ur": "Aye nojawano! Tum mein se jo nikah ki taqat rakhe woh nikah kare, yeh nigah ko neecha aur sharmgah ko mehfooz rakhta hai. Aur jo na rakhe woh roze rakhe, yeh us ke liye dhaal hai.", "ref": "Bukhari, Muslim"},
+  {"h": "Dil par siyah nuqta", "ur": "Momin jab gunah karta hai to us ke dil par ek siyah nuqta lag jata hai. Agar tauba kar le to dil saaf ho jata hai, aur agar gunah badhta rahe to nuqta badhta jata hai.", "ref": "Tirmidhi, Ibn Majah"},
+  {"h": "Jab haya na rahe", "ur": "Pichle nabiyon ki baaton mein se jo logon tak pahunchi: jab tum mein haya na rahe to jo chaho karo.", "ref": "Sahih Bukhari"},
+  {"h": "Tanhai ke gunah", "ur": "Kuch log qayamat ke din Tihama ke pahadon jaisi nekiyan layenge, magar Allah unhein ura hua ghubar bana dega — woh log jab tanhai mein Allah ki haram ki hui cheezon ko paate to un ki behurmati karte.", "ref": "Sunan Ibn Majah"}
+]},
+{
+"id": "arsh", "emoji": "☀️", "title": "Arsh ke Saaye wale 7 Log", "sub": "Jis din koi saaya nahin hoga",
+"items": [
+  {"h": "Hadees", "ur": "Saat log aise hain jinhein Allah us din apne saaye mein jagah dega jis din us ke saaye ke siwa koi saaya nahin hoga:", "ref": "Bukhari, Muslim"},
+  {"h": "1. Adil hukmran", "ur": "Insaaf karne wala hakim."},
+  {"h": "2. Ibadat mein pala nojawan", "ur": "Woh nojawan jo Allah ki ibadat mein pala barha."},
+  {"h": "3. Masjid se laga dil", "ur": "Woh shakhs jis ka dil masjid mein atka rehta hai."},
+  {"h": "4. Allah ke liye mohabbat", "ur": "Do aadmi jo sirf Allah ke liye mohabbat karte hain, usi par milte aur usi par juda hote hain."},
+  {"h": "5. \"Main Allah se darta hoon\"", "ar": "إِنِّي أَخَافُ اللّٰهَ", "ur": "Woh shakhs jise izzat-o-mansab wali khoobsurat aurat ne gunah ki dawat di aur us ne kaha: main Allah se darta hoon."},
+  {"h": "6. Chhupa kar sadqa", "ur": "Jis ne aise chhupa kar sadqa diya ke baayein haath ko bhi khabar na hui ke daayein ne kya diya."},
+  {"h": "7. Tanhai ke aansu", "ur": "Jis ne tanhai mein Allah ko yaad kiya aur us ki aankhein beh padin."}
+]},
+{
+"id": "nafs", "emoji": "🧠", "title": "Zehn aur Nafs par Qaboo", "sub": "Gunah ki soch se bachne ke amli tareeqe",
+"items": [
+  {"h": "1. Pehle khayal par ruk jaiye", "ur": "Gunah ek khayal se shuru hota hai. Shaitan qadam qadam le jata hai — pehla qadam hi rok dijiye. Khayal aate hi A'oozu billah padhiye aur jagah/kaam badal dijiye.", "ref": "Surah An-Nur 24:21 — shaitan ke qadmon ki pairwi na karo"},
+  {"h": "2. Tanhai aur faraghat se bachiye", "ur": "Do neimatein aisi hain jin mein aksar log ghaate mein hain: sehat aur faraghat. Khaali waqt ko kaam, warzish, ilm ya logon ke saath guzariye.", "ref": "Sahih Bukhari"},
+  {"h": "3. Phone ko qaboo kijiye", "ur": "Raat ko phone bistar se door rakhiye. Gunah wali apps aur accounts delete kijiye. Phone mein content filter/parental control lagaiye. Bathroom aur bistar par phone na le jayein."},
+  {"h": "4. Roza — dhaal", "ur": "Khwahish zyada ho to nafli roze rakhiye (Peer aur Jumeraat sunnat hain). Roza nafs ke liye dhaal hai.", "ref": "Bukhari, Muslim"},
+  {"h": "5. Achhi sohbat", "ur": "Aadmi apne dost ke deen par hota hai, to dekho kis se dosti karte ho. Namazi aur nek doston ke saath rahiye.", "ref": "Abu Dawud, Tirmidhi"},
+  {"h": "6. Namaz waqt par", "ur": "Namaz behayai aur burai se rokti hai. Paanch waqt ki namaz din ko paanch hisson mein baant kar gunah ka raasta band karti hai.", "ref": "Surah Al-Ankabut 29:45"},
+  {"h": "7. Neend aur warzish", "ur": "Der raat jaagna aur thakan gunah ke sab se bade darwaze hain. Isha ke baad jaldi soiye, Fajr par uthiye, roz warzish ya walk kijiye."},
+  {"h": "8. Gunah ke baad foran neki", "ur": "Jahan bhi raho Allah se daro, aur burai ke baad neki karo woh use mita degi, aur logon se achhe akhlaaq se pesh aao.", "ref": "Jami Tirmidhi"},
+  {"h": "9. Maut aur qabr ki yaad", "ur": "Lazzaton ko tod dene wali cheez (maut) ko kasrat se yaad karo.", "ref": "Tirmidhi, Nasai, Ibn Majah"},
+  {"h": "10. Dua karte rahiye", "ar": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلٰى دِينِكَ", "ur": "Dil Allah ke haath mein hai. Har namaz ke baad yeh dua maangiye.", "ref": "Jami Tirmidhi"}
+]},
+{
+"id": "jumuah", "emoji": "🕋", "title": "Jumu'ah ke Aadaab", "sub": "Hafte ka sab se behtareen din",
+"items": [
+  {"h": "Sab se behtar din", "ur": "Sab se behtareen din jis par suraj nikla Jumu'ah ka din hai. Isi din Adam AS paida kiye gaye aur isi din qayamat qaim hogi.", "ref": "Sahih Muslim"},
+  {"h": "Ghusl", "ur": "Jab tum mein se koi Jumu'ah ke liye aaye to ghusl kare.", "ref": "Bukhari, Muslim"},
+  {"h": "Jaldi masjid jana", "ur": "Jo pehli ghari mein jaye goya us ne oont qurban kiya, phir gaaye, phir mendha... Imam ke aane par farishte register band kar dete hain.", "ref": "Bukhari, Muslim"},
+  {"h": "Surah Kahf", "ur": "Jo Jumu'ah ke din Surah Kahf padhe, us ke liye do Jumu'on ke darmiyan noor roshan kar diya jata hai.", "ref": "Mustadrak Hakim, Sunan al-Bayhaqi"},
+  {"h": "Durood ki kasrat", "ur": "Jumu'ah ke din mujh par kasrat se durood bheja karo.", "ref": "Sunan Abu Dawud"},
+  {"h": "Qubooliyat ki ghari", "ur": "Jumu'ah mein ek ghari aisi hai ke jo musalman us mein Allah se bhalai maange, Allah use zaroor ata farmata hai.", "ref": "Bukhari, Muslim"},
+  {"h": "Khutba khamoshi se", "ur": "Khutbe ke dauran agar tum ne saathi se kaha 'chup raho' to tum ne bhi laghw (bekaar) kaam kiya.", "ref": "Bukhari, Muslim"}
+]}
+]
