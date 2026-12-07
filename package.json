@@ -3,11 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "description": "Bachao — Gunah se Hifazat (Android + Web)",
-  "scripts": { "sync": "cap sync android" },
+  "scripts": {
+    "sync": "cap sync android"
+  },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^6.1.0",
     "@capacitor/android": "7.6.11",
     "@capacitor/core": "7.6.11",
     "@capacitor/local-notifications": "7.0.7"
   },
-  "devDependencies": { "@capacitor/cli": "7.6.11" }
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  }
 }

@@ -1,6 +1,6 @@
 /* Bachao service worker — offline + yaad-dihani notifications */
-const CACHE = 'bachao-v1';
-const FILES = ['./','index.html','style.css','app.js','manifest.json','icons/icon-192.png','icons/icon-512.png'];
+const CACHE = 'bachao-v2';
+const FILES = ['./','index.html','style.css','app.js','capacitor.js','stories.json','manifest.json','icons/icon-192.png','icons/icon-512.png','fonts/nastaliq.woff2','fonts/nastaliq-bold.woff2','fonts/amiri.woff2','audio/rain.mp3','audio/manifest.json'];
 const LINES = [
   'Allah dekh raha hai — aap mazboot hain 💪',
   'Aap ki streak qeemti hai — use bachaiye 🔥',

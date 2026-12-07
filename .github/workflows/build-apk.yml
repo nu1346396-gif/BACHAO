@@ -23,6 +23,17 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Waqiat ki Urdu awaaz banao
+        continue-on-error: true
+        run: |
+          pip install edge-tts
+          python scripts/make_audio.py
+          ls -la www/audio
+
       - name: Packages install
         run: npm ci
 
@@ -46,8 +57,10 @@ jobs:
   test:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           name: Bachao-APK
@@ -58,7 +71,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Emulator par install aur open karke check
+      - name: Emulator par install, open, alarm aur notification test
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -66,24 +79,19 @@ jobs:
           target: google_apis
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            adb install -r Bachao.apk
-            adb logcat -c
-            adb shell monkey -p com.noorullah.bachao -c android.intent.category.LAUNCHER 1
-            sleep 25
-            adb shell pidof com.noorullah.bachao && echo "APP CHAL RAHI HAI" || (echo "APP BAND HO GAYI"; adb logcat -d -b crash; exit 1)
-            adb exec-out screencap -p > screen1.png
-            adb logcat -d -b crash > crash.txt || true
-            adb logcat -d | grep -iE "Capacitor|chromium|AndroidRuntime" | tail -80 > log.txt || true
+          script: bash scripts/emulator_test.sh
 
-      - uses: actions/upload-artifact@v4
+      - name: Test screenshots save karo (ci-screens branch)
         if: always()
-        with:
-          name: Emulator-Test
-          path: |
-            screen1.png
-            crash.txt
-            log.txt
+        run: |
+          mkdir -p /tmp/s && cp -r shots/* /tmp/s/ 2>/dev/null || true
+          git config user.name "bachao-ci"
+          git config user.email "bachao-ci@users.noreply.github.com"
+          git checkout --orphan ci-screens
+          git rm -rf . -q || true
+          cp -r /tmp/s/* . 2>/dev/null || true
+          echo "run ${{ github.run_number }}" > RUN.txt
+          git add -A && git commit -qm "screens ${{ github.run_number }}" && git push -f origin ci-screens || true
 
   release:
     needs: test
@@ -96,14 +104,15 @@ jobs:
       - name: Release (download link)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Bachao v1.0.${{ github.run_number }}
+          tag_name: v2.0.${{ github.run_number }}
+          name: Bachao v2.0.${{ github.run_number }}
           make_latest: true
           files: Bachao.apk
           body: |
             🌙 **Bachao — Gunah se Hifazat** (Android)
 
-            📲 Neeche **Bachao.apk** par click kar ke download karein, phir phone mein khol kar Install karein.
-            Agar phone "unknown apps" ka poochhe to Settings mein **Allow from this source** ON kar dein.
+            ✅ Is version ko Android 14 emulator par khol kar test kiya gaya: app khulti hai, alarm lagte hain, aur app band hone par bhi notification aati hai.
+
+            📲 Neeche **Bachao.apk** par click kar ke download karein.
+            **Xiaomi / POCO / Redmi:** download ke baad **File Manager** app kholein → Downloads → Bachao.apk par tap karein → "Allow from this source" ON → Install.
             Play Protect warning aaye to **More details → Install anyway** dabayein.
-            Pehle wala version install hai aur error aaye to purani app uninstall kar ke dobara install karein.
