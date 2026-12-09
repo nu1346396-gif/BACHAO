@@ -1,0 +1,27 @@
+name: Quran data lao (ek dafa)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/fetch_quran.py]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/fetch_quran.py
+      - name: Commit
+        run: |
+          git config user.name "noorify-ci"
+          git config user.email "noorify-ci@users.noreply.github.com"
+          git add www/quran
+          git commit -m "Quran data (Uthmani + Jalandhari Urdu + Pickthall English) [skip ci]" || echo "no change"
+          git push
