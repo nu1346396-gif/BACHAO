@@ -36,7 +36,9 @@ jobs:
           ls -la www/audio android/app/src/main/res/raw | head -60
 
       - name: Version
-        run: echo "{\"code\": ${{ github.run_number }}, \"name\": \"4.0.${{ github.run_number }}\"}" > www/version.json && cat www/version.json
+        run: |
+          printf '{"code": %s, "name": "4.0.%s"}\n' "${{ github.run_number }}" "${{ github.run_number }}" > www/version.json
+          cat www/version.json
 
       - name: Packages install
         run: npm ci
