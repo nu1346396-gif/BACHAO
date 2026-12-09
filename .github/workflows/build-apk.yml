@@ -35,6 +35,9 @@ jobs:
           python scripts/make_voice.py
           ls -la www/audio android/app/src/main/res/raw | head -60
 
+      - name: Version
+        run: echo "{\"code\": ${{ github.run_number }}, \"name\": \"4.0.${{ github.run_number }}\"}" > www/version.json && cat www/version.json
+
       - name: Packages install
         run: npm ci
 
@@ -49,11 +52,14 @@ jobs:
           ./gradlew assembleRelease --no-daemon
           ls app/build/outputs/apk/release/
           cp app/build/outputs/apk/release/app-release.apk ../Bachao.apk
+          cp ../Bachao.apk ../Siraaj.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: Bachao-APK
-          path: Bachao.apk
+          path: |
+            Bachao.apk
+            Siraaj.apk
 
   test:
     needs: build
@@ -105,15 +111,17 @@ jobs:
       - name: Release (download link)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.0.${{ github.run_number }}
-          name: Bachao v3.0.${{ github.run_number }}
+          tag_name: v4.0.${{ github.run_number }}
+          name: Siraaj v4.0.${{ github.run_number }}
           make_latest: true
-          files: Bachao.apk
+          files: |
+            Siraaj.apk
+            Bachao.apk
           body: |
-            🌙 **Bachao — Gunah se Hifazat** (Android)
+            🪔 **Siraaj — Noor-e-Hidayat** (Android) — Quran, Hadees, Namaz, Seerat, Sahaba, duaen, gunah se hifazat • Roman Urdu / English / اردو
 
             ✅ Android 14 emulator par test: app khulti hai, namaz/Durood/interval alarms lagte hain, aur app band hone par bhi notification aati hai.
 
-            📲 Neeche **Bachao.apk** par click kar ke download karein.
-            **Xiaomi / POCO / Redmi:** download ke baad **File Manager** app kholein → Downloads → Bachao.apk par tap karein → "Allow from this source" ON → Install.
+            📲 Neeche **Siraaj.apk** par click kar ke download karein.
+            **Xiaomi / POCO / Redmi:** download ke baad **File Manager** app kholein → Downloads → Siraaj.apk par tap karein → "Allow from this source" ON → Install.
             Play Protect warning aaye to **More details → Install anyway** dabayein.

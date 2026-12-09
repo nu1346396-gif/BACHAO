@@ -1,8 +1,11 @@
 {
-  "appId": "com.noorullah.bachao",
-  "appName": "Bachao",
+  "appId": "com.siraaj.app",
+  "appName": "Siraaj",
   "webDir": "www",
   "plugins": {
-    "LocalNotifications": { "smallIcon": "ic_stat_bachao", "iconColor": "#0f5c4d" }
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_bachao",
+      "iconColor": "#0f5c4d"
+    }
   }
 }

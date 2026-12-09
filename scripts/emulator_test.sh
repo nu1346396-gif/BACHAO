@@ -1,7 +1,9 @@
 #!/bin/bash
 # Asli Android emulator par: install, open, alarm, app band karke notification test
 set -u
-PKG=com.noorullah.bachao
+PKG=com.siraaj.app
+ACT=com.noorullah.bachao
+RCV=$PKG/$ACT.AlarmReceiver
 mkdir -p shots
 fail(){ echo "❌ TEST FAIL: $1"; adb logcat -d -b crash | tail -60; adb logcat -d | grep -iE "bachao|Capacitor|AndroidRuntime" | tail -80 > shots/log.txt; FAILED=1; }
 FAILED=0
@@ -15,18 +17,18 @@ adb shell pidof $PKG >/dev/null && echo "✅ App khul gayi aur chal rahi hai" ||
 adb exec-out screencap -p > shots/1_launch.png
 
 adb shell dumpsys alarm > shots/alarm_dump.txt
-grep -q "$PKG.INTERVAL" shots/alarm_dump.txt && echo "✅ Interval alarm laga hua hai (JS -> native kaam kar raha)" || fail "interval alarm nahin laga"
-grep -q "$PKG.DAILY" shots/alarm_dump.txt && echo "✅ Rozana motivation alarm laga hua hai" || fail "daily alarm nahin laga"
-grep -q "$PKG.PRAYER" shots/alarm_dump.txt && echo "✅ Namaz alarm laga hua hai" || fail "namaz alarm nahin laga"
-grep -q "$PKG.DUROOD" shots/alarm_dump.txt && echo "✅ Durood Sharif alarm laga hua hai" || fail "durood alarm nahin laga"
+grep -q "$ACT.INTERVAL" shots/alarm_dump.txt && echo "✅ Interval alarm laga hua hai (JS -> native kaam kar raha)" || fail "interval alarm nahin laga"
+grep -q "$ACT.DAILY" shots/alarm_dump.txt && echo "✅ Rozana motivation alarm laga hua hai" || fail "daily alarm nahin laga"
+grep -q "$ACT.PRAYER" shots/alarm_dump.txt && echo "✅ Namaz alarm laga hua hai" || fail "namaz alarm nahin laga"
+grep -q "$ACT.DUROOD" shots/alarm_dump.txt && echo "✅ Durood Sharif alarm laga hua hai" || fail "durood alarm nahin laga"
 
 # Notification turant (namaz + interval)
-adb shell am broadcast -a $PKG.TEST_PRAYER -n $PKG/.AlarmReceiver
+adb shell am broadcast -a $ACT.TEST_PRAYER -n $RCV
 sleep 7
 adb shell cmd statusbar expand-notifications; sleep 3
 adb exec-out screencap -p > shots/2a_prayer.png
 adb shell cmd statusbar collapse; sleep 1
-adb shell am broadcast -a $PKG.INTERVAL -n $PKG/.AlarmReceiver
+adb shell am broadcast -a $ACT.INTERVAL -n $RCV
 sleep 7
 adb logcat -d -s BachaoAlarm > shots/voice_log.txt
 grep -q "voice playing" shots/voice_log.txt && echo "✅ Urdu awaaz chali" || echo "ℹ️ Emulator mein awaaz nahin chali (emulator -noaudio): $(grep voice shots/voice_log.txt | tail -2)"
@@ -45,14 +47,14 @@ adb logcat -c
 echo "⏳ 5 min interval ke asli alarm ka intezar (app band hai)..."
 for i in $(seq 1 44); do
   sleep 10
-  if adb logcat -d -s BachaoAlarm | grep -q "fired $PKG.INTERVAL"; then echo "✅ App band hone ke bawajood alarm baja ($((i*10)) sec)"; ALARM_OK=1; break; fi
+  if adb logcat -d -s BachaoAlarm | grep -q "fired $ACT.INTERVAL"; then echo "✅ App band hone ke bawajood alarm baja ($((i*10)) sec)"; ALARM_OK=1; break; fi
 done
 [ "${ALARM_OK:-0}" = 1 ] || fail "app band hone par alarm nahin baja"
 sleep 3
 adb shell cmd statusbar expand-notifications; sleep 3
 adb exec-out screencap -p > shots/3_after_close.png
 adb shell cmd statusbar collapse
-adb shell dumpsys alarm | grep -q "$PKG.INTERVAL" && echo "✅ Agla alarm khud lag gaya" || fail "agla alarm nahin laga"
+adb shell dumpsys alarm | grep -q "$ACT.INTERVAL" && echo "✅ Agla alarm khud lag gaya" || fail "agla alarm nahin laga"
 
 adb logcat -d | grep -iE "bachao|Capacitor|AndroidRuntime" | tail -80 > shots/log.txt
 exit $FAILED

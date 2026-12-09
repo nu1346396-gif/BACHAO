@@ -18,7 +18,7 @@ public class AlarmReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent intent) {
         String a = intent.getAction() == null ? "" : intent.getAction();
         Log.i(AlarmScheduler.TAG, "fired " + a);
-        String clip = null;
+        String[] clip = null;
         try {
             switch (a) {
                 case AlarmScheduler.ACTION_INTERVAL:
@@ -65,7 +65,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         }
         if (clip != null) {
             PendingResult pr = goAsync();
-            AlarmScheduler.playVoice(c, clip, pr);
+            AlarmScheduler.playPlan(c, clip, pr); // tone + 5 second awaaz
         }
     }
 }

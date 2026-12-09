@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Bachao</string>
-    <string name="title_activity_main">Bachao</string>
-    <string name="package_name">com.noorullah.bachao</string>
-    <string name="custom_url_scheme">com.noorullah.bachao</string>
+    <string name="app_name">Siraaj</string>
+    <string name="title_activity_main">Siraaj</string>
+    <string name="package_name">com.siraaj.app</string>
+    <string name="custom_url_scheme">com.siraaj.app</string>
 </resources>

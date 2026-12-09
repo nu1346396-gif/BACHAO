@@ -1,8 +1,8 @@
 {
-  "name": "bachao",
+  "name": "siraaj",
   "version": "1.0.0",
   "private": true,
-  "description": "Bachao — Gunah se Hifazat (Android + Web)",
+  "description": "Siraaj \u2014 Islamic companion (Android + Web)",
   "scripts": {
     "sync": "cap sync android"
   },

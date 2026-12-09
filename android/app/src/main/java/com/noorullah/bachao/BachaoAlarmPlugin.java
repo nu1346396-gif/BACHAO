@@ -33,6 +33,10 @@ public class BachaoAlarmPlugin extends Plugin {
         if (call.hasOption("sound")) e.putBoolean("sound", call.getBoolean("sound", true));
         if (call.hasOption("ongoing")) e.putBoolean("ongoing", call.getBoolean("ongoing", true));
         if (call.hasOption("voice")) e.putBoolean("voice", call.getBoolean("voice", true));
+        if (call.hasOption("lang")) e.putString("lang", call.getString("lang", "ro"));
+        if (call.hasOption("tone")) e.putString("tone", call.getString("tone", "noor"));
+        JSONArray remote = call.getArray("remote");
+        if (remote != null) e.putString("remote", remote.toString());
         if (call.hasOption("duroodEvery")) e.putInt("duroodEvery", call.getInt("duroodEvery", 0));
         if (call.hasOption("prayerOn")) e.putBoolean("prayerOn", call.getBoolean("prayerOn", true));
         if (call.hasOption("asrFactor")) e.putInt("asrFactor", call.getInt("asrFactor", 2));
@@ -62,15 +66,30 @@ public class BachaoAlarmPlugin extends Plugin {
 
     @PluginMethod
     public void testNow(PluginCall call) {
-        String clip = AlarmScheduler.showInterval(getContext());
-        if (clip != null) AlarmScheduler.playVoice(getContext(), clip, null);
+        String[] plan = AlarmScheduler.showInterval(getContext());
+        if (plan != null) AlarmScheduler.playPlan(getContext(), plan, null);
         call.resolve(status(getContext()));
+    }
+
+    /** Phone se chuni hui apni tone app ke andar mehfooz karo */
+    @PluginMethod
+    public void saveTone(PluginCall call) {
+        String data = call.getString("data");
+        if (data == null) { call.reject("no data"); return; }
+        try {
+            byte[] bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT);
+            java.io.FileOutputStream fo = new java.io.FileOutputStream(AlarmScheduler.customTone(getContext()));
+            fo.write(bytes); fo.close();
+            AlarmScheduler.prefs(getContext()).edit().putString("tone", "custom").apply();
+            AlarmScheduler.playPlan(getContext(), new String[]{AlarmScheduler.customTone(getContext()).getAbsolutePath(), null}, null);
+            call.resolve(status(getContext()));
+        } catch (Exception ex) { call.reject(ex.getMessage()); }
     }
 
     @PluginMethod
     public void testPrayer(PluginCall call) {
-        String clip = AlarmScheduler.showPrayerTest(getContext());
-        if (clip != null) AlarmScheduler.playVoice(getContext(), clip, null);
+        String[] plan = AlarmScheduler.showPrayerTest(getContext());
+        if (plan != null) AlarmScheduler.playPlan(getContext(), plan, null);
         call.resolve(status(getContext()));
     }
 

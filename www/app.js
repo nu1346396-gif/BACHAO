@@ -2,7 +2,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const KEY = 'bachao_v1';
+const KEY = 'bachao_v1'; // purana data mehfooz rahe
 const DAY = 86400000;
 
 /* ------------------------------------------------------------------ data */
@@ -69,9 +69,12 @@ function defaults(){
   return {start:Date.now(), best:0, reasons:['Allah ko raazi karna','Apni izzat aur sukoon ke liye'], log:[], daily:{},
     interval:5, sound:true, ongoing:true, times:DEFAULT_TIMES.slice(), tasbeeh:0, zikr:0, ayat:0, announced:0,
     onboarded:false, storyDone:[], music:'off', vol:35, font:1.3, autoNext:true, speed:1, naatName:'',
-    lat:null, lng:null, city:'', prayerOn:true, asr:2, duroodEvery:60, voice:true, prayed:{}, geminiKey:'', files:[], lfont:1};
+    lat:null, lng:null, city:'', prayerOn:true, asr:2, duroodEvery:60, voice:true, prayed:{}, geminiKey:'', files:[], lfont:1, lang:'ro', tone:'noor'};
 }
 let S = load();
+let LANG = S.lang || 'ro';
+function T(s){ return s; } // i18n.js ise asal tarjume se badal deta hai
+const I18N_READY = new Promise(r=>window.addEventListener('i18n-ready', r, {once:true}));
 function load(){
   try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d) return Object.assign(defaults(), d); }catch(e){}
   return defaults();
@@ -99,7 +102,7 @@ async function syncNative(){
   try{
     const opt = {interval:S.interval, start:S.start, sound:S.sound, ongoing:S.ongoing, times:S.times,
       messages:NOTIF_LINES, morning:MORNING_LINES, voice:S.voice, duroodEvery:S.duroodEvery, prayerOn:S.prayerOn, asrFactor:S.asr,
-      prayedKeys:Object.keys(S.prayed||{}).slice(-20)};
+      prayedKeys:Object.keys(S.prayed||{}).slice(-20), lang:S.lang||'ro', tone:S.tone||'noor'};
     if(S.lat!=null && S.lng!=null){ opt.lat=S.lat; opt.lng=S.lng; }
     alarmStatus = await Alarm.configure(opt);
   }catch(e){ console.log('alarm configure error', e); }
@@ -189,7 +192,7 @@ function renderAyat(){ const m = MESSAGES[S.ayat % MESSAGES.length]; const c=$('
   $('#ayatAr').textContent=m.ar; $('#ayatUr').textContent=m.ur; $('#ayatRef').textContent='— '+m.ref; }
 $('#nextAyat').onclick = () => { S.ayat++; save(); renderAyat(); };
 function renderReasons(){
-  $('#reasonList').innerHTML = S.reasons.map((r,i)=>`<li><span>• ${esc(r)}</span><button data-i="${i}">✕</button></li>`).join('') || '<li class="muted">Abhi koi wajah nahin likhi</li>';
+  $('#reasonList').innerHTML = S.reasons.map((r,i)=>`<li><span class="no-tr">• ${esc(r)}</span><button data-i="${i}">✕</button></li>`).join('') || '<li class="muted">Abhi koi wajah nahin likhi</li>';
   $$('#reasonList button').forEach(b=>b.onclick=()=>{S.reasons.splice(b.dataset.i,1);save();renderReasons();});
 }
 $('#addReason').onclick = () => { const v=$('#reasonInput').value.trim(); if(!v) return; S.reasons.push(v); $('#reasonInput').value=''; save(); renderReasons(); toast('Wajah save ho gayi 💪'); };
@@ -204,26 +207,26 @@ function showSOS(step='start'){
   const box = $('#sosStep'); const m = rnd(MESSAGES); const st = STORIES.length ? rnd(STORIES) : null;
   const steps = {
     start: `${dots('start')}<div class="big-emoji">🤍</div><h2>Ruk jaiye. Aap akele nahin.</h2>
-      <p>Yeh khwahish samandar ki lehar ki tarah hai — <b>10-15 minute</b> mein khud utar jati hai. Bas itni der mazboot rahiye.</p>
-      <p class="arabic">أَعُوذُ بِٱللَّٰهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ</p><p>Pehle dil se <b>A'oozu billahi minash shaitanir rajeem</b> padhiye.</p>
+      <p>${T('Yeh khwahish samandar ki lehar ki tarah hai — <b>10-15 minute</b> mein khud utar jati hai. Bas itni der mazboot rahiye.')}</p>
+      <p class="arabic">أَعُوذُ بِٱللَّٰهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ</p><p>${T("Pehle dil se <b>A'oozu billahi minash shaitanir rajeem</b> padhiye.")}</p>
       <button class="btn" data-go="breath">Padh liya — aage chalein ›</button>`,
     breath: `${dots('breath')}<h2>Saans lijiye 🌬️</h2><div class="breath" id="breathCircle">Saans andar</div>
-      <p>Har saans ke saath dil mein <b>"Allah"</b> kahiye.</p><div class="timer" id="sosTime">1:00</div>
+      <p>${T('Har saans ke saath dil mein <b>"Allah"</b> kahiye.')}</p><div class="timer" id="sosTime">1:00</div>
       <button class="btn" data-go="move">Aage ›</button>`,
     move: `${dots('move')}<h2>Jagah badal dijiye 🚶</h2>
-      <p>✔️ Phone neeche rakhiye ya band kar dijiye<br>✔️ Kamre se bahar niklein, logon ke beech jayen<br>✔️ <b>Wuzu</b> kijiye — thanda paani chehre par<br>✔️ 2 rakat nafl padhiye</p>
+      <p>${T('✔️ Phone neeche rakhiye ya band kar dijiye<br>✔️ Kamre se bahar niklein, logon ke beech jayen<br>✔️ <b>Wuzu</b> kijiye — thanda paani chehre par<br>✔️ 2 rakat nafl padhiye')}</p>
       <div class="timer" id="sosTime">10:00</div><p>Timer khatam hone tak in mein se koi kaam kijiye.</p>
       ${st?`<button class="chip" data-story="${st.id}">📖 Tab tak ek waqia sunein</button><br>`:''}
       <button class="btn" data-go="remind">Aage ›</button>`,
     remind: `${dots('remind')}<h2>Yaad rakhiye ✨</h2><p class="arabic">${m.ar}</p><p>${m.ur}</p><p style="opacity:.7">— ${m.ref}</p>
-      ${S.reasons.length?'<p><b>Aap ki apni wajah:</b><br>'+S.reasons.map(esc).join('<br>')+'</p>':''}
+      ${S.reasons.length?'<p><b>'+T('Aap ki apni wajah:')+'</b><br><span class="no-tr">'+S.reasons.map(esc).join('<br>')+'</span></p>':''}
       <button class="btn" data-go="won">✅ Main bach gaya, Alhamdulillah</button><br><button class="chip" data-go="breath">Abhi bhi mushkil hai</button>`,
     won: `<div class="big-emoji">🏆</div><h2>MashaAllah!</h2><p>Aap ne shaitan ko hara diya. Yeh jeet Allah ke haan likhi gayi.</p>
       <p>Is waqt kaisa mehsoos ho raha tha? (pattern samajhne ke liye)</p>
       <div>${['Akela tha','Bore tha','Thaka hua','Pareshan/ghussa','Raat der tak jaga','Phone/social media'].map(f=>`<button class="chip" data-feel="${f}">${f}</button>`).join('')}</div>`,
     tauba: `<div class="big-emoji">🤲</div><h2>Tauba ka darwaza khula hai</h2>
       <p class="arabic">${MESSAGES[11].ar}</p><p>${MESSAGES[11].ur}</p>
-      <p>Abhi: wuzu karein, 2 rakat <b>Salat-ut-Tauba</b> padhein, sache dil se maafi maangein aur pakka irada karein. Mayoosi shaitan ka hathiyar hai — aap phir se shuru kar sakte hain.</p>
+      <p>${T('Abhi: wuzu karein, 2 rakat <b>Salat-ut-Tauba</b> padhein, sache dil se maafi maangein aur pakka irada karein. Mayoosi shaitan ka hathiyar hai — aap phir se shuru kar sakte hain.')}</p>
       <p class="arabic">أَسْتَغْفِرُ ٱللَّٰهَ رَبِّي مِن كُلِّ ذَنْبٍ وَأَتُوبُ إِلَيْهِ</p>
       <button class="chip" data-story="9">📖 "Baar baar giro, baar baar utho" sunein</button><br>
       <button class="btn" data-go="close">InshaAllah, naye sire se 💪</button>`
@@ -244,14 +247,15 @@ $('#sosClose').onclick = closeSOS;
 /* ------------------------------------------------------------------ stories */
 let STORIES = [], AUDIO = {};
 async function loadStories(){
-  try{ STORIES = await (await fetch('stories.json')).json(); }catch(e){ STORIES=[]; }
+  try{ STORIES = await LIB.stories(); }catch(e){ STORIES=[]; }
   try{ AUDIO = await (await fetch('audio/manifest.json')).json(); }catch(e){ AUDIO={}; }
   renderStoryList(); renderTeaser();
 }
 function renderStoryList(){
-  $('#storyList').innerHTML = STORIES.map((s,i)=>`<div class="card story reveal" data-i="${i}">
+  const urT = (LANG==='ur');
+  $('#storyList').innerHTML = STORIES.map((s,i)=>`<div class="card story reveal no-tr" data-i="${i}">
       <div class="s-emoji">${s.emoji}</div>
-      <div class="s-body"><div class="urdu s-title">${esc(s.title)}</div><div class="s-roman">${esc(s.roman)}</div>
+      <div class="s-body"><div class="${urT?'urdu ':''}s-title">${esc(s.title)}</div><div class="s-roman">${esc(urT?s.ref:s.ref)}</div>
       ${S.storyDone.includes(s.id)?'<div class="s-done">✓ Sun liya</div>':''}</div>
       <button class="s-play" data-play="${i}">▶</button></div>`).join('');
   $$('#storyList .story').forEach(el=>el.onclick=e=>{ const p=e.target.closest('[data-play]'); openStory(+el.dataset.i, !!p); });
@@ -259,7 +263,7 @@ function renderStoryList(){
 function renderTeaser(){
   if(!STORIES.length){ $('#storyTeaser').classList.add('hidden'); return; }
   const idx = Math.floor(Date.now()/DAY) % STORIES.length, s = STORIES[idx];
-  $('#teaserBody').innerHTML = `<div class="story" id="teaserStory"><div class="s-emoji">${s.emoji}</div><div class="s-body"><div class="urdu s-title">${esc(s.title)}</div><div class="s-roman">${esc(s.ref)}</div></div><button class="s-play">▶</button></div>`;
+  $('#teaserBody').innerHTML = `<div class="story no-tr" id="teaserStory"><div class="s-emoji">${s.emoji}</div><div class="s-body"><div class="${LANG==='ur'?'urdu ':''}s-title">${esc(s.title)}</div><div class="s-roman">${esc(s.ref)}</div></div><button class="s-play">▶</button></div>`;
   $('#teaserStory').onclick = () => openStory(idx, true);
 }
 $('#playAll').onclick = () => { S.autoNext=true; save(); openStory(0, true); };
@@ -272,14 +276,16 @@ function openStory(i, autoplay){
   stopPlayback(); cur = i; const s = STORIES[i];
   $('#reader').classList.remove('hidden');
   $('#rEmoji').textContent = s.emoji; $('#rTitle').textContent = s.title; $('#rRef').textContent = s.ref;
+  $('#rTitle').classList.toggle('urdu', LANG==='ur'); $('#rText').classList.toggle('urdu', LANG==='ur'); $('#rText').classList.add('no-tr'); $('#rTitle').classList.add('no-tr');
   paras = s.text.split(/\n\n+/);
-  $('#rText').innerHTML = paras.map((p,k)=>`<p data-k="${k}" class="${p.startsWith('سبق')?'lesson':''}">${esc(p)}</p>`).join('');
+  $('#rText').innerHTML = paras.map((p,k)=>`<p data-k="${k}" class="${/^(سبق|Sabaq|Lesson)/.test(p)?'lesson':''}">${esc(p)}</p>`).join('');
   $('#rText').style.fontSize = S.font+'rem';
   $('#readerCount').textContent = `Waqia ${i+1} / ${STORIES.length}`;
   $('#readerBody').scrollTop = 0;
   $('#pAuto').checked = S.autoNext; $('#pSpeed').textContent = S.speed.toFixed(1)+'x';
-  mode = AUDIO[String(s.id)] ? 'audio' : 'tts';
-  if(mode==='audio'){ A.src = `audio/story-${s.id}.mp3`; A.playbackRate = S.speed; $('#pMode').textContent = '🎙️ Urdu awaaz'; }
+  const aKey = (LANG==='en' ? 'en-' : '') + s.id;
+  mode = AUDIO[aKey] ? 'audio' : 'tts';
+  if(mode==='audio'){ A.src = LANG==='en' ? `audio/en/story-${s.id}.mp3` : `audio/story-${s.id}.mp3`; A.playbackRate = S.speed; $('#pMode').textContent = '🎙️ Urdu awaaz'; }
   else { A.removeAttribute('src'); $('#pMode').textContent = NATIVE ? '🗣️ Phone ki Urdu awaaz (paragraph highlight hoga)' : '🗣️ Browser ki awaaz'; ttsIdx = 0; }
   $('#pSeek').value = 0; $('#pCur').textContent='0:00'; $('#pDur').textContent = mode==='tts' ? `${paras.length} hisse` : '0:00';
   setPlayIcon(false);
@@ -322,7 +328,7 @@ async function speakFrom(k){
 async function ttsSay(text, my){
   text = text.replace(/[ﷺ]/g,' صلی اللہ علیہ وسلم ');
   if(TTS){
-    try{ await TTS.speak({text, lang:'ur-PK', rate:0.9*S.speed, pitch:1.0, volume:1.0, category:'playback'}); return true; }
+    try{ await TTS.speak({text, lang:LANG==='en'?'en-US':'ur-PK', rate:0.9*S.speed, pitch:1.0, volume:1.0, category:'playback'}); return true; }
     catch(e){
       if(my!==ttsToken) return true;               // user ne khud roka
       try{ await TTS.speak({text, lang:'ur', rate:0.9*S.speed}); return true; }catch(e2){ return my!==ttsToken; }
@@ -438,12 +444,12 @@ $('#setupCard').addEventListener('click', async e => {
   if(b.dataset.act==='notif') return askNotif();
   if(!Alarm) return;
   if(b.dataset.act==='battery'){ await Alarm.openBattery(); toast('"Allow" / "No restrictions" chunein'); }
-  if(b.dataset.act==='autostart'){ await Alarm.openAutostart(); toast('Bachao ka switch ON kar dein'); }
+  if(b.dataset.act==='autostart'){ await Alarm.openAutostart(); toast(T('Siraaj ka switch ON kar dein')); }
 });
 
 /* web (website) notifications — sirf jab page khula ho */
 let webTimer=null, swReg=null;
-function webNotify(body){ const o={body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'bachao',vibrate:[100,50,100]}; try{ swReg ? swReg.showNotification('🌙 Bachao', o) : new Notification('🌙 Bachao', o); }catch(e){} }
+function webNotify(body){ const o={body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'bachao',vibrate:[100,50,100]}; try{ swReg ? swReg.showNotification('🪔 Siraaj', o) : new Notification('🪔 Siraaj', o); }catch(e){} }
 function startWebTimers(){ if(NATIVE) return; clearInterval(webTimer); if(!S.interval || !window.Notification || Notification.permission!=='granted') return; webTimer=setInterval(()=>webNotify(rnd(NOTIF_LINES)), S.interval*60000); }
 async function registerSW(){ if(NATIVE || !('serviceWorker' in navigator)) return; try{ swReg = await navigator.serviceWorker.register('sw.js'); }catch(e){} }
 
@@ -493,18 +499,18 @@ function onboard(step=0){
   const xiaomi = alarmStatus && /xiaomi|redmi|poco/i.test(alarmStatus.manufacturer||'');
   const steps = [
     `<div class="big-emoji">🌙</div><p class="arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><h2>Assalamu Alaikum!</h2>
-     <p>Gunah chhorne ka irada hi bohat badi neki hai. <b>Bachao</b> har qadam par aap ke saath rahegi — live streak timer, SOS madad, tafseeli waqiat awaaz ke saath, aur alarm jaisi yaad-dihani.</p>
+     <p>${T('<b>Siraaj</b> aap ka mukammal Islamic saathi hai — Quran tarjume ke saath, Hadees, namaz ke auqaat aur yaad-dihani, Seerat, Sahaba, duaen, aur gunah se hifazat.')}</p>
      <p class="muted small">🔒 Sab kuch sirf aap ke phone mein. Koi account nahin.</p><button class="btn" data-n="1">Shuru karein ›</button>`,
     `<div class="big-emoji">⏰</div><h2>Kitni der baad yaad dilayein?</h2><p>App band ho, net off ho, tab bhi notification aayegi.</p>
      <div class="chips center">${INTERVALS.filter(i=>i[0]).map(([v,l])=>`<button class="chip ${S.interval===v?'on':''}" data-iv="${v}">${l}</button>`).join('')}</div>
      <button class="btn" data-n="2">🔔 Notifications allow karein ›</button>`,
     `<div class="big-emoji">🛡️</div><h2>Ek aakhri zaroori kaam</h2>
-     <p>${xiaomi?'Aap ka phone <b>Xiaomi/POCO</b> hai — yeh band apps ki notifications rok deta hai.':'Kuch phones band apps ki notifications rok dete hain.'} Neeche dono buttons dabakar allow kar dein:</p>
+     <p>${xiaomi?T('Aap ka phone <b>Xiaomi/POCO</b> hai — yeh band apps ki notifications rok deta hai.'):T('Kuch phones band apps ki notifications rok dete hain.')} ${T('Neeche dono buttons dabakar allow kar dein:')}</p>
      <button class="chip" data-a="battery">🔋 Battery: No restrictions</button><br>
      <button class="chip" data-a="autostart">🚀 Autostart ON</button>
-     <p class="muted small">Autostart screen par Bachao ka switch ON karein, phir wapas aa jayen.</p>
+     <p class="muted small">${T('Autostart screen par Siraaj ka switch ON karein, phir wapas aa jayen.')}</p>
      <button class="btn" data-n="3">Ho gaya ›</button>`,
-    `<div class="big-emoji">🏆</div><h2>MashaAllah, sab tayyar!</h2><p>Aap ki streak abhi se shuru hai. Jab bhi dil kare, <b>SOS</b> dabayein. Waqiat tab mein 10 sabaq-amoz waqiat aap ka intezar kar rahe hain.</p>
+    `<div class="big-emoji">🏆</div><h2>${T('MashaAllah, sab tayyar!')}</h2><p>${T('Apni zuban kabhi bhi upar 🌐 se badal sakte hain. Jab bhi gunah ka dil kare, <b>SOS</b> dabayein. Quran, Hadees aur Ilm tab aap ka intezar kar rahe hain.')}</p>
      <button class="btn" data-n="done">Bismillah 💪</button>`
   ];
   box.innerHTML = steps[step];
@@ -530,10 +536,10 @@ loadStories();
 setInterval(renderStreak, 1000);
 if(NATIVE){
   $('#apkBtn').classList.add('hidden');
-  syncNative().then(()=>{ if(!S.onboarded) onboard(0); });
+  Promise.all([syncNative(), I18N_READY]).then(()=>{ if(!S.onboarded) onboard(0); });
 } else {
   registerSW().then(startWebTimers);
-  if(!S.onboarded) onboard(0);
+  if(!S.onboarded) I18N_READY.then(()=>onboard(0));
 }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ renderStreak(); renderDaily(); refreshStatus(); } });
 // pehli tap par background awaaz (browser autoplay rule)

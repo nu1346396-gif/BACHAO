@@ -1,6 +1,6 @@
 /* Bachao service worker — offline + yaad-dihani notifications */
-const CACHE = 'bachao-v3';
-const FILES = ['./','index.html','style.css','app.js','capacitor.js','stories.json','manifest.json','icons/icon-192.png','icons/icon-512.png','fonts/nastaliq.woff2','fonts/nastaliq-bold.woff2','fonts/amiri.woff2','audio/rain.mp3','audio/manifest.json','islam.js','learn.json','faq.json'];
+const CACHE = 'siraaj-v4';
+const FILES = ['./','index.html','style.css','app.js','capacitor.js','islam.js','i18n.js','library.js','admin.js','manifest.json','version.json','icons/icon-192.png','icons/icon-512.png','fonts/nastaliq.woff2','fonts/nastaliq-bold.woff2','fonts/amiri.woff2','content/i18n.json','quran/index.json','hadith/index.json','audio/manifest.json'];
 const LINES = [
   'Allah dekh raha hai — aap mazboot hain 💪',
   'Aap ki streak qeemti hai — use bachaiye 🔥',
@@ -11,7 +11,7 @@ const LINES = [
 ];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'bachao-data').map(k => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'bachao-data' && k !== 'siraaj-hadith').map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {

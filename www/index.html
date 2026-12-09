@@ -1,341 +1,383 @@
 <!DOCTYPE html>
+
 <html lang="ur">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b3d33">
-<meta name="description" content="Bachao — gunahon se bachne ki app: live streak timer, SOS madad, tafseeli waqiat awaaz ke saath, alarm jaisi yaad-dihani.">
-<title>Bachao — Gunah se Hifazat</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#0b3d33" name="theme-color"/>
+<meta content="Siraaj — mukammal Islamic app: Quran tarjume ke saath, Hadees, Namaz auqaat, Seerat, Sahaba, duaen, gunah se hifazat aur Urdu/English/Roman zubanein." name="description"/>
+<title>Siraaj — Noor-e-Hidayat</title>
+<link href="manifest.json" rel="manifest"/>
+<link href="icons/icon-192.png" rel="icon"/>
+<link href="icons/icon-192.png" rel="apple-touch-icon"/>
+<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
 <canvas id="sky"></canvas>
-
 <header class="top">
-  <div class="brand"><span class="moon">🌙</span><div><b>Bachao</b><small>Gunah se Hifazat</small></div></div>
-  <div class="topbtns">
-    <a id="apkBtn" class="chip glass" href="https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Bachao.apk">🤖 Android</a>
-    <button id="installBtn" class="chip glass hidden">📲 Install</button>
-    <button id="musicBtn" class="iconbtn glass" title="Background awaaz">🎵</button>
-  </div>
+<div class="brand"><span class="moon">🪔</span><div><b>Siraaj</b><small data-t="">Noor-e-Hidayat • Deen ka saathi</small></div></div>
+<div class="topbtns">
+<button class="chip glass" id="langBtn">🌐 RO</button>
+<a class="chip glass" data-t="" href="https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Siraaj.apk" id="apkBtn">🤖 Android</a>
+<button class="chip glass hidden" data-t="" id="installBtn">📲 Install</button>
+<button class="iconbtn glass" id="musicBtn" title="Background awaaz">🎵</button>
+</div>
 </header>
-
 <main>
 <!-- ================= HOME ================= -->
-<section id="home" class="page active">
-  <div class="card hero reveal">
-    <svg class="ring" viewBox="0 0 220 220">
-      <defs>
-        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e0a93a"/></linearGradient>
-      </defs>
-      <circle cx="110" cy="110" r="96" class="ring-bg"/>
-      <circle cx="110" cy="110" r="96" class="ring-fg" id="ringFg"/>
-    </svg>
-    <div class="hero-in">
-      <p class="lbl-sm">Saaf streak</p>
-      <div class="days"><span id="streakDays">0</span><small>din</small></div>
-      <div class="clock" id="clock"><span id="cH">00</span>:<span id="cM">00</span>:<span id="cS">00</span></div>
-      <p class="lbl-sm" id="goalText">Agla target: 1 din</p>
-    </div>
-  </div>
-  <div class="pills reveal">
-    <span class="pill" id="pillInterval">🔔 —</span>
-    <span class="pill" id="pillBest">🏆 Best: 0 din</span>
-    <span class="pill" id="pillWins">🛡️ 0 jeet</span>
-  </div>
-
-  <div class="card nextp reveal" id="homePrayer" data-goto="namaz">
-    <div><small class="muted">🕌 Agli namaz</small><b id="hpName">—</b><span id="hpTime" class="muted small"></span></div>
-    <div class="cd" id="hpCd">--:--:--</div>
-  </div>
-
-  <button id="sosBtn" class="sos reveal"><span class="sos-ic">🆘</span><span><b>Dil kar raha hai?</b><small>Abhi madad lijiye — 10 minute ka plan</small></span></button>
-
-  <div class="card ayat reveal">
-    <div class="ayat-head"><span>✨ Aaj ka paigham</span><button class="link" id="nextAyat">Agla ›</button></div>
-    <p class="arabic" id="ayatAr"></p>
-    <p id="ayatUr"></p>
-    <p class="muted small" id="ayatRef"></p>
-  </div>
-
-  <div class="card reveal" id="storyTeaser">
-    <div class="ayat-head"><span>📖 Aaj ka waqia</span><button class="link" data-goto="stories">Sab waqiat ›</button></div>
-    <div id="teaserBody"></div>
-  </div>
-
-  <div class="card reveal">
-    <h3>💪 Main kyun chhorna chahta hoon</h3>
-    <ul id="reasonList" class="reasons"></ul>
-    <div class="row"><input id="reasonInput" placeholder="Apni wajah likhein (sirf aap dekh sakte hain)"><button id="addReason" class="btn">+</button></div>
-  </div>
-
-  <button id="slipBtn" class="ghost">Mujh se ghalti ho gayi… tauba aur naya aaghaz</button>
+<section class="page active" id="home">
+<div class="banner upd hidden" id="updBanner"></div>
+<div class="banner hidden" id="annBanner"></div>
+<div class="card hero reveal">
+<svg class="ring" viewbox="0 0 220 220">
+<defs>
+<lineargradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffe29a"></stop><stop offset="1" stop-color="#e0a93a"></stop></lineargradient>
+</defs>
+<circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+<circle class="ring-fg" cx="110" cy="110" id="ringFg" r="96"></circle>
+</svg>
+<div class="hero-in">
+<p class="lbl-sm" data-t="">Saaf streak</p>
+<div class="days"><span id="streakDays">0</span><small data-t="">din</small></div>
+<div class="clock" id="clock"><span id="cH">00</span>:<span id="cM">00</span>:<span id="cS">00</span></div>
+<p class="lbl-sm" id="goalText">Agla target: 1 din</p>
+</div>
+</div>
+<div class="pills reveal">
+<span class="pill" id="pillInterval">🔔 —</span>
+<span class="pill" id="pillBest">🏆 Best: 0 din</span>
+<span class="pill" id="pillWins">🛡️ 0 jeet</span>
+</div>
+<div class="card nextp reveal" data-goto="namaz" id="homePrayer">
+<div><small class="muted" data-t="">🕌 Agli namaz</small><b id="hpName">—</b><span class="muted small" id="hpTime"></span></div>
+<div class="cd" id="hpCd">--:--:--</div>
+</div>
+<button class="sos reveal" id="sosBtn"><span class="sos-ic">🆘</span><span><b data-t="">Dil kar raha hai?</b><small data-t="">Abhi madad lijiye — 10 minute ka plan</small></span></button>
+<div class="card ayat reveal">
+<div class="ayat-head"><span data-t="">✨ Aaj ka paigham</span><button class="link" data-t="" id="nextAyat">Agla ›</button></div>
+<p class="arabic" id="ayatAr"></p>
+<p id="ayatUr"></p>
+<p class="muted small" id="ayatRef"></p>
+</div>
+<div class="card reveal" id="storyTeaser">
+<div class="ayat-head"><span data-t="">📖 Aaj ka waqia</span><button class="link" data-goto="stories" data-t="">Sab waqiat ›</button></div>
+<div id="teaserBody"></div>
+</div>
+<div class="card reveal">
+<h3 data-t="">💪 Main kyun chhorna chahta hoon</h3>
+<ul class="reasons" id="reasonList"></ul>
+<div class="row"><input data-tp="" id="reasonInput" placeholder="Apni wajah likhein (sirf aap dekh sakte hain)"/><button class="btn" id="addReason">+</button></div>
+</div>
+<button class="ghost" data-t="" id="slipBtn">Mujh se ghalti ho gayi… tauba aur naya aaghaz</button>
 </section>
-
 <!-- ================= WAQIAT ================= -->
-<section id="stories" class="page">
-  <div class="card intro reveal">
-    <h3>📖 Sabaq-amoz Waqiat</h3>
-    <p class="muted small">Quran aur sahih ahadees se. Kisi waqie par tap karein, aaram se padhein ya ▶ dabakar sunein — ek ke baad ek chalte rahenge.</p>
-    <button class="btn wide" id="playAll">▶ Sab waqiat sunein (ek ke baad ek)</button>
-  </div>
-  <div id="storyList"></div>
+<section class="page" id="stories">
+<div class="card intro reveal">
+<h3 data-t="">📖 Sabaq-amoz Waqiat</h3>
+<p class="muted small" data-t="">Quran aur sahih ahadees se. Kisi waqie par tap karein, aaram se padhein ya ▶ dabakar sunein — ek ke baad ek chalte rahenge.</p>
+<button class="btn wide" data-t="" id="playAll">▶ Sab waqiat sunein (ek ke baad ek)</button>
+</div>
+<div id="storyList"></div>
 </section>
-
 <!-- ================= YAAD-DIHANI ================= -->
-<section id="remind" class="page">
-  <div class="card reveal">
-    <h3>⏰ Har kitni der baad yaad dilayein?</h3>
-    <p class="muted small">Alarm ki tarah chalega — app band ho, net off ho, phone restart ho, tab bhi.</p>
-    <div class="chips" id="intervalChips"></div>
-    <div class="row"><input type="number" id="customInterval" min="1" max="1440" placeholder="Apne minute likhein (jaise 3)"><button class="btn" id="setCustom">Set</button></div>
-    <p class="next" id="nextText"></p>
-  </div>
-
-  <div class="card reveal">
-    <h3>⚙️ Notification ka andaaz</h3>
-    <label class="switch"><input type="checkbox" id="optSound"><span class="sl"></span><span>🔊 Ghanti ki awaaz</span></label>
-    <label class="switch"><input type="checkbox" id="optOngoing"><span class="sl"></span><span>⏱️ Notification bar mein chalta hua streak timer</span></label>
-    <label class="switch"><input type="checkbox" id="optVoice"><span class="sl"></span><span>🎙️ Notification ke saath Urdu awaaz (5 second)</span></label>
-    <p class="muted tiny">Phone silent/vibrate par ho ya call chal rahi ho to awaaz nahin aayegi — notification phir bhi aayegi.</p>
-    <label class="lbl">🌹 Durood Sharif ki yaad-dihani</label>
-    <div class="chips" id="duroodChips"></div>
-    <button class="chip" id="testNotif">🔔 Abhi test notification</button>
-  </div>
-
-  <div class="card reveal">
-    <h3>🌅 Subah aur rozana ki motivation</h3>
-    <p class="muted small">In auqaat par khaas motivation wala paigham aayega.</p>
-    <div id="timeList"></div>
-    <div class="row"><input type="time" id="timeInput" value="06:00"><button id="addTime" class="btn">+ Waqt</button></div>
-  </div>
-
-  <div class="card reveal" id="setupCard">
-    <h3>🛡️ Pakki setup (zaroor karein)</h3>
-    <p class="muted small">POCO / Xiaomi / Vivo / Oppo phones band apps ko rok dete hain. Yeh 3 kaam ek dafa kar dein, phir notification kabhi nahin rukegi.</p>
-    <div class="check-row" id="stNotif"><span>1. Notifications allow</span><button class="chip" data-act="notif">Allow</button></div>
-    <div class="check-row" id="stBattery"><span>2. Battery: No restrictions</span><button class="chip" data-act="battery">Set karein</button></div>
-    <div class="check-row" id="stAuto"><span>3. Autostart ON (Xiaomi/POCO)</span><button class="chip" data-act="autostart">Kholein</button></div>
-    <p class="muted small" id="autoHelp">Autostart screen par <b>Bachao</b> ka switch ON kar dein. Recent apps mein Bachao par lock 🔒 bhi laga dein.</p>
-    <p class="muted small web-only">🌐 Yeh website version hai. Pakki notifications ke liye upar <b>🤖 Android</b> se app download karein.</p>
-  </div>
+<section class="page" id="remind">
+<div class="card reveal">
+<h3 data-t="">⏰ Har kitni der baad yaad dilayein?</h3>
+<p class="muted small" data-t="">Alarm ki tarah chalega — app band ho, net off ho, phone restart ho, tab bhi.</p>
+<div class="chips" id="intervalChips"></div>
+<div class="row"><input data-tp="" id="customInterval" max="1440" min="1" placeholder="Apne minute likhein (jaise 3)" type="number"/><button class="btn" data-t="" id="setCustom">Set</button></div>
+<p class="next" id="nextText"></p>
+</div>
+<div class="card reveal">
+<h3 data-t="">⚙️ Notification ka andaaz</h3>
+<label class="switch"><input id="optSound" type="checkbox"/><span class="sl"></span><span data-t="">🔊 Ghanti ki awaaz</span></label>
+<label class="switch"><input id="optOngoing" type="checkbox"/><span class="sl"></span><span data-t="">⏱️ Notification bar mein chalta hua streak timer</span></label>
+<label class="switch"><input id="optVoice" type="checkbox"/><span class="sl"></span><span data-t="">🎙️ Notification ke saath Urdu awaaz (5 second)</span></label>
+<p class="muted tiny" data-t="">Phone silent/vibrate par ho ya call chal rahi ho to awaaz nahin aayegi — notification phir bhi aayegi.</p>
+<label class="lbl" data-t="">🎵 Notification ki tone</label>
+<div class="chips" id="toneChips"></div>
+<label class="chip filelbl">📂 Phone se apni tone<input accept="audio/*" hidden="" id="toneFile" type="file"/></label>
+<label class="lbl" data-t="">🌹 Durood Sharif ki yaad-dihani</label>
+<div class="chips" id="duroodChips"></div>
+<button class="chip" data-t="" id="testNotif">🔔 Abhi test notification</button>
+</div>
+<div class="card reveal">
+<h3 data-t="">🌅 Subah aur rozana ki motivation</h3>
+<p class="muted small" data-t="">In auqaat par khaas motivation wala paigham aayega.</p>
+<div id="timeList"></div>
+<div class="row"><input id="timeInput" type="time" value="06:00"/><button class="btn" data-t="" id="addTime">+ Waqt</button></div>
+</div>
+<div class="card reveal" id="setupCard">
+<h3 data-t="">🛡️ Pakki setup (zaroor karein)</h3>
+<p class="muted small" data-t="">POCO / Xiaomi / Vivo / Oppo phones band apps ko rok dete hain. Yeh 3 kaam ek dafa kar dein, phir notification kabhi nahin rukegi.</p>
+<div class="check-row" id="stNotif"><span data-t="">1. Notifications allow</span><button class="chip" data-act="notif" data-t="">Allow</button></div>
+<div class="check-row" id="stBattery"><span data-t="">2. Battery: No restrictions</span><button class="chip" data-act="battery" data-t="">Set karein</button></div>
+<div class="check-row" id="stAuto"><span data-t="">3. Autostart ON (Xiaomi/POCO)</span><button class="chip" data-act="autostart" data-t="">Kholein</button></div>
+<p class="muted small" data-th="" id="autoHelp">Autostart screen par <b>Siraaj</b> ka switch ON kar dein. Recent apps mein Siraaj par lock 🔒 bhi laga dein.</p>
+<p class="muted small web-only" data-th="">🌐 Yeh website version hai. Pakki notifications ke liye upar <b>🤖 Android</b> se app download karein.</p>
+</div>
 </section>
-
 <!-- ================= NEKIYAN ================= -->
-<section id="daily" class="page">
-  <div class="card reveal">
-    <h3>✅ Aaj ki nekiyan</h3>
-    <p class="muted small">Neki gunah ko mita deti hai. Har roz naye sire se.</p>
-    <div id="checklist"></div>
-    <div class="bar"><div id="dailyBar"></div></div>
-    <p class="muted small center" id="dailyText"></p>
-  </div>
-  <div class="card reveal">
-    <h3>📿 Tasbeeh</h3>
-    <p id="tasbeehWord" class="arabic center"></p>
-    <button id="tasbeehBtn" class="counter"><span id="tasbeehCount">0</span><small id="tasbeehTarget">/33</small></button>
-    <div class="row center"><button class="chip" id="tasbeehNext">Agla zikr</button><button class="chip" id="tasbeehReset">Reset</button></div>
-  </div>
+<section class="page" id="daily">
+<div class="card reveal">
+<h3 data-t="">✅ Aaj ki nekiyan</h3>
+<p class="muted small" data-t="">Neki gunah ko mita deti hai. Har roz naye sire se.</p>
+<div id="checklist"></div>
+<div class="bar"><div id="dailyBar"></div></div>
+<p class="muted small center" id="dailyText"></p>
+</div>
+<div class="card reveal">
+<h3 data-t="">📿 Tasbeeh</h3>
+<p class="arabic center" id="tasbeehWord"></p>
+<button class="counter" id="tasbeehBtn"><span id="tasbeehCount">0</span><small id="tasbeehTarget">/33</small></button>
+<div class="row center"><button class="chip" data-t="" id="tasbeehNext">Agla zikr</button><button class="chip" data-t="" id="tasbeehReset">Reset</button></div>
+</div>
 </section>
-
 <!-- ================= PROGRESS ================= -->
-<section id="progress" class="page">
-  <div class="card reveal">
-    <h3>🏅 Manzilein</h3>
-    <div class="badges" id="badges"></div>
-  </div>
-  <div class="card reveal">
-    <h3>📊 Khwahish kab aati hai?</h3>
-    <div class="stats">
-      <div><b id="statWon">0</b><span>Baar bache</span></div>
-      <div><b id="statSlip">0</b><span>Naya aaghaz</span></div>
-      <div><b id="statTop">—</b><span>Mushkil waqt</span></div>
-    </div>
-    <canvas id="hourChart" height="130"></canvas>
-    <p class="muted small center">Din ke 24 ghante — kis waqt khwahish zyada aati hai</p>
-  </div>
-  <div class="card reveal">
-    <h3>🗒️ Pichli entries</h3>
-    <ul id="logList" class="log"></ul>
-  </div>
-  <div class="card reveal">
-    <h3>⚙️ Settings</h3>
-    <label class="lbl">Streak shuru hone ki tareekh</label>
-    <div class="row"><input type="datetime-local" id="startInput"><button id="saveStart" class="btn">Save</button></div>
-    <div class="row"><button id="exportBtn" class="chip">⬇️ Backup</button><label class="chip filelbl">⬆️ Restore<input type="file" id="importFile" accept=".json" hidden></label></div>
-    <button id="wipeBtn" class="ghost">Sab data mita dein</button>
-    <p class="muted small">🔒 Aap ka sara data sirf aap ke phone mein rehta hai. Koi account nahin, koi server nahin.</p>
-  </div>
+<section class="page" id="progress">
+<div class="card reveal">
+<h3 data-t="">🏅 Manzilein</h3>
+<div class="badges" id="badges"></div>
+</div>
+<div class="card reveal">
+<h3 data-t="">📊 Khwahish kab aati hai?</h3>
+<div class="stats">
+<div><b id="statWon">0</b><span data-t="">Baar bache</span></div>
+<div><b id="statSlip">0</b><span data-t="">Naya aaghaz</span></div>
+<div><b id="statTop">—</b><span data-t="">Mushkil waqt</span></div>
+</div>
+<canvas height="130" id="hourChart"></canvas>
+<p class="muted small center" data-t="">Din ke 24 ghante — kis waqt khwahish zyada aati hai</p>
+</div>
+<div class="card reveal">
+<h3 data-t="">🗒️ Pichli entries</h3>
+<ul class="log" id="logList"></ul>
+</div>
+<div class="card reveal">
+<h3 data-t="">⚙️ Settings</h3>
+<label class="lbl" data-t="">Streak shuru hone ki tareekh</label>
+<div class="row"><input id="startInput" type="datetime-local"/><button class="btn" data-t="" id="saveStart">Save</button></div>
+<div class="row"><button class="chip" data-t="" id="exportBtn">⬇️ Backup</button><label class="chip filelbl">⬆️ Restore<input accept=".json" hidden="" id="importFile" type="file"/></label></div>
+<button class="ghost" data-t="" id="wipeBtn">Sab data mita dein</button>
+<p class="muted small" data-t="">🔒 Aap ka sara data sirf aap ke phone mein rehta hai. Koi account nahin, koi server nahin.</p>
+</div>
 </section>
 <!-- ================= NAMAZ ================= -->
-<section id="namaz" class="page">
-  <div class="card prayer-hero reveal">
-    <p class="lbl-sm" id="pzDate"></p>
-    <h2 id="pzNext">—</h2>
-    <div class="cd big" id="pzCd">--:--:--</div>
-    <p class="muted small" id="pzCity">📍 —</p>
-    <div class="row center"><button class="chip" id="pzLocate">📍 Meri location</button><button class="chip" id="pzCityBtn">🏙️ Shehar chunein</button></div>
-  </div>
-  <div class="card reveal" id="pzList"></div>
-  <div class="card reveal">
-    <h3>🔔 Namaz yaad-dihani</h3>
-    <label class="switch"><input type="checkbox" id="optPrayer"><span class="sl"></span><span>Har namaz par 5 baar yaad dilayein (10 min pehle, waqt par, phir 15, 30, 45 min baad)</span></label>
-    <p class="muted tiny">Notification mein "✅ Padh li" dabane se us namaz ki baqi yaad-dihaniyan ruk jayengi.</p>
-    <label class="lbl">Asr ka tareeqa</label>
-    <div class="chips"><button class="chip" data-asr="2">Hanafi</button><button class="chip" data-asr="1">Shafi'i / Maliki / Hanbali</button></div>
-    <button class="chip" id="testPrayer">🔔 Namaz notification test</button>
-  </div>
-  <div class="card reveal">
-    <h3>📊 Is hafte ki namazein</h3>
-    <div id="pzWeek" class="week"></div>
-  </div>
-  <button class="btn wide reveal" data-learn="namaz">🕌 Namaz ka tareeqa seekhein</button>
-  <button class="btn wide reveal ghost-btn" data-learn="wuzu">💧 Wuzu ka tareeqa</button>
+<section class="page" id="namaz">
+<div class="card prayer-hero reveal">
+<p class="lbl-sm" id="pzDate"></p>
+<h2 id="pzNext">—</h2>
+<div class="cd big" id="pzCd">--:--:--</div>
+<p class="muted small" id="pzCity">📍 —</p>
+<div class="row center"><button class="chip" data-t="" id="pzLocate">📍 Meri location</button><button class="chip" data-t="" id="pzCityBtn">🏙️ Shehar chunein</button></div>
+</div>
+<div class="card reveal" id="pzList"></div>
+<div class="card reveal">
+<h3 data-t="">🔔 Namaz yaad-dihani</h3>
+<label class="switch"><input id="optPrayer" type="checkbox"/><span class="sl"></span><span data-t="">Har namaz par 5 baar yaad dilayein (10 min pehle, waqt par, phir 15, 30, 45 min baad)</span></label>
+<p class="muted tiny" data-t="">Notification mein "✅ Padh li" dabane se us namaz ki baqi yaad-dihaniyan ruk jayengi.</p>
+<label class="lbl" data-t="">Asr ka tareeqa</label>
+<div class="chips"><button class="chip" data-asr="2" data-t="">Hanafi</button><button class="chip" data-asr="1" data-t="">Shafi'i / Maliki / Hanbali</button></div>
+<button class="chip" data-t="" id="testPrayer">🔔 Namaz notification test</button>
+</div>
+<div class="card reveal">
+<h3 data-t="">📊 Is hafte ki namazein</h3>
+<div class="week" id="pzWeek"></div>
+</div>
+<button class="btn wide reveal" data-learn="namaz" data-t="">🕌 Namaz ka tareeqa seekhein</button>
+<button class="btn wide reveal ghost-btn" data-learn="wuzu" data-t="">💧 Wuzu ka tareeqa</button>
 </section>
-
-<!-- ================= SEEKHEIN ================= -->
-<section id="learn" class="page">
-  <div class="card intro reveal">
-    <h3>🎓 Deen Seekhein</h3>
-    <p class="muted small">Quran aur sahih ahadees se — har baat ke saath maakhaz (reference). Kisi bhi hisse par tap karein.</p>
-  </div>
-  <div class="grid" id="learnGrid"></div>
-  <button class="btn wide reveal" data-goto="ask">💬 Koi bhi sawal poochein</button>
+<!-- ================= ILM (LIBRARY) ================= -->
+<section class="page" id="ilm">
+<div class="card intro reveal">
+<h3 data-t="">🎓 Ilm ka Khazana</h3>
+<p class="muted small" data-t="">Quran, Hadees, Seerat, Sahaba aur zindagi ke har pehlu ke usool — har baat ke saath maakhaz.</p>
+<div class="row"><input data-tp="" id="ilmSearch" placeholder="Kuch bhi dhoondein… (jaise: wuzu, Badr, zakat)"/></div>
+</div>
+<div id="ilmResults"></div>
+<div class="grid" id="libGrid"></div>
+<h3 class="sect" data-t="">📚 Seekhein</h3>
+<div class="grid" id="learnGrid"></div>
+<div class="hidden" id="extraWrap"><h3 class="sect" data-t="">🆕 Naya content</h3><div class="grid" id="extraGrid"></div></div>
+<button class="btn wide reveal" data-goto="ask" data-t="">💬 Koi bhi sawal poochein</button>
 </section>
-
+<!-- ================= QURAN ================= -->
+<section class="page" id="quran">
+<div class="card qhero reveal">
+<p class="arabic center" style="margin:0">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+<h3 class="center" data-t="">📗 Quran Majeed — tarjume ke saath</h3>
+<div id="qContinue"></div>
+<div class="row"><input data-tp="" id="qSearch" placeholder="Surah dhoondein (naam ya number)"/></div>
+<div class="chips" id="qTabs"><button class="chip on" data-qt="surah" data-t="">Surah</button><button class="chip" data-qt="juz" data-t="">Para (Juz)</button><button class="chip" data-qt="bm" data-t="">⭐ Bookmarks</button></div>
+</div>
+<div id="qList" class="no-tr-names"></div>
+<p class="muted tiny center" id="qCredits"></p>
+</section>
+<!-- ================= HADEES ================= -->
+<section class="page" id="hadith">
+<div class="card reveal">
+<h3 data-t="">📜 Hadees ki Kitabein</h3>
+<p class="muted small" data-t="">40 Hadees-e-Nawawi aur 40 Hadees-e-Qudsi offline. Sihah Sitta aur Mu'atta Arabic, Urdu aur English mein (internet se, ek dafa khulne ke baad mehfooz).</p>
+</div>
+<div id="hBooks"></div>
+</section>
 <!-- ================= SAWAL-JAWAB ================= -->
-<section id="ask" class="page">
-  <div class="card reveal">
-    <h3>💬 Sawal-Jawab</h3>
-    <p class="muted small">Apna sawal likhiye. Pehle app ke mustanad jawabat mein dhoonda jayega; AI ON ho to AI bhi jawab dega.</p>
-    <div class="row"><input id="askInput" placeholder="Misal: namaz qaza ho jaye to kya karun?"><button class="btn" id="askBtn">Poochein</button></div>
-    <div class="chips" id="askSuggest"></div>
-  </div>
-  <div id="askOut"></div>
-  <div class="card reveal">
-    <h3>🤖 AI Aalim-e-Madad (ikhtiyari)</h3>
-    <p class="muted small">AI se har qism ke sawal ka jawab lene ke liye apni <b>free Google Gemini API key</b> daaliye (aistudio.google.com → "Get API key"). Key sirf aap ke phone mein rehti hai. AI ke liye internet chahiye.</p>
-    <div class="row"><input id="aiKey" placeholder="AIza... (Gemini API key)"><button class="btn" id="aiSave">Save</button></div>
-    <p class="muted tiny" id="aiStatus"></p>
-    <p class="muted tiny">⚠️ AI ghalti kar sakta hai. Fatwa aur zaroori masail mein hamesha kisi mustanad aalim se tasdeeq karein.</p>
-  </div>
+<section class="page" id="ask">
+<div class="card reveal">
+<h3 data-t="">💬 Sawal-Jawab</h3>
+<p class="muted small" data-t="">Apna sawal likhiye. Pehle app ke mustanad jawabat mein dhoonda jayega; AI ON ho to AI bhi jawab dega.</p>
+<div class="row"><input data-tp="" id="askInput" placeholder="Misal: namaz qaza ho jaye to kya karun?"/><button class="btn" data-t="" id="askBtn">Poochein</button></div>
+<div class="chips" id="askSuggest"></div>
+</div>
+<div id="askOut"></div>
+<div class="card reveal">
+<h3 data-t="">🤖 AI Aalim-e-Madad (ikhtiyari)</h3>
+<p class="muted small" data-th="">AI se har qism ke sawal ka jawab lene ke liye apni <b>free Google Gemini API key</b> daaliye (aistudio.google.com → "Get API key"). Key sirf aap ke phone mein rehti hai. AI ke liye internet chahiye.</p>
+<div class="row"><input data-tp="" id="aiKey" placeholder="AIza... (Gemini API key)"/><button class="btn" data-t="" id="aiSave">Save</button></div>
+<p class="muted tiny" id="aiStatus"></p>
+<p class="muted tiny" data-t="">⚠️ AI ghalti kar sakta hai. Fatwa aur zaroori masail mein hamesha kisi mustanad aalim se tasdeeq karein.</p>
+</div>
 </section>
-
 <!-- ================= AUR (MORE) ================= -->
-<section id="more" class="page">
-  <div class="grid reveal">
-    <button class="tile" data-goto="remind"><i>⏰</i><b>Yaad-dihani</b><small>Interval, Durood, awaaz</small></button>
-    <button class="tile" data-goto="daily"><i>✅</i><b>Nekiyan</b><small>Checklist, tasbeeh</small></button>
-    <button class="tile" data-goto="progress"><i>📊</i><b>Progress</b><small>Manzilein, settings</small></button>
-    <button class="tile" data-goto="ask"><i>💬</i><b>Sawal-Jawab</b><small>Mustanad + AI</small></button>
-    <button class="tile" id="moreMusic"><i>🎵</i><b>Awaaz / Naat</b><small>Apni files lagayein</small></button>
-    <button class="tile" id="moreShare"><i>📤</i><b>Share karein</b><small>Doston ko bhejein</small></button>
-  </div>
-  <div class="card reveal">
-    <h3>🌙 Bachao ke baare mein</h3>
-    <p class="muted small">Quran aur sahih ahadees par mabni. Har hadees ke saath maakhaz diya gaya hai. Koi ghalti nazar aaye to zaroor batayein. Masail mein hamesha mustanad ulama se rujoo karein.</p>
-  </div>
+<section class="page" id="more">
+<div class="grid reveal">
+<button class="tile" data-goto="remind"><i>⏰</i><b data-t="">Yaad-dihani</b><small data-t="">Interval, Durood, awaaz</small></button>
+<button class="tile" data-goto="daily"><i>✅</i><b data-t="">Nekiyan</b><small data-t="">Checklist, tasbeeh</small></button>
+<button class="tile" data-goto="progress"><i>📊</i><b data-t="">Progress</b><small data-t="">Manzilein, settings</small></button>
+<button class="tile" data-goto="ask"><i>💬</i><b data-t="">Sawal-Jawab</b><small data-t="">Mustanad + AI</small></button>
+<button class="tile" id="moreMusic"><i>🎵</i><b data-t="">Awaaz / Naat</b><small data-t="">Apni files lagayein</small></button>
+<button class="tile" id="moreShare"><i>📤</i><b data-t="">Share karein</b><small data-t="">Doston ko bhejein</small></button>
+<button class="tile" id="moreLang"><i>🌐</i><b data-t="">Zubaan</b><small data-t="">Roman • English • اردو</small></button>
+<button class="tile" data-goto="stories"><i>📖</i><b data-t="">Waqiat</b><small data-t="">Awaaz ke saath</small></button>
+<button class="tile" data-goto="hadith"><i>📜</i><b data-t="">Hadees</b><small data-t="">Sihah Sitta</small></button>
+<button class="tile" id="moreAdmin"><i>🔐</i><b data-t="">Admin</b><small data-t="">Sirf admin ke liye</small></button>
+</div>
+<p class="muted tiny center" id="verText"></p>
+<div class="card reveal">
+<h3 data-t="">🪔 Siraaj ke baare mein</h3>
+<p class="muted small" data-t="">Quran aur sahih ahadees par mabni. Har hadees ke saath maakhaz diya gaya hai. Koi ghalti nazar aaye to zaroor batayein. Masail mein hamesha mustanad ulama se rujoo karein.</p>
+</div>
 </section>
 </main>
-
 <!-- ================= LEARN READER ================= -->
-<div id="learnReader" class="overlay sheet hidden">
-  <div class="reader-top"><button class="iconbtn" id="lrClose">✕</button><span class="muted small" id="lrTitle"></span><button class="iconbtn" id="lrFont">Aa</button></div>
-  <div class="reader-body" id="lrBody"></div>
+<div class="overlay sheet hidden" id="learnReader">
+<div class="reader-top"><button class="iconbtn" id="lrClose">✕</button><span class="muted small" id="lrTitle"></span><button class="iconbtn" id="lrFont">Aa</button></div>
+<div class="reader-body no-tr" id="lrBody"></div>
 </div>
-
+<!-- ================= QURAN READER ================= -->
+<div class="overlay sheet hidden" id="qReader">
+<div class="reader-top"><button class="iconbtn" id="qrClose">✕</button><span class="small" id="qrTitle"></span><button class="iconbtn" id="qrOpts">⚙️</button></div>
+<div class="qopts hidden" id="qrOptBox">
+<div class="chips"><button class="chip" data-t="" data-tr="ur">Urdu tarjuma</button><button class="chip" data-t="" data-tr="en">English</button><button class="chip" data-t="" data-tr="both">Dono</button><button class="chip" data-t="" data-tr="none">Sirf Arabic</button></div>
+<div class="row"><button class="chip" id="qrFontM">A−</button><button class="chip" id="qrFontP">A+</button><button class="chip" data-t="" id="qrPlayAll">▶ Tilawat sunein (internet)</button></div>
+</div>
+<div class="reader-body" id="qrBody"></div>
+</div>
+<!-- ================= GENERIC LIST READER (hadith sections) ================= -->
+<div class="overlay sheet hidden" id="hReader">
+<div class="reader-top"><button class="iconbtn" id="hrClose">✕</button><span class="small" id="hrTitle"></span><button class="iconbtn" id="hrLang">🌐</button></div>
+<div class="reader-body" id="hrBody"></div>
+</div>
+<!-- ================= LANGUAGE ================= -->
+<div class="overlay dim hidden" id="langPick">
+<div class="msheet">
+<h3>🌐 Zubaan / Language / زبان</h3>
+<button class="langopt" data-lang="ro"><b>Roman Urdu</b><small>Assalamu Alaikum — app Roman Urdu mein</small></button>
+<button class="langopt" data-lang="en"><b>English</b><small>Assalamu Alaikum — app in English</small></button>
+<button class="langopt urdu" data-lang="ur"><b>اردو</b><small>السلام علیکم — ایپ اردو میں</small></button>
+<p class="muted tiny">Arabic (Quran, duaen) hamesha Arabic hi rahegi. • Arabic text always stays in Arabic.</p>
+</div>
+</div>
+<!-- ================= ADMIN ================= -->
+<div class="overlay sheet hidden" id="admin">
+<div class="reader-top"><button class="iconbtn" id="adClose">✕</button><span class="small" data-t="">🔐 Admin Panel</span><span style="width:40px"></span></div>
+<div class="reader-body" id="adBody"></div>
+</div>
 <!-- ================= CITY PICKER ================= -->
-<div id="cityPick" class="overlay dim hidden">
-  <div class="msheet">
-    <h3>🏙️ Apna shehar chunein</h3>
-    <input id="citySearch" placeholder="Shehar dhoondein…">
-    <div id="cityList" class="citylist"></div>
-    <button class="btn wide" id="cityClose">Band karein</button>
-  </div>
+<div class="overlay dim hidden" id="cityPick">
+<div class="msheet">
+<h3 data-t="">🏙️ Apna shehar chunein</h3>
+<input data-tp="" id="citySearch" placeholder="Shehar dhoondein…"/>
+<div class="citylist" id="cityList"></div>
+<button class="btn wide" data-t="" id="cityClose">Band karein</button>
 </div>
-
+</div>
 <!-- ================= STORY READER ================= -->
-<div id="reader" class="overlay sheet hidden">
-  <div class="reader-top">
-    <button class="iconbtn" id="readerClose">✕</button>
-    <span id="readerCount" class="muted small"></span>
-    <button class="iconbtn" id="readerFont">Aa</button>
-  </div>
-  <div class="reader-body" id="readerBody">
-    <div class="r-emoji" id="rEmoji"></div>
-    <h2 class="urdu r-title" id="rTitle"></h2>
-    <p class="muted small center" id="rRef"></p>
-    <div class="urdu r-text" id="rText"></div>
-  </div>
-  <div class="player">
-    <div class="seek"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
-    <div class="pbtns">
-      <button class="iconbtn" id="pPrev">⏮</button>
-      <button class="iconbtn" id="pBack">↺10</button>
-      <button class="play" id="pPlay">▶</button>
-      <button class="iconbtn" id="pFwd">10↻</button>
-      <button class="iconbtn" id="pNext">⏭</button>
-    </div>
-    <div class="pmeta">
-      <button class="chip" id="pSpeed">1.0x</button>
-      <label class="mini"><input type="checkbox" id="pAuto" checked> Aglay waqiat chalte rahein</label>
-      <button class="chip" id="pMusic">🎵 Background</button>
-    </div>
-    <p class="muted tiny center" id="pMode"></p>
-  </div>
+<div class="overlay sheet hidden" id="reader">
+<div class="reader-top">
+<button class="iconbtn" id="readerClose">✕</button>
+<span class="muted small" id="readerCount"></span>
+<button class="iconbtn" id="readerFont">Aa</button>
 </div>
-
+<div class="reader-body" id="readerBody">
+<div class="r-emoji" id="rEmoji"></div>
+<h2 class="urdu r-title" id="rTitle"></h2>
+<p class="muted small center" id="rRef"></p>
+<div class="urdu r-text" id="rText"></div>
+</div>
+<div class="player">
+<div class="seek"><span id="pCur">0:00</span><input id="pSeek" max="1000" min="0" type="range" value="0"/><span id="pDur">0:00</span></div>
+<div class="pbtns">
+<button class="iconbtn" id="pPrev">⏮</button>
+<button class="iconbtn" id="pBack">↺10</button>
+<button class="play" id="pPlay">▶</button>
+<button class="iconbtn" id="pFwd">10↻</button>
+<button class="iconbtn" id="pNext">⏭</button>
+</div>
+<div class="pmeta">
+<button class="chip" id="pSpeed">1.0x</button>
+<label class="mini"><input checked="" id="pAuto" type="checkbox"/> Aglay waqiat chalte rahein</label>
+<button class="chip" data-t="" id="pMusic">🎵 Background</button>
+</div>
+<p class="muted tiny center" id="pMode"></p>
+</div>
+</div>
 <!-- ================= MUSIC SHEET ================= -->
-<div id="musicSheet" class="overlay dim hidden">
-  <div class="msheet">
-    <h3>🎵 Background awaaz</h3>
-    <p class="muted small">Waqiat sunte ya app istemal karte waqt halki awaaz chalti rahe.</p>
-    <div class="chips" id="musicChips">
-      <button class="chip" data-m="off">🔇 Band</button>
-      <button class="chip" data-m="rain">🌧️ Barish ki awaaz</button>
-      <button class="chip" data-m="naat">🕌 Meri files (sab baari baari)</button>
-    </div>
-    <label class="chip filelbl wide-chip">📂 Phone se apni naat / nasheed / bayan add karein<input type="file" id="naatFile" accept="audio/*" multiple hidden></label>
-    <div id="fileList"></div>
-    <p class="muted small" id="naatName"></p>
-    <label class="lbl">Awaaz (volume)</label>
-    <input type="range" id="musicVol" min="0" max="100" value="35">
-    <p class="muted tiny">Mashhoor naat khwanon ki naatein un ki milkiyat hain, is liye app mein shamil nahin ki gayin — apni pasand ki naat phone se laga lein, app usay yaad rakhegi.</p>
-    <button class="btn wide" id="musicDone">Theek hai</button>
-  </div>
+<div class="overlay dim hidden" id="musicSheet">
+<div class="msheet">
+<h3 data-t="">🎵 Background awaaz</h3>
+<p class="muted small" data-t="">Waqiat sunte ya app istemal karte waqt halki awaaz chalti rahe.</p>
+<div class="chips" id="musicChips">
+<button class="chip" data-m="off" data-t="">🔇 Band</button>
+<button class="chip" data-m="rain" data-t="">🌧️ Barish ki awaaz</button>
+<button class="chip" data-m="naat" data-t="">🕌 Meri files (sab baari baari)</button>
 </div>
-
+<label class="chip filelbl wide-chip">📂 Phone se apni naat / nasheed / bayan add karein<input accept="audio/*" hidden="" id="naatFile" multiple="" type="file"/></label>
+<div id="fileList"></div>
+<p class="muted small" id="naatName"></p>
+<label class="lbl" data-t="">Awaaz (volume)</label>
+<input id="musicVol" max="100" min="0" type="range" value="35"/>
+<p class="muted tiny" data-t="">Mashhoor naat khwanon ki naatein un ki milkiyat hain, is liye app mein shamil nahin ki gayin — apni pasand ki naat phone se laga lein, app usay yaad rakhegi.</p>
+<button class="btn wide" data-t="" id="musicDone">Theek hai</button>
+</div>
+</div>
 <!-- ================= SOS ================= -->
-<div id="sos" class="overlay hidden">
-  <div class="sosbox">
-    <button class="iconbtn close" id="sosClose">✕</button>
-    <div id="sosStep"></div>
-  </div>
+<div class="overlay hidden" id="sos">
+<div class="sosbox">
+<button class="iconbtn close" id="sosClose">✕</button>
+<div id="sosStep"></div>
 </div>
-
+</div>
 <!-- ================= ONBOARDING ================= -->
-<div id="onboard" class="overlay hidden">
-  <div class="sosbox" id="obStep"></div>
+<div class="overlay hidden" id="onboard">
+<div class="sosbox" id="obStep"></div>
 </div>
-
 <canvas id="confetti"></canvas>
-<div id="toast" class="toast"></div>
-
+<div class="toast" id="toast"></div>
 <nav class="tabs">
-  <button data-page="home" class="on"><i>🏠</i><span>Home</span></button>
-  <button data-page="namaz"><i>🕌</i><span>Namaz</span></button>
-  <button data-page="learn"><i>🎓</i><span>Seekhein</span></button>
-  <button data-page="stories"><i>📖</i><span>Waqiat</span></button>
-  <button data-page="more"><i>☰</i><span>Aur</span></button>
+<button class="on" data-page="home"><i>🏠</i><span data-t="">Home</span></button>
+<button data-page="namaz"><i>🕌</i><span data-t="">Namaz</span></button>
+<button data-page="quran"><i>📗</i><span data-t="">Quran</span></button>
+<button data-page="ilm"><i>🎓</i><span data-t="">Ilm</span></button>
+<button data-page="more"><i>☰</i><span data-t="">Aur</span></button>
 </nav>
-
 <audio id="storyAudio" preload="metadata"></audio>
-<audio id="bgAudio" loop preload="none"></audio>
+<audio id="bgAudio" loop="" preload="none"></audio>
 <script src="capacitor.js"></script>
 <script src="app.js"></script>
 <script src="islam.js"></script>
+<script src="i18n.js"></script>
+<script src="library.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>

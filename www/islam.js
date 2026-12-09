@@ -123,26 +123,16 @@ $('#cityClose').onclick = () => $('#cityPick').classList.add('hidden');
 /* ------------------------------------------------------------------ Seekhein */
 let LEARN = [], FAQ = [];
 async function loadLearn(){
-  try{ LEARN = await (await fetch('learn.json')).json(); }catch(e){ LEARN=[]; }
-  try{ FAQ = await (await fetch('faq.json')).json(); }catch(e){ FAQ=[]; }
-  $('#learnGrid').innerHTML = LEARN.map((s,i)=>`<button class="lcard" style="animation-delay:${i*0.04}s" data-learn="${s.id}"><i>${s.emoji}</i><b>${esc(s.title)}</b><small>${esc(s.sub)}</small></button>`).join('');
+  try{ LEARN = await LIB.learn(); }catch(e){ LEARN=[]; }
+  try{ FAQ = await LIB.faq(); }catch(e){ FAQ=[]; }
+  $('#learnGrid').innerHTML = LEARN.map((s,i)=>`<button class="lcard no-tr" style="animation-delay:${i*0.04}s" data-learn="${s.id}"><i>${s.emoji}</i><b>${esc(s.title)}</b><small>${esc(s.sub)}</small></button>`).join('');
   $('#askSuggest').innerHTML = FAQ.slice(0,6).map((f,i)=>`<button class="chip" data-faq="${i}">${esc(f.q.length>38?f.q.slice(0,36)+'…':f.q)}</button>`).join('');
 }
 document.addEventListener('click', e => {
   const l=e.target.closest('[data-learn]'); if(l) openLearn(l.dataset.learn);
   const f=e.target.closest('[data-faq]'); if(f){ const q=FAQ[+f.dataset.faq]; $('#askInput').value=q.q; ask(); }
 });
-function openLearn(id){
-  const s = LEARN.find(x=>x.id===id); if(!s) return;
-  $('#lrTitle').textContent = s.emoji+' '+s.title;
-  $('#lrBody').style.fontSize = (S.lfont||1)+'rem';
-  $('#lrBody').innerHTML = `<div class="r-emoji">${s.emoji}</div><h2 class="r-title" style="font-family:inherit;font-size:1.4rem">${esc(s.title)}</h2><p class="muted small center">${esc(s.sub)}</p>`
-    + (s.note?`<div class="lnote">ℹ️ ${esc(s.note)}</div>`:'')
-    + s.items.map((it,k)=>`<div class="litem">${it.ar?`<button class="chip say" data-say="${k}">🔊</button>`:''}<h4>${esc(it.h)}</h4>
-      ${it.ar?`<p class="arabic">${esc(it.ar)}</p>`:''}${it.ro?`<p class="ro">${esc(it.ro)}</p>`:''}${it.ur?`<p class="ur">${esc(it.ur)}</p>`:''}${it.ref?`<p class="ref">📚 ${esc(it.ref)}</p>`:''}</div>`).join('');
-  $$('#lrBody [data-say]').forEach(b=>b.onclick=()=>sayArabic(s.items[+b.dataset.say].ar, b));
-  $('#learnReader').classList.remove('hidden'); $('#lrBody').scrollTop=0;
-}
+function openLearn(id){ const s = LEARN.find(x=>x.id===id); if(s) showReader(s); }
 async function sayArabic(text, btn){
   btn.textContent='⏹'; const reset=()=>btn.textContent='🔊';
   try{
@@ -160,13 +150,13 @@ function searchLocal(q){
   const qw = norm(q); if(!qw.length) return [];
   const score = txt => { const w=norm(txt); let s=0; for(const x of qw) if(w.some(y=>y.startsWith(x)||x.startsWith(y))) s++; return s; };
   const res = FAQ.map(f=>({type:'faq', q:f.q, a:f.a, ref:f.ref, s: score(f.q+' '+f.k)*2 + score(f.a)*0.5}));
-  for(const sec of LEARN) for(const it of sec.items) res.push({type:'learn', q:`${sec.emoji} ${sec.title} — ${it.h}`, a:(it.ro?it.ro+'\n':'')+(it.ur||''), ar:it.ar, ref:it.ref, s: score(it.h+' '+sec.title)*1.5+score(it.ur||'')*0.4});
+  for(const sec of LEARN) for(const it of sec.items) res.push({type:'learn', q:`${sec.emoji} ${sec.title} — ${it.h}`, a:(it.ro&&LANG!=='ur'?it.ro+'\n':'')+(it.t||''), ar:it.ar, ref:it.ref, s: score(it.h+' '+sec.title)*1.5+score(it.t||'')*0.4});
   return res.filter(r=>r.s>=1).sort((a,b)=>b.s-a.s).slice(0,3);
 }
 async function ask(){
   const q = $('#askInput').value.trim(); if(!q) return;
   const out = $('#askOut'); const local = searchLocal(q);
-  out.innerHTML = local.map(r=>`<div class="card ans fade"><div class="q">📗 ${esc(r.q)}</div>${r.ar?`<p class="arabic">${esc(r.ar)}</p>`:''}<div class="a">${esc(r.a)}</div>${r.ref?`<div class="ref">📚 ${esc(r.ref)}</div>`:''}</div>`).join('');
+  out.innerHTML = local.map(r=>`<div class="card ans fade no-tr"><div class="q">📗 ${esc(r.q)}</div>${r.ar?`<p class="arabic">${esc(r.ar)}</p>`:''}<div class="a">${esc(r.a)}</div>${r.ref?`<div class="ref">📚 ${esc(r.ref)}</div>`:''}</div>`).join('');
   if(S.geminiKey){
     const box=document.createElement('div'); box.className='card ans ai fade'; box.innerHTML='<div class="q">🤖 AI jawab</div><div class="a typing">Soch raha hai…</div>'; out.prepend(box);
     try{ const a = await askAI(q); box.querySelector('.a').classList.remove('typing'); box.querySelector('.a').textContent = a;
@@ -176,7 +166,7 @@ async function ask(){
     out.innerHTML = `<div class="card ans fade"><div class="q">🔍 Mustanad jawabat mein yeh sawal nahin mila</div><div class="a">Har qism ke sawal ka jawab lene ke liye neeche AI ON kijiye (free Gemini key), ya Seekhein tab dekhiye. Masail ke liye apne qareebi mustanad aalim se bhi rujoo karein.</div></div>`;
   }
 }
-const AI_SYSTEM = `Tum "Bachao" app ke Islamic madadgaar ho. Har jawab Roman Urdu mein do (agar user English ya Urdu script mein poochhe to usi zubaan mein).
+const AI_SYSTEM = `Tum "Siraaj" app ke Islamic madadgaar ho. Har jawab Roman Urdu mein do (agar user English ya Urdu script mein poochhe to usi zubaan mein).
 Usool:
 - Sirf Quran aur sahih/hasan ahadees par jawab do aur har daleel ka hawala do (Surah:Ayat, ya kitab ka naam jaise Sahih Bukhari).
 - Kabhi koi hadees ya hawala ghadh kar mat do. Yaqeen na ho to saaf kaho ke "mujhe pakka hawala yaad nahin".
@@ -210,8 +200,8 @@ $('#aiKey').addEventListener('focus', e=>{ if(S.geminiKey && e.target.value.incl
 /* ------------------------------------------------------------------ Aur menu, share, deep links */
 $('#moreMusic').onclick = () => openMusic();
 $('#moreShare').onclick = async () => {
-  const text = '🌙 Bachao — gunah se bachne aur deen seekhne ki free app: namaz yaad-dihani, waqiat awaaz ke saath, duaen, Durood aur bohat kuch.\nDownload: https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Bachao.apk';
-  try{ if(navigator.share) await navigator.share({title:'Bachao App', text}); else { await navigator.clipboard.writeText(text); toast('Link copy ho gaya — WhatsApp par bhej dein 📤'); } }catch(e){}
+  const text = T('🪔 Siraaj — mukammal Islamic app: Quran tarjume ke saath, Hadees, namaz yaad-dihani, Seerat, Sahaba, duaen aur gunah se hifazat. Free download:')+'\nhttps://github.com/nu1346396-gif/BACHAO/releases/latest/download/Siraaj.apk';
+  try{ if(navigator.share) await navigator.share({title:'Siraaj', text}); else { await navigator.clipboard.writeText(text); toast('Link copy ho gaya — WhatsApp par bhej dein 📤'); } }catch(e){}
 };
 window.bachaoOpen = function(t){
   $$('.overlay').forEach(o=>{ if(o.id!=='sos') o.classList.add('hidden'); });
@@ -227,7 +217,7 @@ go = function(page){
   const tabOf = {remind:'more', daily:'more', progress:'more', ask:'more'};
   if(tabOf[page]) $$('.tabs button').forEach(x=>x.classList.toggle('on', x.dataset.page===tabOf[page]));
   if(page==='namaz') renderNamaz();
-  if(page==='ask') renderAI();
+  if(page==='ask') renderAI(); if(page==='ilm') loadLearn();
 };
 
 /* init */

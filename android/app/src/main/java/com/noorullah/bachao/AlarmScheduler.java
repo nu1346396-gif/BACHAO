@@ -21,6 +21,8 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.widget.RemoteViews;
+import java.io.File;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -77,6 +79,24 @@ public class AlarmScheduler {
         }
         return content;
     }
+
+    /* ---------------------------------------------------------------- zubaan (ro / en / ur) */
+    static String lang(Context c) { return prefs(c).getString("lang", "ro"); }
+    static JSONObject ui(Context c) {
+        JSONObject u = content(c).optJSONObject("ui");
+        JSONObject r = u == null ? null : u.optJSONObject(lang(c));
+        return r == null ? new JSONObject() : r;
+    }
+    static String uis(Context c, String k, String def) { return ui(c).optString(k, def); }
+    /** item ka title/text chuni hui zubaan mein */
+    static String[] tr(Context c, JSONObject it) {
+        String L = lang(c);
+        String t = it.optString("title"), x = it.optString("text");
+        if (!"ro".equals(L)) { JSONObject o = it.optJSONObject(L); if (o != null) { t = o.optString("title", t); x = o.optString("text", x); } }
+        return new String[]{t, x};
+    }
+    /** awaaz ka clip: en ke liye v_en_*, warna Urdu v_* */
+    static String clipName(Context c, String base) { return "en".equals(lang(c)) ? base.replace("v_", "v_en_") : base; }
 
     static Uri chime(Context c) {
         return Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + c.getPackageName() + "/" + R.raw.bachao_chime);
@@ -164,9 +184,12 @@ public class AlarmScheduler {
     static String streakText(Context c) {
         long ms = Math.max(0, System.currentTimeMillis() - start(c));
         long d = ms / 86400000L, h = (ms % 86400000L) / 3600000L, m = (ms % 3600000L) / 60000L;
-        if (d > 0) return d + " din " + h + " ghante";
-        if (h > 0) return h + " ghante " + m + " min";
-        return m + " minute";
+        JSONArray u = ui(c).optJSONArray("units");
+        String D = u != null ? u.optString(0, "din") : "din", H = u != null ? u.optString(1, "ghante") : "ghante";
+        String M = u != null ? u.optString(2, "min") : "min", MM = u != null ? u.optString(3, "minute") : "minute";
+        if (d > 0) return d + " " + D + " " + h + " " + H;
+        if (h > 0) return h + " " + H + " " + m + " " + M;
+        return m + " " + MM;
     }
 
     static final int[] GOALS = {1, 3, 7, 14, 21, 30, 40, 60, 90, 180, 365, 730};
@@ -300,57 +323,69 @@ public class AlarmScheduler {
     /* ---------------------------------------------------------------- voice (5 second Urdu paigham) */
     static int rawId(Context c, String name) { return c.getResources().getIdentifier(name, "raw", c.getPackageName()); }
 
-    static boolean voiceAllowed(Context c, String clip) {
-        if (!prefs(c).getBoolean("voice", true)) return false;
-        if (rawId(c, clip) == 0) return false;
+    /** awaaz chal sakti hai? (silent/vibrate ya call ke dauran nahin) */
+    static boolean soundAllowed(Context c) {
+        if (!prefs(c).getBoolean("sound", true)) return false;
         AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         if (am == null) return false;
-        if (am.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) return false; // silent / vibrate mode ka ehtraam
-        int mode = am.getMode();
-        return mode == AudioManager.MODE_NORMAL; // call ke dauran awaaz nahin — notification phir bhi aayegi
+        if (am.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) return false;
+        return am.getMode() == AudioManager.MODE_NORMAL;
+    }
+    static File customTone(Context c) { return new File(c.getFilesDir(), "custom_tone"); }
+    /** Tone + (ikhtiyari) 5 second awaaz. null = kuch nahin bajana */
+    static String[] soundPlan(Context c, String clip) {
+        if (!soundAllowed(c)) return null;
+        String tone = prefs(c).getString("tone", "noor");
+        String t = null;
+        if ("custom".equals(tone)) { if (customTone(c).exists()) t = customTone(c).getAbsolutePath(); }
+        else if (!"none".equals(tone)) { if (rawId(c, "tone_" + tone) != 0) t = "tone_" + tone; else t = "tone_noor"; }
+        String v = (clip != null && prefs(c).getBoolean("voice", true) && rawId(c, clip) != 0) ? clip : null;
+        if (t == null && v == null) return null;
+        return new String[]{t, v};
     }
 
-    static void playVoice(Context c, String clip, BroadcastReceiver.PendingResult pr) {
+    static void playVoice(Context c, String clip, BroadcastReceiver.PendingResult pr) { playPlan(c, new String[]{null, clip}, pr); }
+
+    static void playPlan(Context c, String[] plan, BroadcastReceiver.PendingResult pr) {
         final Context app = c.getApplicationContext();
         final Handler h = new Handler(Looper.getMainLooper());
         final boolean[] done = {false};
         final AudioManager am = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE);
         final Object[] focus = {null};
+        final java.util.List<String> q = new java.util.ArrayList<>();
+        if (plan != null) for (String x : plan) if (x != null) q.add(x);
         final Runnable finish = () -> {
             if (done[0]) return; done[0] = true;
-            try {
-                if (am != null) {
-                    if (Build.VERSION.SDK_INT >= 26 && focus[0] != null) am.abandonAudioFocusRequest((AudioFocusRequest) focus[0]);
-                    else am.abandonAudioFocus(null);
-                }
-            } catch (Exception ignored) {}
+            try { if (am != null) { if (Build.VERSION.SDK_INT >= 26 && focus[0] != null) am.abandonAudioFocusRequest((AudioFocusRequest) focus[0]); else am.abandonAudioFocus(null); } } catch (Exception ignored) {}
             if (pr != null) pr.finish();
         };
+        if (q.isEmpty()) { finish.run(); return; }
+        final AudioAttributes attrs = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
         try {
-            AudioAttributes attrs = new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
             if (am != null) {
-                if (Build.VERSION.SDK_INT >= 26) {
-                    AudioFocusRequest fr = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build();
-                    focus[0] = fr; am.requestAudioFocus(fr);
-                } else am.requestAudioFocus(null, AudioManager.STREAM_NOTIFICATION, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
+                if (Build.VERSION.SDK_INT >= 26) { AudioFocusRequest fr = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build(); focus[0] = fr; am.requestAudioFocus(fr); }
+                else am.requestAudioFocus(null, AudioManager.STREAM_NOTIFICATION, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
             }
-            MediaPlayer mp = new MediaPlayer();
-            mp.setAudioAttributes(attrs);
-            AssetFileDescriptor afd = app.getResources().openRawResourceFd(rawId(app, clip));
-            mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
-            afd.close();
-            mp.setOnCompletionListener(m -> { m.release(); finish.run(); });
-            mp.setOnErrorListener((m, w, x) -> { m.release(); finish.run(); return true; });
-            mp.prepare();
-            mp.start();
-            Log.i(TAG, "voice playing " + clip);
-            h.postDelayed(() -> { try { if (!done[0]) { mp.stop(); mp.release(); } } catch (Exception ignored) {} finish.run(); }, 9000);
-        } catch (Exception e) {
-            Log.i(TAG, "voice error " + clip + " " + e);
-            finish.run();
-        }
+        } catch (Exception ignored) {}
+        final Runnable[] next = new Runnable[1];
+        next[0] = () -> {
+            if (done[0]) return;
+            if (q.isEmpty()) { finish.run(); return; }
+            String item = q.remove(0);
+            try {
+                MediaPlayer mp = new MediaPlayer();
+                mp.setAudioAttributes(attrs);
+                if (item.startsWith("/")) mp.setDataSource(item);
+                else { AssetFileDescriptor afd = app.getResources().openRawResourceFd(rawId(app, item)); mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength()); afd.close(); }
+                mp.setOnCompletionListener(m -> { m.release(); h.postDelayed(next[0], 250); });
+                mp.setOnErrorListener((m, w, x) -> { m.release(); next[0].run(); return true; });
+                mp.prepare(); mp.start();
+                Log.i(TAG, "voice playing " + item);
+            } catch (Exception e) { Log.i(TAG, "voice error " + item + " " + e); next[0].run(); }
+        };
+        next[0].run();
+        h.postDelayed(finish, 16000);
     }
 
     /* ---------------------------------------------------------------- notification builder */
@@ -379,11 +414,21 @@ public class AlarmScheduler {
                 .setAutoCancel(true)
                 .setContentIntent(openApp(c));
         Bitmap bmp = cardName == null ? null : card(c, cardName);
-        if (bmp != null) {
-            try { b.setLargeIcon(Bitmap.createBitmap(bmp, 160, 0, 320, 320)); } catch (Throwable ignored) {}
-            b.setStyle(new NotificationCompat.BigPictureStyle().bigPicture(bmp).bigLargeIcon((Bitmap) null).setSummaryText(text));
-        } else {
-            b.setStyle(new NotificationCompat.BigTextStyle().bigText(text));
+        try {
+            // Rangeen, nazar khinchne wala design (bada sunehra title + tasveeri background)
+            RemoteViews small = new RemoteViews(c.getPackageName(), R.layout.notif_small);
+            small.setTextViewText(R.id.n_title, title);
+            small.setTextViewText(R.id.n_text, text);
+            RemoteViews big = new RemoteViews(c.getPackageName(), R.layout.notif_big);
+            big.setTextViewText(R.id.n_title_b, title);
+            big.setTextViewText(R.id.n_text_b, text);
+            big.setTextViewText(R.id.n_foot, "🪔 Siraaj  •  🔥 " + streakText(c));
+            if (bmp != null) big.setImageViewBitmap(R.id.n_img, bmp);
+            b.setCustomContentView(small).setCustomBigContentView(big).setCustomHeadsUpContentView(small)
+             .setStyle(new NotificationCompat.DecoratedCustomViewStyle());
+        } catch (Throwable t) {
+            if (bmp != null) b.setStyle(new NotificationCompat.BigPictureStyle().bigPicture(bmp).setSummaryText(text));
+            else b.setStyle(new NotificationCompat.BigTextStyle().bigText(text));
         }
         return b;
     }
@@ -404,44 +449,47 @@ public class AlarmScheduler {
 
     static boolean canNotify(Context c) { return NotificationManagerCompat.from(c).areNotificationsEnabled(); }
 
-    /** Interval yaad-dihani. Return: kis clip ki awaaz chalani hai (ya null) */
-    static String showInterval(Context c) {
+    /** Interval yaad-dihani. Return: kya bajana hai (tone, awaaz) ya null */
+    static String[] showInterval(Context c) {
         createChannels(c);
-        JSONArray arr = content(c).optJSONArray("remind");
-        int n = arr == null ? 0 : arr.length();
-        int i = pickIndex(c, "remind", n);
-        JSONObject it = arr == null ? null : arr.optJSONObject(i);
-        String title = it != null ? it.optString("title") : "🌙 Allah dekh raha hai";
-        String text = it != null ? it.optString("text") : "Aap mazboot hain — gunah se bachiye";
-        String clip = "v_remind_" + (i + 1);
-        boolean sound = prefs(c).getBoolean("sound", true);
-        boolean voice = sound && voiceAllowed(c, clip);
-        String ch = voice ? CH_VOICE : (sound ? CH_ALERT : CH_QUIET);
-        NotificationCompat.Builder b = base(c, ch, title, text, it != null ? "card_" + it.optInt("card", 1) : null, 0xFF0F5C4D);
-        b.addAction(0, "🆘 Madad (SOS)", openApp(c, "sos"));
-        b.addAction(0, "📖 Waqia sunein", openApp(c, "story"));
-        if (sound && !voice && Build.VERSION.SDK_INT < 26) b.setSound(chime(c));
-        boolean ok = notify(c, ID_INTERVAL, b);
-        return (ok && voice) ? clip : null;
+        String title, text, cardName, clip = null;
+        JSONArray remote = null;
+        try { remote = new JSONArray(prefs(c).getString("remote", "[]")); } catch (Exception ignored) {}
+        if (remote != null && remote.length() > 0 && new Random().nextInt(100) < 35) {
+            JSONObject r = remote.optJSONObject(new Random().nextInt(remote.length()));
+            title = r.optString("title", "🪔 Siraaj"); text = r.optString("text", "");
+            cardName = "card_" + (1 + new Random().nextInt(16));
+        } else {
+            JSONArray arr = content(c).optJSONArray("remind");
+            int n = arr == null ? 0 : arr.length();
+            int i = pickIndex(c, "remind", n);
+            JSONObject it = arr == null ? null : arr.optJSONObject(i);
+            String[] tx = it != null ? tr(c, it) : new String[]{"🪔 Allah dekh raha hai", "Gunah se bachiye"};
+            title = tx[0]; text = tx[1];
+            cardName = it != null ? "card_" + it.optInt("card", 1) : null;
+            clip = clipName(c, "v_remind_" + (i + 1));
+        }
+        String[] plan = soundPlan(c, clip);
+        boolean vibOnly = !prefs(c).getBoolean("sound", true);
+        NotificationCompat.Builder b = base(c, vibOnly ? CH_QUIET : CH_VOICE, title, text, cardName, 0xFF0F5C4D);
+        b.addAction(0, uis(c, "sos", "🆘 SOS"), openApp(c, "sos"));
+        b.addAction(0, uis(c, "story", "📖"), openApp(c, "story"));
+        return notify(c, ID_INTERVAL, b) ? plan : null;
     }
 
-    static String showDurood(Context c) {
+    static String[] showDurood(Context c) {
         createChannels(c);
         JSONArray arr = content(c).optJSONArray("durood");
         int n = arr == null ? 0 : arr.length();
         int i = pickIndex(c, "durood", n);
         JSONObject it = arr == null ? null : arr.optJSONObject(i);
-        String title = it != null ? it.optString("title") : "🌹 Durood Sharif padhiye";
-        String text = it != null ? it.optString("text") : "Allahumma salli ala Muhammad";
-        String clip = "v_durood_" + (i + 1);
-        boolean sound = prefs(c).getBoolean("sound", true);
-        boolean voice = sound && voiceAllowed(c, clip);
-        NotificationCompat.Builder b = base(c, voice ? CH_VOICE : (sound ? CH_ALERT : CH_QUIET), title, text, "card_17", 0xFFE0B04A);
-        boolean ok = notify(c, ID_DUROOD, b);
-        return (ok && voice) ? clip : null;
+        String[] tx = it != null ? tr(c, it) : new String[]{"🌹 Durood Sharif", "Allahumma salli ala Muhammad"};
+        String[] plan = soundPlan(c, clipName(c, "v_durood_" + (i + 1)));
+        NotificationCompat.Builder b = base(c, prefs(c).getBoolean("sound", true) ? CH_VOICE : CH_QUIET, tx[0], tx[1], "card_17", 0xFFE0B04A);
+        return notify(c, ID_DUROOD, b) ? plan : null;
     }
 
-    static String showDaily(Context c) {
+    static String[] showDaily(Context c) {
         createChannels(c);
         JSONArray arr = content(c).optJSONArray("morning");
         int n = arr == null ? 0 : arr.length();
@@ -449,13 +497,10 @@ public class AlarmScheduler {
         int i = now.get(Calendar.HOUR_OF_DAY) < 11 ? 0 : 1 + new Random().nextInt(Math.max(1, n - 1));
         if (i >= n) i = 0;
         JSONObject it = arr == null ? null : arr.optJSONObject(i);
-        String title = it != null ? it.optString("title") : "☀️ Bachao";
-        String text = it != null ? it.optString("text") : "Aaj ka din Allah ke naam";
-        String clip = "v_morning_" + (i + 1);
-        boolean voice = voiceAllowed(c, clip);
-        NotificationCompat.Builder b = base(c, voice ? CH_VOICE : CH_ALERT, title, text, it != null ? "card_" + it.optInt("card", 18) : null, 0xFFE0B04A);
-        boolean ok = notify(c, ID_DAILY, b);
-        return (ok && voice) ? clip : null;
+        String[] tx = it != null ? tr(c, it) : new String[]{"☀️ Siraaj", ""};
+        String[] plan = soundPlan(c, clipName(c, "v_morning_" + (i + 1)));
+        NotificationCompat.Builder b = base(c, CH_VOICE, tx[0], tx[1], it != null ? "card_" + it.optInt("card", 18) : null, 0xFFE0B04A);
+        return notify(c, ID_DAILY, b) ? plan : null;
     }
 
     static String fmtTime(long ms) {
@@ -464,46 +509,47 @@ public class AlarmScheduler {
         return (h % 12 == 0 ? 12 : h % 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " AM" : " PM");
     }
 
-    static String showPrayer(Context c, JSONObject e) {
+    static String[] showPrayer(Context c, JSONObject e) {
         createChannels(c);
         JSONObject P = content(c).optJSONObject("prayer");
         if (P == null) P = new JSONObject();
+        String L = lang(c);
+        JSONObject Q = "en".equals(L) ? P.optJSONObject("en") : ("ur".equals(L) ? P.optJSONObject("ur_txt") : P);
+        if (Q == null) Q = P;
         String p = e.optString("p", "dhuhr"), kind = e.optString("kind", "at");
-        String name = P.optJSONObject("names") != null ? P.optJSONObject("names").optString(p, p) : p;
+        String name = Q.optJSONObject("names") != null ? Q.optJSONObject("names").optString(p, p) : p;
         String title, text, clip;
         if ("pre".equals(kind)) {
-            title = P.optString("pre_title", "{n} qareeb hai").replace("{n}", name);
-            text = P.optString("pre_text", "").replace("{n}", name);
+            title = Q.optString("pre_title", P.optString("pre_title")).replace("{n}", name);
+            text = Q.optString("pre_text", P.optString("pre_text")).replace("{n}", name);
             clip = "v_pre_" + ("jumuah".equals(p) ? "dhuhr" : p);
         } else if ("at".equals(kind)) {
-            title = P.optString("at_title", "{n} ka waqt").replace("{n}", name);
-            text = "fajr".equals(p) ? P.optString("fajr_at_text") : ("jumuah".equals(p) ? P.optString("jumuah_at_text") : P.optString("at_text"));
+            title = Q.optString("at_title", P.optString("at_title")).replace("{n}", name);
+            text = "fajr".equals(p) ? Q.optString("fajr_at_text", P.optString("fajr_at_text")) : ("jumuah".equals(p) ? Q.optString("jumuah_at_text", P.optString("jumuah_at_text")) : Q.optString("at_text", P.optString("at_text")));
             clip = "v_at_" + p;
         } else {
-            JSONArray late = P.optJSONArray("late");
+            JSONArray late = Q.optJSONArray("late"); if (late == null) late = P.optJSONArray("late");
             int li = Math.min(e.optInt("late", 0), late == null ? 0 : late.length() - 1);
             JSONObject l = late == null ? null : late.optJSONObject(li);
-            title = l != null ? l.optString("title").replace("{n}", name) : name + " padh li?";
+            title = l != null ? l.optString("title").replace("{n}", name) : name;
             text = l != null ? l.optString("text") : "";
             clip = "v_late_" + (li + 1);
         }
-        text = text + "  •  Waqt: " + fmtTime(e.optLong("start", System.currentTimeMillis()));
-        boolean voice = voiceAllowed(c, clip);
-        NotificationCompat.Builder b = base(c, voice ? CH_PRAYER_VOICE : CH_PRAYER, title, text, "card_" + p, 0xFF13836C);
+        text = text + "  •  " + uis(c, "time", "Waqt") + ": " + fmtTime(e.optLong("start", System.currentTimeMillis()));
+        String[] plan = soundPlan(c, clipName(c, clip));
+        NotificationCompat.Builder b = base(c, CH_PRAYER_VOICE, title, text, "card_" + p, 0xFF13836C);
         b.setCategory(NotificationCompat.CATEGORY_ALARM);
         Intent done = new Intent(c, AlarmReceiver.class);
         done.setAction(ACTION_PRAYED);
         done.putExtra("key", e.optString("key"));
         PendingIntent dpi = PendingIntent.getBroadcast(c, RC_PRAYED, done, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        b.addAction(0, "✅ Padh li", dpi);
-        b.addAction(0, "🕌 Namaz ka tareeqa", openApp(c, "namaz"));
-        if (!voice && Build.VERSION.SDK_INT < 26) b.setSound(chime(c));
-        boolean ok = notify(c, ID_PRAYER, b);
-        return (ok && voice) ? clip : null;
+        b.addAction(0, uis(c, "prayed", "✅ Padh li"), dpi);
+        b.addAction(0, uis(c, "method", "🕌"), openApp(c, "namaz"));
+        return notify(c, ID_PRAYER, b) ? plan : null;
     }
 
     /** Test ke liye: agli namaz ka "waqt ho gaya" abhi dikhao */
-    static String showPrayerTest(Context c) {
+    static String[] showPrayerTest(Context c) {
         try {
             JSONObject e = new JSONObject();
             long[] t = dayTimes(c, Calendar.getInstance());
@@ -522,13 +568,13 @@ public class AlarmScheduler {
         int goal = GOALS[GOALS.length - 1], prev = 0;
         for (int g : GOALS) { if (g > days) { goal = g; break; } prev = g; }
         int pct = (int) Math.max(0, Math.min(100, (days - prev) / (goal - prev) * 100));
-        String sub = "🎯 " + goal + " din ka target: " + pct + "%";
+        String sub = "🎯 " + goal + " " + uis(c, "target", "din ka target") + ": " + pct + "%";
         String nextP = nextPrayerLine(c);
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH_ONGOING)
                 .setSmallIcon(R.drawable.ic_stat_bachao)
                 .setColor(0xFF0F5C4D)
-                .setContentTitle("🔥 Saaf streak: " + streakText(c))
-                .setContentText(nextP != null ? nextP : "Allah dekh raha hai — mazboot rahiye 🤍")
+                .setContentTitle("🔥 " + uis(c, "streak", "Saaf streak") + ": " + streakText(c))
+                .setContentText(nextP != null ? nextP : uis(c, "watch", "Allah dekh raha hai — mazboot rahiye 🤍"))
                 .setSubText(sub)
                 .setWhen(s)
                 .setShowWhen(true)
@@ -538,7 +584,7 @@ public class AlarmScheduler {
                 .setSilent(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setContentIntent(openApp(c))
-                .addAction(0, "🆘 SOS", openApp(c, "sos"));
+                .addAction(0, uis(c, "sos", "🆘 SOS"), openApp(c, "sos"));
         try { nm.notify(ID_ONGOING, b.build()); } catch (SecurityException ignored) {}
     }
 
@@ -546,14 +592,15 @@ public class AlarmScheduler {
         if (!hasLocation(c) || !prefs(c).getBoolean("prayerOn", true)) return null;
         try {
             long now = System.currentTimeMillis();
-            String[] names = {"Fajr", "Zuhr", "Asr", "Maghrib", "Isha"};
+            String L = lang(c);
+            String[] names = "ur".equals(L) ? new String[]{"فجر", "ظہر", "عصر", "مغرب", "عشاء"} : ("en".equals(L) ? new String[]{"Fajr", "Dhuhr", "'Asr", "Maghrib", "'Isha"} : new String[]{"Fajr", "Zuhr", "Asr", "Maghrib", "Isha"});
             for (int dd = 0; dd < 2; dd++) {
                 Calendar day = Calendar.getInstance(); day.add(Calendar.DAY_OF_YEAR, dd);
                 long[] t = dayTimes(c, day);
                 long[] st = {t[0], t[2], t[3], t[4], t[5]};
                 for (int i = 0; i < 5; i++) if (st[i] > now) {
-                    String n = (i == 1 && day.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) ? "Jumu'ah" : names[i];
-                    return "🕌 Agli namaz: " + n + " " + fmtTime(st[i]);
+                    String n = (i == 1 && day.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) ? ("ur".equals(L) ? "جمعہ" : "Jumu'ah") : names[i];
+                    return "🕌 " + uis(c, "next", "Agli namaz") + ": " + n + " " + fmtTime(st[i]);
                 }
             }
         } catch (Exception ignored) {}

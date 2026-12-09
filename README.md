@@ -1,9 +1,13 @@
-# 🌙 Bachao — Gunah se Hifazat
+# 🪔 Siraaj — Noor-e-Hidayat
+
+Mukammal Islamic app: Quran (tarjume ke saath), Hadees (Sihah Sitta), Namaz auqaat + yaad-dihani, Seerat-un-Nabi ﷺ, Sahaba, Zindagi ke Usool, Arkan-e-Islam, duaen, waqiat awaaz ke saath, aur gunah se hifazat. Roman Urdu / English / اردو.
+
+_(Pehle naam: Bachao)_
 
 Gunahon aur buri aadat se bachne mein madad karne wali **free** app — Android aur website dono.
 
 ## 📲 Download
-- **Android APK:** [Bachao.apk download karein](https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Bachao.apk)
+- **Android APK:** [Bachao.apk download karein](https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Siraaj.apk)
 - **Website (har phone/computer):** https://nu1346396-gif.github.io/BACHAO/
 
 APK install karte waqt phone "unknown apps" ka poochhe to **Allow from this source** ON kar dein.
@@ -29,3 +33,10 @@ APK install karte waqt phone "unknown apps" ka poochhe to **Allow from this sour
 ## Developer notes
 - `www/` — app (HTML/CSS/JS), `android/` — Capacitor Android project
 - Har push par GitHub Actions khud APK bana kar **Releases** mein daal deta hai, aur website GitHub Pages par update hoti hai.
+
+## Admin (remote control)
+App ke **Aur → 🔐 Admin** mein password se login karein. Elaan, aaj ka paigham, notifications aur naya content likh kar **Publish** karein — `remote/config.json` GitHub par update hota hai aur har phone app kholne par khud le leta hai. Publish ke liye admin ke phone mein ek GitHub fine-grained token (Contents: read & write, sirf is repo) chahiye.
+
+## Maakhaz (credits)
+- Quran: Uthmani matan (Tanzil), Urdu tarjuma Maulana Fateh Muhammad Jalandhari, English M. M. Pickthall — alquran.cloud
+- Hadees: github.com/fawazahmed0/hadith-api

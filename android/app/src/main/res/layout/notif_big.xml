@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="210dp" android:background="@drawable/notif_bg">
+    <ImageView android:id="@+id/n_img" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="centerCrop" android:contentDescription="@null"/>
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/notif_scrim" android:scaleType="fitXY" android:contentDescription="@null"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+        android:orientation="vertical" android:padding="14dp">
+        <TextView android:id="@+id/n_title_b" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="18sp" android:textStyle="bold" android:textColor="#FFE29A" android:maxLines="2"
+            android:shadowColor="#E6000000" android:shadowRadius="6" android:shadowDy="2"/>
+        <TextView android:id="@+id/n_text_b" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="14sp" android:textColor="#FFFFFF" android:maxLines="3" android:layout_marginTop="4dp"
+            android:shadowColor="#E6000000" android:shadowRadius="5" android:shadowDy="1"/>
+        <TextView android:id="@+id/n_foot" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="11sp" android:textColor="#CFE6DE" android:layout_marginTop="6dp" android:singleLine="true"/>
+    </LinearLayout>
+</FrameLayout>
