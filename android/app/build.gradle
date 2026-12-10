@@ -18,10 +18,19 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file('bachao-debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            // Khufiya key GitHub Secrets se aati hai (repo mein kabhi nahin). Na ho to purani test key.
+            def ks = System.getenv("SIRAAJ_KEYSTORE")
+            if (ks != null && new File(ks).exists()) {
+                storeFile file(ks)
+                storePassword System.getenv("SIRAAJ_STORE_PASSWORD")
+                keyAlias System.getenv("SIRAAJ_KEY_ALIAS")
+                keyPassword System.getenv("SIRAAJ_KEY_PASSWORD")
+            } else {
+                storeFile file('bachao-debug.keystore')
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
             enableV1Signing true
             enableV2Signing true
             enableV3Signing true

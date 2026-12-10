@@ -39,7 +39,13 @@ public class AlarmReceiver extends BroadcastReceiver {
                         JSONObject e = new JSONObject(pend);
                         long at = e.optLong("at", 0);
                         boolean fresh = Math.abs(System.currentTimeMillis() - at) < 30 * 60000L;
-                        if (fresh && !AlarmScheduler.prayed(c, e.optString("key"))) clip = AlarmScheduler.showPrayer(c, e);
+                        if (fresh && !AlarmScheduler.prayed(c, e.optString("key"))) {
+                            clip = AlarmScheduler.showPrayer(c, e);
+                            // waqt par: poori azaan (agar user ne apni azaan file lagayi ho)
+                            if ("at".equals(e.optString("kind")) && AlarmScheduler.azanReady(c)) {
+                                try { AzanService.start(c); clip = null; } catch (Exception ex) { Log.i(AlarmScheduler.TAG, "azan " + ex); }
+                            }
+                        }
                     }
                     AlarmScheduler.schedulePrayer(c);
                     break;
@@ -50,6 +56,15 @@ public class AlarmReceiver extends BroadcastReceiver {
                     NotificationManagerCompat.from(c).cancel(AlarmScheduler.ID_PRAYER);
                     AlarmScheduler.schedulePrayer(c);
                     Log.i(AlarmScheduler.TAG, "prayed " + key);
+                    break;
+                }
+                case AlarmScheduler.ACTION_RAMADAN: {
+                    String pend = AlarmScheduler.prefs(c).getString("pendingRamadan", "");
+                    if (pend != null && !pend.isEmpty()) {
+                        JSONObject e = new JSONObject(pend);
+                        if (Math.abs(System.currentTimeMillis() - e.optLong("at", 0)) < 30 * 60000L) clip = AlarmScheduler.showRamadan(c, e);
+                    }
+                    AlarmScheduler.scheduleRamadan(c);
                     break;
                 }
                 case AlarmScheduler.ACTION_TEST_PRAYER:
@@ -63,9 +78,13 @@ public class AlarmReceiver extends BroadcastReceiver {
             Log.i(AlarmScheduler.TAG, "receiver error " + ex);
             try { AlarmScheduler.scheduleAll(c); } catch (Exception ignored) {}
         }
+        boolean fetch = RemoteSync.due(c);
         if (clip != null) {
             PendingResult pr = goAsync();
             AlarmScheduler.playPlan(c, clip, pr); // tone + 5 second awaaz
+            if (fetch) RemoteSync.run(c, null);
+        } else if (fetch) {
+            RemoteSync.run(c, goAsync()); // admin ki tabdeeliyan background mein
         }
     }
 }

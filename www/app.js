@@ -104,6 +104,9 @@ async function syncNative(){
       messages:NOTIF_LINES, morning:MORNING_LINES, voice:S.voice, duroodEvery:S.duroodEvery, prayerOn:S.prayerOn, asrFactor:S.asr,
       prayedKeys:Object.keys(S.prayed||{}).slice(-20), lang:S.lang||'ro', tone:S.tone||'noor'};
     if(S.lat!=null && S.lng!=null){ opt.lat=S.lat; opt.lng=S.lng; }
+    if(typeof methodOf==='function'){ const m=methodOf(); opt.fajrAngle=m[0]; opt.ishaAngle=m[1]||18; opt.ishaMin=m[2]||0; }
+    opt.offsets=(S.offsets||[0,0,0,0,0,0]).map(x=>+x||0); opt.azan=!!S.azan; opt.ramadan=S.ramadan||'auto';
+    opt.sehriBefore=S.sehriBefore||45; opt.hijriAdj=S.hijriAdj||0;
     alarmStatus = await Alarm.configure(opt);
   }catch(e){ console.log('alarm configure error', e); }
   renderRemind();
@@ -423,12 +426,12 @@ function renderRemind(){
     if(alarmStatus.nextInterval) nt += `Agli yaad-dihani: ${new Date(alarmStatus.nextInterval).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`;
     if(alarmStatus.nextDaily) nt += (nt?' • ':'')+`Agli motivation: ${new Date(alarmStatus.nextDaily).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`;
     const st=(id,ok)=>{ const el=$(id); el.classList.toggle('ok',!!ok); el.classList.toggle('bad',!ok); };
-    st('#stNotif', alarmStatus.notificationsEnabled); st('#stBattery', alarmStatus.batteryUnrestricted);
+    st('#stNotif', alarmStatus.notificationsEnabled); st('#stBattery', alarmStatus.batteryUnrestricted); st('#stExact', alarmStatus.exactAlarms); $('#stExact').classList.toggle('hidden', alarmStatus.sdk && alarmStatus.sdk<31);
     const m=(alarmStatus.manufacturer||'').toLowerCase(); $('#stAuto').classList.toggle('hidden', !/xiaomi|redmi|poco|vivo|oppo|realme|huawei|honor|infinix|tecno|itel/.test(m));
   } else if(!NATIVE){
     nt = (window.Notification && Notification.permission==='granted') ? 'Website par yaad-dihani sirf tab aayegi jab yeh page khula ho.' : 'Notifications ke liye neeche "Allow" dabayein.';
     $('#stNotif').classList.toggle('ok', window.Notification && Notification.permission==='granted');
-    $('#stBattery').classList.add('hidden'); $('#stAuto').classList.add('hidden'); $('#autoHelp').classList.add('hidden');
+    $('#stBattery').classList.add('hidden'); $('#stExact').classList.add('hidden'); $('#stAuto').classList.add('hidden'); $('#autoHelp').classList.add('hidden');
   }
   $('#nextText').textContent = nt;
 }
@@ -444,6 +447,7 @@ $('#setupCard').addEventListener('click', async e => {
   if(b.dataset.act==='notif') return askNotif();
   if(!Alarm) return;
   if(b.dataset.act==='battery'){ await Alarm.openBattery(); toast('"Allow" / "No restrictions" chunein'); }
+  if(b.dataset.act==='exact'){ await Alarm.openExactAlarm(); toast(T('Siraaj ke liye "Allow" ON kar dein')); }
   if(b.dataset.act==='autostart'){ await Alarm.openAutostart(); toast(T('Siraaj ka switch ON kar dein')); }
 });
 
@@ -506,6 +510,7 @@ function onboard(step=0){
      <button class="btn" data-n="2">🔔 Notifications allow karein ›</button>`,
     `<div class="big-emoji">🛡️</div><h2>Ek aakhri zaroori kaam</h2>
      <p>${xiaomi?T('Aap ka phone <b>Xiaomi/POCO</b> hai — yeh band apps ki notifications rok deta hai.'):T('Kuch phones band apps ki notifications rok dete hain.')} ${T('Neeche dono buttons dabakar allow kar dein:')}</p>
+     ${alarmStatus && alarmStatus.exactAlarms===false ? `<button class="chip" data-a="exact">⏰ ${T('Alarms & reminders: Allow')}</button><br>` : ''}
      <button class="chip" data-a="battery">🔋 Battery: No restrictions</button><br>
      <button class="chip" data-a="autostart">🚀 Autostart ON</button>
      <p class="muted small">${T('Autostart screen par Siraaj ka switch ON karein, phir wapas aa jayen.')}</p>
@@ -515,7 +520,7 @@ function onboard(step=0){
   ];
   box.innerHTML = steps[step];
   box.querySelectorAll('[data-iv]').forEach(b=>b.onclick=()=>{ S.interval=+b.dataset.iv; save(); box.querySelectorAll('[data-iv]').forEach(x=>x.classList.toggle('on',x===b)); vib(15); });
-  box.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{ if(!Alarm) return; b.dataset.a==='battery'?await Alarm.openBattery():await Alarm.openAutostart(); b.textContent='✅ '+b.textContent.replace(/^✅ /,''); });
+  box.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{ if(!Alarm) return; b.dataset.a==='battery'?await Alarm.openBattery():(b.dataset.a==='exact'?await Alarm.openExactAlarm():await Alarm.openAutostart()); b.textContent='✅ '+b.textContent.replace(/^✅ /,''); });
   box.querySelectorAll('[data-n]').forEach(b=>b.onclick=async()=>{
     const n=b.dataset.n; vib(15);
     if(n==='2'){ await askNotif(); startWebTimers(); return onboard(NATIVE?2:3); }

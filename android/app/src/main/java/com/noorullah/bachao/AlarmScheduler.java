@@ -50,6 +50,7 @@ public class AlarmScheduler {
     static final String ACTION_PRAYER = "com.noorullah.bachao.PRAYER";
     static final String ACTION_PRAYED = "com.noorullah.bachao.PRAYED";
     static final String ACTION_TEST_PRAYER = "com.noorullah.bachao.TEST_PRAYER";
+    static final String ACTION_RAMADAN = "com.noorullah.bachao.RAMADAN";
 
     static final String CH_ALERT = "bachao_alert_v3";
     static final String CH_VOICE = "bachao_voice_v3";
@@ -59,7 +60,8 @@ public class AlarmScheduler {
     static final String CH_ONGOING = "bachao_ongoing_v3";
 
     static final int ID_ONGOING = 1, ID_INTERVAL = 2, ID_DAILY = 3, ID_DUROOD = 4, ID_PRAYER = 5;
-    static final int RC_INTERVAL = 1001, RC_DAILY = 1002, RC_OPEN = 1003, RC_DUROOD = 1004, RC_PRAYER = 1005, RC_PRAYED = 1006, RC_SOS = 1007;
+    static final int RC_INTERVAL = 1001, RC_DAILY = 1002, RC_OPEN = 1003, RC_DUROOD = 1004, RC_PRAYER = 1005, RC_PRAYED = 1006, RC_SOS = 1007, RC_RAMADAN = 1008;
+    static final int ID_RAMADAN = 6, ID_AZAN = 7, ID_PUSH = 8;
 
     static final String[] PRAYERS = {"fajr", "dhuhr", "asr", "maghrib", "isha"};
     static final int[] OFFSETS = {-10, 0, 15, 30, 45}; // minute: pehle, waqt par, aur 3 baad mein
@@ -201,6 +203,7 @@ public class AlarmScheduler {
         scheduleDaily(c);
         scheduleDurood(c);
         schedulePrayer(c);
+        scheduleRamadan(c);
         updateOngoing(c);
     }
 
@@ -261,6 +264,12 @@ public class AlarmScheduler {
         double[] h = PrayerTimes.compute(mid.get(Calendar.YEAR), mid.get(Calendar.MONTH) + 1, mid.get(Calendar.DAY_OF_MONTH), lat, lng, tz, fa, ia, asr);
         long[] out = new long[6];
         for (int i = 0; i < 6; i++) out[i] = mid.getTimeInMillis() + Math.round(h[i] * 3600000.0 / 60000.0) * 60000L;
+        int ishaMin = p.getInt("ishaMin", 0); // Umm al-Qura: Maghrib ke 90 minute baad
+        if (ishaMin > 0) out[5] = out[4] + ishaMin * 60000L;
+        try {
+            JSONArray off = new JSONArray(p.getString("offsets", "[]")); // har namaz ka ± minute
+            for (int i = 0; i < 6 && i < off.length(); i++) out[i] += off.optInt(i, 0) * 60000L;
+        } catch (Exception ignored) {}
         return out;
     }
 
@@ -318,6 +327,89 @@ public class AlarmScheduler {
         if (best == null) return;
         prefs(c).edit().putString("pendingPrayer", best.toString()).putLong("nextPrayer", bestAt).apply();
         setAlarm(c, bestAt, alarmIntent(c, ACTION_PRAYER, RC_PRAYER));
+    }
+
+
+    /* ---------------------------------------------------------------- Ramazan: Sehri / Iftar */
+    static boolean isRamadan(Context c, Calendar day) {
+        String mode = prefs(c).getString("ramadan", "auto");
+        if ("on".equals(mode)) return true;
+        if ("off".equals(mode) || Build.VERSION.SDK_INT < 24) return false;
+        try {
+            android.icu.util.IslamicCalendar ic = new android.icu.util.IslamicCalendar();
+            ic.setCalculationType(android.icu.util.IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);
+            Calendar d = (Calendar) day.clone();
+            d.add(Calendar.DAY_OF_YEAR, prefs(c).getInt("hijriAdj", 0));
+            ic.setTimeInMillis(d.getTimeInMillis());
+            return ic.get(android.icu.util.IslamicCalendar.MONTH) == 8; // 0 = Muharram ... 8 = Ramazan
+        } catch (Throwable t) { return false; }
+    }
+
+    static void scheduleRamadan(Context c) {
+        cancel(c, ACTION_RAMADAN, RC_RAMADAN);
+        SharedPreferences p = prefs(c);
+        if ("off".equals(p.getString("ramadan", "auto")) || !hasLocation(c)) { p.edit().putLong("nextRamadan", 0).apply(); return; }
+        int before = p.getInt("sehriBefore", 45);
+        long now = System.currentTimeMillis(), bestAt = Long.MAX_VALUE;
+        JSONObject best = null;
+        for (int dd = 0; dd < 3; dd++) {
+            Calendar day = Calendar.getInstance(); day.add(Calendar.DAY_OF_YEAR, dd);
+            if (!isRamadan(c, day)) continue;
+            long[] t = dayTimes(c, day);
+            long[] ats = {t[0] - before * 60000L, t[0] - 10 * 60000L, t[4] - 10 * 60000L, t[4]};
+            String[] ks = {"sehri", "sehri_end", "iftar_pre", "iftar"};
+            for (int i = 0; i < 4; i++) {
+                if (ats[i] <= now + 2000 || ats[i] >= bestAt) continue;
+                try {
+                    JSONObject e = new JSONObject();
+                    e.put("k", ks[i]); e.put("at", ats[i]); e.put("ref", i < 2 ? t[0] : t[4]);
+                    best = e; bestAt = ats[i];
+                } catch (Exception ignored) {}
+            }
+        }
+        if (best == null) { p.edit().putLong("nextRamadan", 0).apply(); return; }
+        p.edit().putString("pendingRamadan", best.toString()).putLong("nextRamadan", bestAt).apply();
+        setAlarm(c, bestAt, alarmIntent(c, ACTION_RAMADAN, RC_RAMADAN));
+    }
+
+    static String[] showRamadan(Context c, JSONObject e) {
+        createChannels(c);
+        String k = e.optString("k"), L = lang(c);
+        String tm = fmtTime(e.optLong("ref", System.currentTimeMillis()));
+        String title, text;
+        boolean en = "en".equals(L), ur = "ur".equals(L);
+        switch (k) {
+            case "sehri":
+                title = en ? "🌙 Wake up for Suhoor" : (ur ? "🌙 سحری کے لیے اٹھیں" : "🌙 Sehri ke liye uthein");
+                text = (en ? "Suhoor ends at " : (ur ? "سحری کا وقت ختم: " : "Sehri ka waqt khatam: ")) + tm + (en ? " — there is blessing in suhoor." : (ur ? " — سحری میں برکت ہے۔" : " — Sehri mein barkat hai."));
+                break;
+            case "sehri_end":
+                title = en ? "⏳ 10 minutes of Suhoor left" : (ur ? "⏳ سحری کے 10 منٹ باقی" : "⏳ Sehri ke 10 minute baqi");
+                text = (en ? "Fajr / Imsak at " : (ur ? "فجر / امساک: " : "Fajr / Imsak: ")) + tm + (en ? ". Make your intention for the fast." : (ur ? "۔ روزے کی نیت کر لیں۔" : ". Roze ki niyyat kar lein."));
+                break;
+            case "iftar_pre":
+                title = en ? "🍽️ Iftar in 10 minutes" : (ur ? "🍽️ افطار میں 10 منٹ" : "🍽️ Iftar mein 10 minute");
+                text = (en ? "Maghrib at " : (ur ? "مغرب: " : "Maghrib: ")) + tm + (en ? " — the dua of a fasting person is accepted." : (ur ? " — روزہ دار کی دعا رد نہیں ہوتی۔" : " — roze daar ki dua radd nahin hoti."));
+                break;
+            default:
+                title = en ? "🌅 Time for Iftar" : (ur ? "🌅 افطار کا وقت" : "🌅 Iftar ka waqt");
+                text = "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ  •  " + tm;
+        }
+        String[] plan = soundPlan(c, null);
+        NotificationCompat.Builder b = base(c, CH_PRAYER_VOICE, title, text, k.startsWith("sehri") ? "card_fajr" : "card_maghrib", 0xFFE0B04A);
+        b.setCategory(NotificationCompat.CATEGORY_ALARM);
+        return notify(c, ID_RAMADAN, b) ? plan : null;
+    }
+
+    /** Admin ka "abhi bhejein" paigham (background mein mila) */
+    static void showPush(Context c, String title, String text) {
+        createChannels(c);
+        NotificationCompat.Builder b = base(c, CH_VOICE, title, text, "card_17", 0xFFE0B04A);
+        notify(c, ID_PUSH, b);
+    }
+
+    static boolean azanReady(Context c) {
+        return prefs(c).getBoolean("azan", false) && new File(c.getFilesDir(), "custom_azan").exists() && soundAllowed(c);
     }
 
     /* ---------------------------------------------------------------- voice (5 second Urdu paigham) */
@@ -560,6 +652,7 @@ public class AlarmScheduler {
 
     /** Notification bar mein hamesha: chalta hua timer + target progress + agli namaz */
     static void updateOngoing(Context c) {
+        try { SiraajWidget.updateAll(c); } catch (Throwable ignored) {}
         NotificationManagerCompat nm = NotificationManagerCompat.from(c);
         if (!prefs(c).getBoolean("ongoing", true) || !canNotify(c)) { nm.cancel(ID_ONGOING); return; }
         createChannels(c);

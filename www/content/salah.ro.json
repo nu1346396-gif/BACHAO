@@ -1,0 +1,52 @@
+{
+"id": "salah",
+"emoji": "🕌",
+"title": "Namaz ke Masail",
+"sub": "Khawateen ki namaz, Witr, Eid, Janaza, Taraweeh, Qaza, Sahw, Qasr",
+"note": "Tafseel Hanafi fiqh ke mutabiq hai aur doosre maslak ka farq bhi bataya gaya hai. Amal se pehle apne mustanad aalim se tasdeeq karein.",
+"items": [
+{
+"h": "1. Khawateen ki namaz — farq",
+"t": "Hanafi fiqh mein khawateen ki namaz zyada simti hui aur parde wali hoti hai:\n• Satar: chehra, hatheliyan aur paon ke ilawa poora jism dhaka ho (baal bhi).\n• Takbeer-e-Tahreema: haath kandhon tak uthayein, dupatte ke andar rakhein.\n• Haath seene par baandhein — daayein haath ki hatheli baayein haath ki pusht par.\n• Ruku: thoda jhukein, ungliyan mila kar ghutnon par rakhein, baazu pehluon se mile hon.\n• Sajda: jism simta hua — pet raanon se mila ho, baazu zameen par bichhe hon.\n• Qa'da: dono paon daayein taraf nikal kar zameen par baithein.\n• Qirat hamesha aahista. Ghar ki andar wali jagah mein namaz afzal hai.",
+"ref": "Sunan Abu Dawud (khawateen ka ghar mein namaz padhna); Hanafi fiqh. Doosre maslak mein satar aur simatne ke ilawa farq kam hai — apne aalim se tasdeeq karein."
+},
+{
+"h": "2. Witr ki namaz",
+"t": "Hanafi: Witr waajib hai — Isha ke baad, 3 rakat, ek salam ke saath. Teesri rakat mein Fatiha aur surah ke baad 'Allahu Akbar' keh kar haath kaanon tak uthayein, phir haath baandh kar Dua-e-Qunoot padhein, phir ruku. Hanafi aam taur par 'Allahumma inna nasta'inuka…' padhte hain; neeche wali dua Nabi ﷺ ne Hazrat Hasan RA ko sikhayi.\nShafi'i/Hanbali: Witr sunnat-e-muakkada hai, 1 ya 3 rakat; Qunoot ruku ke baad.\nYaad na ho to 'Rabbana atina fid-dunya hasanah…' padh lein.",
+"ref": "Sunan Abu Dawud 1425, Jami Tirmidhi 464",
+"ar": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ"
+},
+{
+"h": "3. Eid ki namaz",
+"t": "Hanafi: 2 rakat waajib, baghair azaan aur iqamat, suraj buland hone ke baad.\n• Pehli rakat: Sana ke baad 3 zaid takbeerein — pehli do mein haath utha kar chhor dein, teesri ke baad baandh lein; phir Fatiha aur surah.\n• Doosri rakat: qirat ke baad 3 zaid takbeerein (haath utha kar chhorte jayein), chauthi takbeer keh kar ruku mein jayein.\n• Namaz ke baad khutba sunna sunnat hai.\nSunnatein: ghusl, achhe kapde, khushbu; Eid-ul-Fitr par namaz se pehle taaq khajoorein khana aur Sadqa-e-Fitr ada karna; Eid-ul-Adha par namaz ke baad khana; ek raaste se jana doosre se aana; raaste mein takbeer.\nShafi'i: pehli rakat mein 7, doosri mein 5 takbeerein qirat se pehle.",
+"ref": "Sahih Bukhari 953 (khajoor), 986 (raasta badalna); Sunan Abu Dawud 1151; Musannaf Ibn Abi Shaybah (takbeerat)",
+"ar": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ"
+},
+{
+"h": "4. Namaz-e-Janaza",
+"t": "Farz-e-kifaya: kuch log padh lein to sab ki taraf se ada. Khade ho kar, 4 takbeerein — na ruku na sajda.\n1. Pehli takbeer (haath utha kar): Sana.\n2. Doosri takbeer: Durood-e-Ibrahimi.\n3. Teesri takbeer: mayyit ke liye dua (neeche).\n4. Chauthi takbeer ke baad dono taraf salam.\nNaa-baaligh ladke ke liye: 'Allahummaj-'alhu lana faratan…'; ladki ke liye 'ij'alha'.\nShafi'i/Hanbali: pehli takbeer ke baad Surah Fatiha padhte hain.\nFazilat: jo janaze mein shareek ho aur dafan tak saath rahe us ke liye do qeerat (pahaar jitna) ajr.",
+"ref": "Jami Tirmidhi 1024, Sunan Abu Dawud 3201; Sahih Bukhari 1325 (do qeerat)",
+"ar": "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا، اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ"
+},
+{
+"h": "5. Taraweeh",
+"t": "Ramazan ki raaton mein Isha ke baad aur Witr se pehle sunnat-e-muakkada. Do do rakat kar ke padhi jati hai, har 4 rakat ke baad thoda aaraam (tarweeha) — is mein tasbeeh ya zikr kar sakte hain.\n• Hanafi, Shafi'i aur Hanbali: 20 rakat — Hazrat Umar RA ke daur mein Sahaba ka amal.\n• Ahl-e-Hadees: 8 rakat — Hazrat Aisha RA ki riwayat ki buniyad par.\nDono taraf daleel hai; ikhtilaf ko jhagde ka sabab na banayein. Poora Quran sunna/padhna bari fazilat hai.",
+"ref": "Sahih Bukhari 2009 (Ramazan ka qiyam), 2010 (Hazrat Umar RA), 2013 (Hazrat Aisha RA); Muwatta Malik"
+},
+{
+"h": "6. Qaza namaz",
+"t": "Jo farz namaz chhoot jaye us ki qaza farz hai — sirf tauba kaafi nahin. Hanafi mein Witr ki qaza bhi waajib hai; sunnaton ki qaza nahin (siwaye Fajr ki sunnat, agar usi din zawal se pehle farz ke saath).\n• Niyyat: 'meri sab se pehli qaza Fajr' (ya Zuhr waghaira) — din yaad na ho to yun niyyat kaafi hai.\n• Teen auqaat mein namaz mana hai: suraj nikalte waqt, theek dopahar (zawal) aur suraj doobte waqt.\n• Jis ki 6 se kam namazein qaza hon (sahib-e-tarteeb) woh pehle qaza phir waqti namaz padhe.\n• Umri qaza: har waqti namaz ke saath ek qaza padhne ki aadat bana lein.",
+"ref": "Sahih Bukhari 597 & Sahih Muslim 684 ('jo namaz bhool jaye ya so jaye, yaad aate hi padh le'); Sahih Muslim 831 (mamnu auqaat)"
+},
+{
+"h": "7. Sajda-e-Sahw",
+"t": "Namaz mein koi waajib bhool kar chhoot jaye (jaise pehla qa'da, Fatiha, surah milana) ya der ho jaye to Sajda-e-Sahw waajib hai.\nHanafi tareeqa: aakhri qa'de mein Attahiyyat padh kar daayein taraf ek salam pherein, do sajde karein, phir dobara Attahiyyat, Durood aur dua padh kar dono taraf salam.\nFarz (jaise ruku ya sajda) chhoot jaye to Sajda-e-Sahw kaafi nahin — namaz dobara padhein.\nShafi'i: salam se pehle do sajde.",
+"ref": "Sahih Bukhari 1224-1229, Sahih Muslim 570-574"
+},
+{
+"h": "8. Musafir ki namaz (Qasr)",
+"t": "Hanafi: jo shakhs taqreeban 77-78 km (48 meel) ya zyada ke safar ki niyyat se apni basti se nikle, woh 4 rakat wale farz (Zuhr, Asr, Isha) 2 rakat padhe. Fajr aur Maghrib poore. Kisi jagah 15 din ya zyada thaharne ki niyyat ho to wahan poori namaz.\nShafi'i/Maliki/Hanbali: 4 din se kam qayam ho to qasr; zaroorat mein do namazein jama bhi kar sakte hain.\nSafar mein sunnatein (siwaye Fajr ki sunnat) aur nafl chhor sakte hain; Witr na chhorein. Musafir imam ke peeche poori padhega.",
+"ref": "Surah An-Nisa 4:101; Sahih Bukhari 1080-1090; Sahih Muslim 686"
+}
+]
+}

@@ -1,6 +1,6 @@
 /* Bachao service worker — offline + yaad-dihani notifications */
-const CACHE = 'siraaj-v4';
-const FILES = ['./','index.html','style.css','app.js','capacitor.js','islam.js','i18n.js','library.js','admin.js','manifest.json','version.json','icons/icon-192.png','icons/icon-512.png','fonts/nastaliq.woff2','fonts/nastaliq-bold.woff2','fonts/amiri.woff2','content/i18n.json','quran/index.json','hadith/index.json','audio/manifest.json'];
+const CACHE = 'siraaj-v5';
+const FILES = ['./','index.html','style.css','app.js','capacitor.js','islam.js','i18n.js','library.js','admin.js','features.js','privacy.html','manifest.json','version.json','icons/icon-192.png','icons/icon-512.png','fonts/nastaliq.woff2','fonts/nastaliq-bold.woff2','fonts/amiri.woff2','content/i18n.json','quran/index.json','hadith/index.json','audio/manifest.json'];
 const LINES = [
   'Allah dekh raha hai — aap mazboot hain 💪',
   'Aap ki streak qeemti hai — use bachaiye 🔥',

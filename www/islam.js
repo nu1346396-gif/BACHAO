@@ -45,7 +45,22 @@ function ensureLocation(){
     S.lat=c[1]; S.lng=c[2]; S.city=c[0]+' (andaza — apna shehar chunein)'; save();
   }
 }
-function todayTimes(d=new Date()){ return PT.compute(d, S.lat, S.lng, S.asr); }
+/* hisaab ke tareeqe: [Fajr angle, Isha angle, Isha = Maghrib + minute] */
+const METHODS = {
+  karachi:[18,18,0,'Karachi — University of Islamic Sciences (Pakistan, India)'],
+  mwl:[18,17,0,'Muslim World League (Europe)'],
+  makkah:[18.5,0,90,'Umm al-Qura, Makkah (Saudi Arabia)'],
+  egypt:[19.5,17.5,0,'Egyptian General Authority'],
+  isna:[15,15,0,'ISNA (North America)'],
+  gulf:[19.5,0,90,'Gulf region (UAE, Qatar)'],
+  moon:[18,18,0,'Moonsighting Committee (UK)']
+};
+function methodOf(){ return METHODS[S.method] || METHODS.karachi; }
+function todayTimes(d=new Date()){
+  const m=methodOf(); const t=PT.compute(d, S.lat, S.lng, S.asr, m[0], m[1]||18);
+  if(m[2]) t[5]=t[4]+m[2]*60000;
+  const o=S.offsets||[]; return t.map((x,i)=>x+(+o[i]||0)*60000);
+}
 const dkey = d => d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const t12 = ms => new Date(ms).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
 function nextPrayer(){

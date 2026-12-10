@@ -8,3 +8,5 @@ android/app/src/main/assets/public/
 *.pyc
 android/app/src/main/res/raw/v_*.mp3
 www/audio/story-*.mp3
+*.jks
+siraaj-secrets/

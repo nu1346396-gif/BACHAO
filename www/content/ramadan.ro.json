@@ -1,0 +1,62 @@
+{
+"id": "ramadan",
+"emoji": "🌙",
+"title": "Ramazan Guide",
+"sub": "Roza, Sehri-Iftar, Taraweeh, Laylat-ul-Qadr, I'tikaf, Fitrana",
+"note": "Masail mein ikhtilaf ho to apne mustanad aalim se rujoo karein.",
+"items": [
+{
+"h": "1. Ramazan ki fazilat",
+"t": "Ramazan aata hai to jannat ke darwaze khol diye jate hain, jahannam ke band kar diye jate hain aur shayateen jakad diye jate hain. Jo imaan aur sawab ki niyyat se roze rakhe us ke pichhle gunah maaf kar diye jate hain. Roza dhaal hai, aur roze daar ke munh ki boo Allah ko mushk se zyada pasand hai.",
+"ref": "Surah Al-Baqarah 2:183; Sahih Bukhari 1899, 38, 1894",
+"ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ"
+},
+{
+"h": "2. Roza kis par farz hai",
+"t": "Har aaqil, baaligh, sehatmand aur muqeem Musalman par. Rukhsat: musafir aur bimar baad mein qaza karein; haiz aur nifas wali khawateen roza na rakhein, baad mein qaza karein; hamla ya doodh pilane wali ko apni ya bachche ki sehat ka khatra ho to baad mein qaza. Bohat boorha ya aisa bimar jis ke theek hone ki ummeed na ho, har roze ke badle fidya (ek miskeen ka do waqt ka khana) de.",
+"ref": "Surah Al-Baqarah 2:184-185; Sahih Bukhari 304"
+},
+{
+"h": "3. Sehri aur niyyat",
+"t": "Sehri khao, sehri mein barkat hai. Sehri der se (Subh-e-Sadiq se thoda pehle) khana sunnat hai. Niyyat dil ka iraada hai — sehri ke liye uthna bhi niyyat hai; zubaan se kehna zaroori nahin. Subh-e-Sadiq (Fajr ka waqt) shuru hote hi khana peena band. App mein Sehri alarm Fajr se pehle bajta hai.",
+"ref": "Sahih Bukhari 1923; Surah Al-Baqarah 2:187"
+},
+{
+"h": "4. Iftar",
+"t": "Log jab tak iftar mein jaldi karte rahenge bhalai par rahenge. Taza khajoor se iftar karein, na ho to chhuhare, woh bhi na ho to paani. Roze daar ki dua iftar ke waqt radd nahin hoti — dua zaroor maangein. Iftar ke baad Nabi ﷺ yeh padhte:",
+"ref": "Sahih Bukhari 1957; Sunan Abu Dawud 2356, 2357; Sunan Ibn Majah 1753",
+"ar": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ"
+},
+{
+"h": "5. Kin cheezon se roza toot-ta hai",
+"t": "Toot jata hai: jaan boojh kar khana, peena, cigarette/hookah, miyan biwi ka milaap, jaan boojh kar munh bhar qay karna, haiz ya nifas shuru hona.\nNahin toot-ta: bhool kar kha pee lena (Allah ne khilaya), khud ba khud qay, miswak, ghusl, khushbu soonghna, thook nigalna.\nDawa, injection, aankh ya naak ke qatre, inhaler waghaira ke masail mein ulama ki tafseel hai — apne mustanad aalim se poochh lein.",
+"ref": "Sahih Bukhari 1933 (bhool kar khana); Sunan Abu Dawud 2380 (qay)"
+},
+{
+"h": "6. Qaza aur kaffara",
+"t": "Uzr (safar, bimari, haiz) se chhoote roze ki sirf qaza — agle Ramazan se pehle. Baghair uzr jaan boojh kar roza tod dena bara gunah hai: Hanafi mein khane peene ya milaap se todne par qaza ke saath kaffara — lagataar 60 roze; taqat na ho to 60 miskeenon ko khana. Shafi'i mein kaffara sirf milaap par hai.",
+"ref": "Sahih Bukhari 1936, Sahih Muslim 1111"
+},
+{
+"h": "7. Laylat-ul-Qadr",
+"t": "Hazaar mahinon se behtar raat. Aakhri ashre ki taaq raaton (21, 23, 25, 27, 29) mein talaash karo. Jo imaan aur sawab ki niyyat se is raat qiyam kare us ke pichhle gunah maaf. Hazrat Aisha RA ne poochha kya dua karoon? Nabi ﷺ ne yeh dua sikhayi:",
+"ref": "Surah Al-Qadr 97:3; Sahih Bukhari 2017, 1901; Jami Tirmidhi 3513",
+"ar": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"
+},
+{
+"h": "8. I'tikaf",
+"t": "Nabi ﷺ Ramazan ke aakhri das din masjid mein i'tikaf farmate the. Mard masjid mein, khawateen ghar ki makhsoos jagah mein (Hanafi). 20 Ramazan ki shaam (maghrib se pehle) dakhil hon, Eid ka chaand nazar aane par niklein. Bila zaroorat-e-shar'i ya tab'i (wuzu, haajat, Jumu'ah) bahar na niklein. Waqt Quran, zikr, nafl aur dua mein guzarein.",
+"ref": "Sahih Bukhari 2026, Sahih Muslim 1172"
+},
+{
+"h": "9. Sadqa-e-Fitr",
+"t": "Roze ki kotahiyon ka kaffara aur ghareebon ki Eid. Eid ki namaz se pehle ada karein (Ramazan mein pehle bhi de sakte hain). Hanafi: har us Musalman par waajib jo nisab ka maalik ho — apni aur naa-baaligh aulad ki taraf se. Miqdar: aadha saa' (taqreeban 2 kg) gandum ya ek saa' (taqreeban 3.5-4 kg) khajoor/jau/kishmish, ya un ki qeemat. Har saal ulama/mufti mahal ki taraf se qeemat elaan hoti hai.",
+"ref": "Sunan Abu Dawud 1609; Sahih Bukhari 1503"
+},
+{
+"h": "10. Shawwal ke 6 roze",
+"t": "Jo Ramazan ke roze rakhe phir Shawwal ke 6 roze rakhe goya us ne poore saal ke roze rakhe. Eid ke din roza rakhna haram hai — 2 Shawwal se shuru karein, lagataar ya alag alag dono theek.",
+"ref": "Sahih Muslim 1164; Sahih Bukhari 1990"
+}
+]
+}

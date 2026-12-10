@@ -1,0 +1,62 @@
+{
+"id": "ramadan",
+"emoji": "🌙",
+"title": "Ramadan Guide",
+"sub": "Fasting, Suhoor-Iftar, Taraweeh, Laylat al-Qadr, I'tikaf, Fitrah",
+"note": "Where rulings differ, consult a qualified scholar.",
+"items": [
+{
+"h": "1. The virtue of Ramadan",
+"t": "When Ramadan comes the gates of Paradise are opened, the gates of Hell are closed and the devils are chained. Whoever fasts with faith and hoping for reward has his past sins forgiven. Fasting is a shield, and the smell of the fasting person's mouth is more pleasing to Allah than musk.",
+"ref": "Surah Al-Baqarah 2:183; Sahih Bukhari 1899, 38, 1894",
+"ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ"
+},
+{
+"h": "2. Who must fast",
+"t": "Every sane, adult, healthy, resident Muslim. Concessions: travellers and the sick make up later; women in menstruation or post-natal bleeding do not fast and make up later; a pregnant or nursing woman who fears for her health or the baby's makes up later. The very elderly, or someone ill with no hope of recovery, give fidyah (feeding one poor person two meals) for each day.",
+"ref": "Surah Al-Baqarah 2:184-185; Sahih Bukhari 304"
+},
+{
+"h": "3. Suhoor and intention",
+"t": "Eat suhoor, for in suhoor there is blessing. Delaying suhoor (until shortly before true dawn) is sunnah. Intention is the heart's resolve — waking up for suhoor is itself an intention; saying it aloud is not required. Stop eating and drinking as soon as true dawn (Fajr time) begins. The app's Suhoor alarm rings before Fajr.",
+"ref": "Sahih Bukhari 1923; Surah Al-Baqarah 2:187"
+},
+{
+"h": "4. Iftar",
+"t": "People will remain upon good as long as they hasten to break the fast. Break it with fresh dates, if not then dry dates, and if not then water. The dua of the fasting person at iftar is not rejected — make dua. After breaking the fast the Prophet ﷺ would say:",
+"ref": "Sahih Bukhari 1957; Sunan Abu Dawud 2356, 2357; Sunan Ibn Majah 1753",
+"ar": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ"
+},
+{
+"h": "5. What breaks the fast",
+"t": "Breaks it: deliberately eating, drinking, smoking, marital relations, deliberately vomiting a mouthful, the start of menstruation or post-natal bleeding.\nDoes not break it: eating or drinking forgetfully (Allah fed you), involuntary vomiting, miswak, a bath, smelling perfume, swallowing saliva.\nMedicine, injections, eye or nose drops, inhalers etc. have detailed rulings among scholars — ask a qualified scholar.",
+"ref": "Sahih Bukhari 1933 (bhool kar khana); Sunan Abu Dawud 2380 (qay)"
+},
+{
+"h": "6. Making up and expiation",
+"t": "Fasts missed for a valid reason (travel, illness, menstruation) only need to be made up — before the next Ramadan. Deliberately breaking a fast without excuse is a major sin: in Hanafi fiqh breaking it by eating, drinking or intercourse requires, besides making it up, an expiation — 60 consecutive fasts, or if unable, feeding 60 poor people. In Shafi'i fiqh expiation is only for intercourse.",
+"ref": "Sahih Bukhari 1936, Sahih Muslim 1111"
+},
+{
+"h": "7. Laylat al-Qadr",
+"t": "A night better than a thousand months. Seek it in the odd nights of the last ten (21, 23, 25, 27, 29). Whoever stands in prayer on it with faith and hope of reward has his past sins forgiven. 'A'ishah asked what she should say, and the Prophet ﷺ taught her:",
+"ref": "Surah Al-Qadr 97:3; Sahih Bukhari 2017, 1901; Jami Tirmidhi 3513",
+"ar": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"
+},
+{
+"h": "8. I'tikaf",
+"t": "The Prophet ﷺ used to observe i'tikaf in the mosque during the last ten days of Ramadan. Men in the mosque; women in a dedicated place at home (Hanafi). Enter on the evening of the 20th (before Maghrib) and leave when the Eid moon is sighted. Don't go out except for genuine needs (wudu, the toilet, Jumu'ah). Spend the time in Qur'an, dhikr, nafl and dua.",
+"ref": "Sahih Bukhari 2026, Sahih Muslim 1172"
+},
+{
+"h": "9. Sadaqat al-Fitr",
+"t": "An expiation for the shortcomings of the fast and Eid for the poor. Pay it before the Eid prayer (it may also be given earlier in Ramadan). Hanafi: wajib on every Muslim who owns the nisab — for himself and his minor children. Amount: half a sa' (about 2 kg) of wheat or one sa' (about 3.5-4 kg) of dates/barley/raisins, or its value. Scholars announce the local amount every year.",
+"ref": "Sunan Abu Dawud 1609; Sahih Bukhari 1503"
+},
+{
+"h": "10. Six fasts of Shawwal",
+"t": "Whoever fasts Ramadan and then follows it with six days of Shawwal, it is as if he fasted the whole year. Fasting on the day of Eid is forbidden — start from 2 Shawwal; consecutive or spread out are both fine.",
+"ref": "Sahih Muslim 1164; Sahih Bukhari 1990"
+}
+]
+}

@@ -46,12 +46,23 @@ jobs:
       - name: Web files Android mein copy
         run: npx cap sync android
 
-      - name: APK build
+      - name: Khufiya signing key (GitHub Secrets)
+        env:
+          KS_B64: ${{ secrets.SIRAAJ_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > $RUNNER_TEMP/siraaj.jks; echo "SIRAAJ_KEYSTORE=$RUNNER_TEMP/siraaj.jks" >> $GITHUB_ENV; echo "🔐 Khufiya key istemal ho rahi hai"; else echo "⚠️ SIRAAJ_KEYSTORE_B64 secret nahin — test key se sign ho raha hai"; fi
+
+      - name: APK + AAB build
         working-directory: android
+        env:
+          SIRAAJ_STORE_PASSWORD: ${{ secrets.SIRAAJ_STORE_PASSWORD }}
+          SIRAAJ_KEY_ALIAS: ${{ secrets.SIRAAJ_KEY_ALIAS }}
+          SIRAAJ_KEY_PASSWORD: ${{ secrets.SIRAAJ_KEY_PASSWORD }}
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease bundleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab ../Siraaj-PlayStore.aab
           ls app/build/outputs/apk/release/
           cp app/build/outputs/apk/release/app-release.apk ../Bachao.apk
           cp ../Bachao.apk ../Siraaj.apk
@@ -62,6 +73,7 @@ jobs:
           path: |
             Bachao.apk
             Siraaj.apk
+            Siraaj-PlayStore.aab
 
   test:
     needs: build
@@ -119,6 +131,7 @@ jobs:
           files: |
             Siraaj.apk
             Bachao.apk
+            Siraaj-PlayStore.aab
           body: |
             🪔 **Siraaj — Noor-e-Hidayat** (Android) — Quran, Hadees, Namaz, Seerat, Sahaba, duaen, gunah se hifazat • Roman Urdu / English / اردو
 

@@ -111,6 +111,7 @@
 <h3 data-t="">🛡️ Pakki setup (zaroor karein)</h3>
 <p class="muted small" data-t="">POCO / Xiaomi / Vivo / Oppo phones band apps ko rok dete hain. Yeh 3 kaam ek dafa kar dein, phir notification kabhi nahin rukegi.</p>
 <div class="check-row" id="stNotif"><span data-t="">1. Notifications allow</span><button class="chip" data-act="notif" data-t="">Allow</button></div>
+<div class="check-row" id="stExact"><span data-t="">⏰ Alarms &amp; reminders allow</span><button class="chip" data-act="exact" data-t="">Allow</button></div>
 <div class="check-row" id="stBattery"><span data-t="">2. Battery: No restrictions</span><button class="chip" data-act="battery" data-t="">Set karein</button></div>
 <div class="check-row" id="stAuto"><span data-t="">3. Autostart ON (Xiaomi/POCO)</span><button class="chip" data-act="autostart" data-t="">Kholein</button></div>
 <p class="muted small" data-th="" id="autoHelp">Autostart screen par <b>Siraaj</b> ka switch ON kar dein. Recent apps mein Siraaj par lock 🔒 bhi laga dein.</p>
@@ -166,12 +167,15 @@
 <section class="page" id="namaz">
 <div class="card prayer-hero reveal">
 <p class="lbl-sm" id="pzDate"></p>
+<p class="hijri-line no-tr" id="hijriLine"></p>
 <h2 id="pzNext">—</h2>
 <div class="cd big" id="pzCd">--:--:--</div>
 <p class="muted small" id="pzCity">📍 —</p>
 <div class="row center"><button class="chip" data-t="" id="pzLocate">📍 Meri location</button><button class="chip" data-t="" id="pzCityBtn">🏙️ Shehar chunein</button></div>
 </div>
 <div class="card reveal" id="pzList"></div>
+<div class="row center reveal"><button class="chip" data-fxo="qibla" data-t="">🧭 Qibla</button><button class="chip" data-fxo="hijri" data-t="">📅 Hijri Calendar</button><button class="chip" data-fxo="duas" data-t="">🤲 Duaen</button></div>
+<div class="card reveal ramcard" id="ramCard"></div>
 <div class="card reveal">
 <h3 data-t="">🔔 Namaz yaad-dihani</h3>
 <label class="switch"><input id="optPrayer" type="checkbox"/><span class="sl"></span><span data-t="">Har namaz par 5 baar yaad dilayein (10 min pehle, waqt par, phir 15, 30, 45 min baad)</span></label>
@@ -184,6 +188,7 @@
 <h3 data-t="">📊 Is hafte ki namazein</h3>
 <div class="week" id="pzWeek"></div>
 </div>
+<div class="card reveal" id="pzSettings"></div>
 <button class="btn wide reveal" data-learn="namaz" data-t="">🕌 Namaz ka tareeqa seekhein</button>
 <button class="btn wide reveal ghost-btn" data-learn="wuzu" data-t="">💧 Wuzu ka tareeqa</button>
 </section>
@@ -250,6 +255,14 @@
 <button class="tile" id="moreLang"><i>🌐</i><b data-t="">Zubaan</b><small data-t="">Roman • English • اردو</small></button>
 <button class="tile" data-goto="stories"><i>📖</i><b data-t="">Waqiat</b><small data-t="">Awaaz ke saath</small></button>
 <button class="tile" data-goto="hadith"><i>📜</i><b data-t="">Hadees</b><small data-t="">Sihah Sitta</small></button>
+<button class="tile" data-fxo="settings"><i>⚙️</i><b data-t="">Settings</b><small data-t="">Theme, App Lock, Blocker</small></button>
+<button class="tile" data-fxo="qibla"><i>🧭</i><b data-t="">Qibla Rukh</b><small data-t="">Compass</small></button>
+<button class="tile" data-fxo="hijri"><i>📅</i><b data-t="">Hijri Calendar</b><small data-t="">Islami tareekh aur din</small></button>
+<button class="tile" data-fxo="duas"><i>🤲</i><b data-t="">Masnoon Duaen</b><small data-t="">Hisn-ul-Muslim + 30 duaen</small></button>
+<button class="tile" data-fxo="asma"><i>✨</i><b data-t="">Asma-ul-Husna</b><small data-t="">Allah ke 99 naam</small></button>
+<button class="tile" data-fxo="zakat"><i>💰</i><b data-t="">Zakat Calculator</b><small data-t="">Nisab aur hisaab</small></button>
+<button class="tile" data-fxo="partner"><i>🤝</i><b data-t="">Hisaab ka saathi</b><small data-t="">Hafta-war report</small></button>
+<button class="tile" data-fxo="blocker"><i>🛡️</i><b data-t="">Content Blocker</b><small data-t="">Private DNS</small></button>
 <button class="tile" id="moreAdmin"><i>🔐</i><b data-t="">Admin</b><small data-t="">Sirf admin ke liye</small></button>
 </div>
 <p class="muted tiny center" id="verText"></p>
@@ -362,6 +375,17 @@
 <div class="overlay hidden" id="onboard">
 <div class="sosbox" id="obStep"></div>
 </div>
+<!-- ================= GENERIC FEATURE SHEET ================= -->
+<div class="overlay sheet hidden" id="fxSheet">
+<div class="reader-top"><button class="iconbtn" id="fxClose">✕</button><span class="small" id="fxTitle"></span><span></span></div>
+<div class="reader-body" id="fxBody"></div>
+</div>
+<!-- ================= APP LOCK ================= -->
+<div class="overlay lockscreen hidden" id="lockScreen">
+<div class="lk-box"><div class="moon">🪔</div><h2>Siraaj</h2><p class="muted small" id="lkMsg"></p>
+<div class="lk-dots" id="lkDots"></div><div class="lk-pad" id="lkPad"></div>
+<button class="linkbtn tiny" id="lkForgot" data-t="">PIN bhool gaye?</button></div>
+</div>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
 <nav class="tabs">
@@ -379,5 +403,6 @@
 <script src="i18n.js"></script>
 <script src="library.js"></script>
 <script src="admin.js"></script>
+<script src="features.js"></script>
 </body>
 </html>

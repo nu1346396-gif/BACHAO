@@ -10,6 +10,7 @@ FAILED=0
 
 adb install -r Bachao.apk || { echo "install fail"; exit 1; }
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+adb shell appops set $PKG SCHEDULE_EXACT_ALARM allow || true
 adb logcat -c
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 25

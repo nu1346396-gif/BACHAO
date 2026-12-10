@@ -46,6 +46,13 @@ public class BachaoAlarmPlugin extends Plugin {
             Double la = call.getDouble("lat"), lo = call.getDouble("lng");
             if (la != null && lo != null) { e.putString("lat", String.valueOf(la)); e.putString("lng", String.valueOf(lo)); }
         }
+        if (call.hasOption("ishaMin")) e.putInt("ishaMin", call.getInt("ishaMin", 0));
+        JSONArray offs = call.getArray("offsets");
+        if (offs != null) e.putString("offsets", offs.toString());
+        if (call.hasOption("azan")) e.putBoolean("azan", call.getBoolean("azan", false));
+        if (call.hasOption("ramadan")) e.putString("ramadan", call.getString("ramadan", "auto"));
+        if (call.hasOption("sehriBefore")) e.putInt("sehriBefore", call.getInt("sehriBefore", 45));
+        if (call.hasOption("hijriAdj")) e.putInt("hijriAdj", call.getInt("hijriAdj", 0));
         JSONArray prayedArr = call.getArray("prayedKeys");
         JSArray times = call.getArray("times");
         if (times != null) e.putString("times", times.toString());
@@ -167,6 +174,110 @@ public class BachaoAlarmPlugin extends Plugin {
         call.resolve();
     }
 
+
+    @PluginMethod
+    public void openExactAlarm(PluginCall call) {
+        Context c = getContext();
+        try {
+            if (Build.VERSION.SDK_INT >= 31) {
+                Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + c.getPackageName()));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                c.startActivity(i);
+            }
+        } catch (Exception ex) { openDetails(c); }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void saveAzan(PluginCall call) {
+        java.io.File f = new java.io.File(getContext().getFilesDir(), "custom_azan");
+        String data = call.getString("data");
+        try {
+            if (data == null || data.isEmpty()) { f.delete(); call.resolve(); return; }
+            byte[] b = android.util.Base64.decode(data, android.util.Base64.DEFAULT);
+            java.io.FileOutputStream o = new java.io.FileOutputStream(f); o.write(b); o.close();
+            call.resolve();
+        } catch (Exception ex) { call.reject("save failed: " + ex.getMessage()); }
+    }
+
+    @PluginMethod
+    public void testAzan(PluginCall call) {
+        if (new java.io.File(getContext().getFilesDir(), "custom_azan").exists()) AzanService.start(getContext());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void stopAzan(PluginCall call) { AzanService.stop(getContext()); call.resolve(); }
+
+    @PluginMethod
+    public void getCrash(PluginCall call) {
+        JSObject r = new JSObject();
+        java.io.File f = new java.io.File(getContext().getFilesDir(), "crash.txt");
+        String t = "";
+        try { if (f.exists()) { byte[] b = new byte[(int) Math.min(f.length(), 20000)]; java.io.FileInputStream in = new java.io.FileInputStream(f); int n = in.read(b); in.close(); t = new String(b, 0, Math.max(0, n), "UTF-8"); } } catch (Exception ignored) {}
+        if (Boolean.TRUE.equals(call.getBoolean("clear", false))) f.delete();
+        r.put("log", t);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void syncNow(PluginCall call) { RemoteSync.run(getContext(), null); call.resolve(); }
+
+
+    /** Tilawat waghaira offline ke liye file download (filesDir/audio/...) */
+    @PluginMethod
+    public void download(PluginCall call) {
+        final String url = call.getString("url"), name = call.getString("name");
+        if (url == null || name == null || name.contains("..")) { call.reject("bad args"); return; }
+        final java.io.File f = new java.io.File(getContext().getFilesDir(), "audio/" + name);
+        if (f.exists() && f.length() > 0) { JSObject r = new JSObject(); r.put("path", f.getAbsolutePath()); call.resolve(r); return; }
+        new Thread(() -> {
+            try {
+                f.getParentFile().mkdirs();
+                java.net.HttpURLConnection h = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                h.setConnectTimeout(15000); h.setReadTimeout(30000); h.setInstanceFollowRedirects(true);
+                if (h.getResponseCode() != 200) throw new Exception("HTTP " + h.getResponseCode());
+                java.io.File tmp = new java.io.File(f.getAbsolutePath() + ".part");
+                java.io.InputStream in = h.getInputStream(); java.io.FileOutputStream o = new java.io.FileOutputStream(tmp);
+                byte[] b = new byte[16384]; int n; while ((n = in.read(b)) > 0) o.write(b, 0, n);
+                o.close(); in.close();
+                if (!tmp.renameTo(f)) throw new Exception("rename");
+                JSObject r = new JSObject(); r.put("path", f.getAbsolutePath()); call.resolve(r);
+            } catch (Exception ex) { call.reject("download failed: " + ex.getMessage()); }
+        }).start();
+    }
+
+    @PluginMethod
+    public void listFiles(PluginCall call) {
+        String dir = call.getString("dir", "");
+        java.io.File d = new java.io.File(getContext().getFilesDir(), "audio/" + dir);
+        JSArray a = new JSArray();
+        String[] names = d.list();
+        if (names != null) for (String n : names) if (!n.endsWith(".part")) a.put(n);
+        JSObject r = new JSObject(); r.put("files", a); r.put("base", d.getAbsolutePath()); call.resolve(r);
+    }
+
+    @PluginMethod
+    public void deleteFiles(PluginCall call) {
+        String dir = call.getString("dir", "");
+        if (dir.contains("..")) { call.reject("bad"); return; }
+        java.io.File d = new java.io.File(getContext().getFilesDir(), "audio/" + dir);
+        java.io.File[] fs = d.listFiles();
+        if (fs != null) for (java.io.File f : fs) f.delete();
+        d.delete();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void openPrivateDns(PluginCall call) {
+        Context c = getContext();
+        String[] actions = {"android.settings.PRIVATE_DNS_SETTINGS", Settings.ACTION_WIRELESS_SETTINGS, Settings.ACTION_SETTINGS};
+        for (String a : actions) {
+            try { Intent i = new Intent(a); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); c.startActivity(i); break; } catch (Exception ignored) {}
+        }
+        call.resolve();
+    }
+
     private void openDetails(Context c) {
         try {
             Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + c.getPackageName()));
@@ -198,6 +309,9 @@ public class BachaoAlarmPlugin extends Plugin {
         }
         r.put("batteryUnrestricted", battery);
         r.put("manufacturer", Build.MANUFACTURER);
+        r.put("nextRamadan", p.getLong("nextRamadan", 0));
+        r.put("azanFile", new java.io.File(c.getFilesDir(), "custom_azan").exists());
+        r.put("sdk", Build.VERSION.SDK_INT);
         return r;
     }
 }

@@ -36,6 +36,11 @@ function applyRemote(cfg){
     const list = cfg.notifications.map(n=>{ const x=n[LANG]||n.ro||n.en||{}; return {title:x.title||'', text:x.text||''}; }).filter(x=>x.title||x.text);
     Alarm.configure({remote:list}).catch(()=>{});
   }
+  if(cfg.push && cfg.push.active && cfg.push.id && localStorage.getItem('siraaj_push') !== cfg.push.id){
+    localStorage.setItem('siraaj_push', cfg.push.id);
+    if(Alarm && Alarm.syncNow) Alarm.syncNow().catch(()=>{});
+    else { const x = cfg.push[LANG]||cfg.push.ro||{}; if(x.title||x.text) toast('📢 '+(x.title||'')+' — '+(x.text||'')); }
+  }
   checkUpdate();
 }
 async function fetchRemote(){
@@ -106,11 +111,14 @@ const L3 = (obj, key, label, rows=2) => `<label class="lbl">${label}</label>` + 
 function renderAdmin(){
   draft.announcement = draft.announcement || {id:'', active:false};
   draft.daily = draft.daily || {}; draft.notifications = draft.notifications || []; draft.articles = draft.articles || []; draft.latest = draft.latest || {};
-  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['notif','🔔 Notifications'],['art','📚 Naya content'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 GitHub']];
+  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 GitHub']];
   let body='';
   if(adTab==='ann') body = `<label class="switch"><input type="checkbox" id="adAnnOn" ${draft.announcement.active?'checked':''}><span class="sl"></span><span>Elaan sab ko dikhayein</span></label>${L3(draft.announcement,'announcement','Elaan ka text',2)}<label class="lbl">Link (ikhtiyari)</label><input class="adin1" id="adAnnLink" value="${esc(draft.announcement.link||'')}" placeholder="https://...">`;
   if(adTab==='daily') body = `${L3(draft.daily,'daily','Home par "Aaj ka paigham" (khaali chhorein to app ka apna)',3)}<label class="lbl">Arabic (ikhtiyari)</label><textarea class="adin1 arabic-in" id="adDailyAr" rows="2">${esc(draft.daily.ar||'')}</textarea><label class="lbl">Hawala</label><input class="adin1" id="adDailyRef" value="${esc(draft.daily.ref||'')}">`;
   if(adTab==='notif') body = `<p class="muted small">Yeh paigham sab phones ki yaad-dihani notifications mein shamil ho jayenge.</p>` + draft.notifications.map((n,i)=>`<div class="card adcard"><b>#${i+1}</b><button class="chip" data-delnot="${i}">🗑️</button>${['ro','en','ur'].map(l=>`<input class="adnot ${l==='ur'?'urdu-in':''}" data-i="${i}" data-l="${l}" data-f="title" value="${esc((n[l]||{}).title||'')}" placeholder="Title (${l})"><input class="adnot ${l==='ur'?'urdu-in':''}" data-i="${i}" data-l="${l}" data-f="text" value="${esc((n[l]||{}).text||'')}" placeholder="Text (${l})">`).join('')}</div>`).join('') + `<button class="chip" id="adAddNot">+ Naya notification</button>`;
+  if(adTab==='push'){ const P=draft.push||{}; body = `<p class="muted small">Ek khaas paigham jo sab phones par notification ban kar aayega — app band ho tab bhi (taqreeban 45 minute ke andar, jab phone ka agla alarm baje; app khuli ho to foran).</p>`
+    + ['ro','en','ur'].map(l=>`<input class="adpush ${l==='ur'?'urdu-in':''}" data-l="${l}" data-f="title" value="${esc((P[l]||{}).title||'')}" placeholder="Title (${l})"><textarea class="adpush ${l==='ur'?'urdu-in':''}" data-l="${l}" data-f="text" rows="2" placeholder="Text (${l})">${esc((P[l]||{}).text||'')}</textarea>`).join('')
+    + `<label class="switch"><input type="checkbox" id="adPushGo"><span class="sl"></span><span>Publish par yeh paigham sab ko bhejein (24 ghante tak)</span></label>${P.id?`<p class="muted tiny">Pichhla bheja gaya: ${esc(P.id)}</p>`:''}`; }
   if(adTab==='art') body = `<p class="muted small">Naye mazameen / waqiat / duaen — sab phones ke "Ilm" mein 🆕 Naya content mein aa jayenge.</p>` + draft.articles.map((a,i)=>`<div class="card adcard"><b>${esc(tri(a.title)||'Naya mazmoon')}</b> <button class="chip" data-editart="${i}">✏️</button><button class="chip" data-delart="${i}">🗑️</button></div>`).join('') + `<button class="chip" id="adAddArt">+ Naya mazmoon</button><div id="adArtEdit"></div>`;
   if(adTab==='upd') body = `<p class="muted small">Naya APK GitHub par release hote hi app khud update ka banner aur notification dikhati hai. Yahan sirf ikhtiyari paigham likhein.</p>${L3(draft.latest.notes||{},'latestnotes','Update ka paigham')}`;
   if(adTab==='raw') body = `<p class="muted small">Advanced: poori config JSON.</p><textarea id="adRaw" rows="18" class="adin1 mono">${esc(JSON.stringify(draft,null,1))}</textarea><button class="chip" id="adRawApply">Apply JSON</button>`;
@@ -148,6 +156,7 @@ function collect(){
       if(k==='art.title'){ a.title=a.title||{}; a.title[l]=v; } else if(k==='art.sub'){ a.sub=a.sub||{}; a.sub[l]=v; }
       else if(k.startsWith('it.')){ const [, f, n] = k.split('.'); a.items[+n][f] = a.items[+n][f]||{}; a.items[+n][f][l]=v; } } });
   if(g('#adDailyAr')){ draft.daily.ar=g('#adDailyAr').value; draft.daily.ref=g('#adDailyRef').value; }
+  if($$('.adpush').length){ draft.push = draft.push || {}; $$('.adpush').forEach(t=>{ draft.push[t.dataset.l]=draft.push[t.dataset.l]||{}; draft.push[t.dataset.l][t.dataset.f]=t.value; }); if(g('#adPushGo') && g('#adPushGo').checked){ draft.push.id='p'+Date.now(); draft.push.active=true; draft.push.until=Date.now()+DAY; } }
   $$('.adnot').forEach(t=>{ const n=draft.notifications[+t.dataset.i]; n[t.dataset.l]=n[t.dataset.l]||{}; n[t.dataset.l][t.dataset.f]=t.value; });
   if(artIdx>=0 && draft.articles[artIdx]){ const a=draft.articles[artIdx]; if(g('#adArtEmoji')) a.emoji=g('#adArtEmoji').value;
     $$('[data-itar]').forEach(t=>a.items[+t.dataset.itar].ar=t.value); $$('[data-itref]').forEach(t=>a.items[+t.dataset.itref].ref=t.value); }
