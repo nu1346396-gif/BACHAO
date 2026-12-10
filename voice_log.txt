@@ -1,0 +1,7 @@
+--------- beginning of main
+12-10 00:16:14.082  3371  3371 I BachaoAlarm: fired com.noorullah.bachao.TEST_PRAYER
+12-10 00:16:14.653  3371  3371 I BachaoAlarm: voice playing tone_noor
+12-10 00:16:18.377  3371  3371 I BachaoAlarm: voice playing v_at_asr
+12-10 00:16:38.217  3371  3371 I BachaoAlarm: fired com.noorullah.bachao.INTERVAL
+12-10 00:16:38.308  3371  3371 I BachaoAlarm: voice playing tone_noor
+12-10 00:16:41.321  3371  3371 I BachaoAlarm: voice playing v_remind_1
