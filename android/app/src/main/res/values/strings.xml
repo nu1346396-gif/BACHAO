@@ -4,4 +4,6 @@
     <string name="title_activity_main">Siraaj</string>
     <string name="package_name">com.siraaj.app</string>
     <string name="custom_url_scheme">com.siraaj.app</string>
+    <string name="shield_label">Siraaj — Bachao Shield</string>
+    <string name="shield_desc">Bachao Shield aap ki screen par likha hua (website ka naam aur alfaaz) sirf phone ke andar check karta hai. Fahash website ya gande alfaaz nazar aayen to screen foran band kar ke Allah ka naam, Quran ki ayat aur Hadees dikhata hai. Koi data phone se bahar nahin jata, na kahin save hota hai.</string>
 </resources>

@@ -497,31 +497,81 @@ function openZakat(){
   });
 }
 
-/* ================================================================== 11. BLOCKER (Private DNS) */
+/* ================================================================== 11. BLOCKER — Bachao Shield + Private DNS */
 const DNS_HOST = 'family.cloudflare-dns.com';
-function openBlocker(){
-  FX.open(T('🛡️ Gande content se hifazat'), `
-    <div class="card"><p class="small">${T('Android ki "Private DNS" setting se poore phone (har browser aur app) mein fahash aur nuqsan-deh websites block ho jati hain — muft aur bina koi app.')}</p></div>
-    <div class="card"><h3>${T('Tareeqa (2 minute)')}</h3>
+async function shieldStat(){ if(!Alarm) return null; try{ return await Alarm.shieldStatus(); }catch(e){ return null; } }
+async function openBlocker(){
+  const st = await shieldStat();
+  const on = st && st.enabled && st.on;
+  let custom = []; try{ custom = JSON.parse((st && st.custom) || '[]'); }catch(e){}
+  const stateHtml = !Alarm
+    ? `<p class="small">${T('Yeh hifazat sirf Android app mein chalti hai. APK install karein.')}</p>`
+    : (on ? `<div class="shield-on">✅ <b>${T('Shield ON hai')}</b> — ${T('aap ka poora phone mehfooz hai')}</div>
+             <div class="row"><span class="pill">🛡️ ${T('Aaj bachaya')}: <b>${st.today}</b></span><span class="pill">🤲 ${T('Kul')}: <b>${st.total}</b></span></div>`
+          : `<div class="shield-off">⚠️ <b>${T('Shield abhi OFF hai')}</b></div>`);
+  FX.open(T('🛡️ Bachao Shield'), `
+    <div class="card shield-hero">
+      <div class="arabic center">ٱللّٰه</div>
+      <h3 class="center">${T('Poore phone ki hifazat')}</h3>
+      <p class="small">${T('Kisi bhi app ya browser (Chrome, YouTube, Facebook, Instagram, TikTok…) mein gandi website ya fahash alfaaz screen par aayen to Shield foran usay band kar deta hai aur Allah ka naam, Quran ki ayat aur Hadees dikhata hai.')}</p>
+      ${stateHtml}
+      ${Alarm ? `<div class="row"><button class="btn" id="shOpen">${on?'⚙️ '+T('Settings dekhein'):'🛡️ '+T('Shield ON karein')}</button><button class="chip" id="shTest">👁️ ${T('Block screen dekhein')}</button></div>` : ''}
+    </div>
+    ${Alarm ? `<div class="card"><h3>${T('ON karne ka tareeqa (1 minute)')}</h3>
       <ol class="steps small">
-        <li>${T('Neeche "Copy" dabayein.')}</li>
-        <li>${T('"Settings kholein" dabayein (Xiaomi/POCO: Settings → Connection & sharing → Private DNS).')}</li>
-        <li>${T('"Private DNS provider hostname" chunein.')}</li>
-        <li>${T('Copy kiya hua naam paste karein aur Save dabayein.')}</li>
+        <li>${T('"Shield ON karein" dabayein — Accessibility settings khulengi.')}</li>
+        <li>${T('POCO/Xiaomi: "Downloaded apps" (ya "Installed apps") mein jayein.')}</li>
+        <li>${T('"Siraaj — Bachao Shield" chunein aur ON kar ke "Allow" dabayein.')}</li>
       </ol>
+      <p class="tiny muted">${T('Agar "Restricted setting" likha aaye (APK wali apps ke liye Android ka rule): neeche "App info" dabayein → upar ⋮ (teen dots) → "Allow restricted settings" → phir upar wale qadam dobara.')}</p>
+      <div class="row"><button class="chip" id="shInfo">ℹ️ ${T('App info')}</button><button class="chip" id="shBatt">🔋 ${T('Battery: No restrictions')}</button></div>
+      <p class="tiny muted">${T('Battery setting "No restrictions" kar dein taake phone Shield ko band na kare.')}</p></div>
+    <div class="card"><h3>${T('🚫 Apne alfaaz / websites')}</h3>
+      <p class="tiny muted">${T('Koi khaas lafz, account ka naam ya website jo aap block karna chahte hain (comma se alag). Website ke liye dot ke saath likhein, jaise example.com')}</p>
+      <textarea id="shWords" rows="3" style="width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--txt);font-size:.95rem">${esc(custom.join(', '))}</textarea>
+      <div class="row"><button class="btn" id="shSave">💾 ${T('Save')}</button></div></div>
+    <div class="card"><h3>${T('🔒 Data ki hifazat')}</h3><p class="tiny muted">${T('Shield sirf phone ke andar screen ka text check karta hai. Kuch bhi save ya kahin bheja nahin jata — sirf block ki ginti rakhi jati hai.')}</p></div>` : ''}
+    <div class="card"><h3>${T('🌐 Doosri deewar: Private DNS')}</h3>
+      <p class="small">${T('Private DNS se gandi websites khulti hi nahin. Shield aur DNS dono saath hon to sab se mazboot hifazat.')}</p>
       <div class="dnsbox no-tr">${DNS_HOST}</div>
       <div class="row"><button class="btn" id="dnsCopy">📋 ${T('Copy')}</button><button class="chip" id="dnsOpen">⚙️ ${T('Settings kholein')}</button></div>
-      <p class="muted tiny">${T('Cloudflare for Families (1.1.1.3) — malware aur adult content block karta hai. Hatana ho to Private DNS ko "Automatic" kar dein.')}</p></div>
+      <p class="muted tiny">${T('Xiaomi/POCO: Settings → Connection & sharing → Private DNS → "Private DNS provider hostname" → paste → Save.')}</p></div>
     <div class="card"><h3>${T('Mazeed hifazat')}</h3><ul class="steps small">
       <li>${T('YouTube: Settings → General → Restricted Mode ON.')}</li>
       <li>${T('Google: SafeSearch ON (google.com/safesearch).')}</li>
       <li>${T('Raat ko phone kamre se bahar charge karein.')}</li>
-      <li>${T('Tanhai mein phone kam istemal karein — yahi sab se bara sabab hai.')}</li>
       <li>${T('Har dafa dil kare to app mein 🆘 SOS dabayein.')}</li></ul></div>`, b=>{
-    b.querySelector('#dnsCopy').onclick = async () => { try{ await navigator.clipboard.writeText(DNS_HOST); toast(T('Copy ho gaya 📋')); }catch(e){ prompt('Copy:', DNS_HOST); } };
-    b.querySelector('#dnsOpen').onclick = async () => { if(Alarm) await Alarm.openPrivateDns(); else toast(T('Yeh sirf Android app mein')); };
+    const q = id => b.querySelector(id);
+    if(q('#shOpen')) q('#shOpen').onclick = () => {
+      if(on){ Alarm.openShieldSettings(); return; }
+      if(confirm(T('Bachao Shield Accessibility ijazat istemal karta hai taake screen par likha hua parh kar gandi cheez band kar sake. Sab kuch sirf phone ke andar hota hai, koi data bahar nahin jata. Ijazat dene ke liye settings kholein?'))){
+        Alarm.shieldConfig({on:true}); Alarm.openShieldSettings(); S.shieldAsked=1; save();
+      }
+    };
+    if(q('#shTest')) q('#shTest').onclick = () => Alarm.testShield();
+    if(q('#shInfo')) q('#shInfo').onclick = () => Alarm.openAppSettings();
+    if(q('#shBatt')) q('#shBatt').onclick = () => Alarm.openBattery();
+    if(q('#shSave')) q('#shSave').onclick = async () => {
+      const list = q('#shWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=3).slice(0,200);
+      await Alarm.shieldConfig({custom:list}); toast(T('Save ho gaya 🛡️'));
+    };
+    q('#dnsCopy').onclick = async () => { try{ await navigator.clipboard.writeText(DNS_HOST); toast(T('Copy ho gaya 📋')); }catch(e){ prompt('Copy:', DNS_HOST); } };
+    q('#dnsOpen').onclick = async () => { if(Alarm) await Alarm.openPrivateDns(); else toast(T('Yeh sirf Android app mein')); };
   });
 }
+/* Home par Shield ka card — jab tak ON na ho, yaad dilata rahe */
+async function renderShieldCard(){
+  const sos = document.getElementById('sosBtn'); if(!sos || !Alarm) return;
+  const st = await shieldStat(); const on = st && st.enabled && st.on;
+  let el = document.getElementById('shieldCard');
+  if(!el){ el = document.createElement('button'); el.id='shieldCard'; el.className='shield-card'; el.onclick=openBlocker; sos.insertAdjacentElement('afterend', el); }
+  el.classList.toggle('ok', !!on);
+  el.innerHTML = on
+    ? `<span>🛡️</span><span><b>${T('Bachao Shield ON')}</b><small>${T('Aaj bachaya')}: ${st.today} • ${T('Kul')}: ${st.total}</small></span>`
+    : `<span>⚠️</span><span><b>${T('Bachao Shield ON karein')}</b><small>${T('Gandi cheez poore phone mein khud block ho')}</small></span>`;
+}
+setTimeout(renderShieldCard, 800);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) setTimeout(renderShieldCard, 400); });
 
 /* ================================================================== 12. ACCOUNTABILITY PARTNER */
 function weekReport(){
@@ -587,7 +637,7 @@ function openSettings(){
     <div class="grid">
       <button class="tile" data-fx="lock"><i>🔒</i><b>${T('App Lock')}</b><small>${LOCK.on?T('ON hai'):T('PIN / fingerprint')}</small></button>
       <button class="tile" data-fx="partner"><i>🤝</i><b>${T('Hisaab ka saathi')}</b><small>${T('Hafta-war report')}</small></button>
-      <button class="tile" data-fx="blocker"><i>🛡️</i><b>${T('Content Blocker')}</b><small>${T('Private DNS')}</small></button>
+      <button class="tile" data-fx="blocker"><i>🛡️</i><b>${T('Bachao Shield')}</b><small>${T('Poore phone ka blocker')}</small></button>
       <button class="tile" data-fx="report"><i>🐞</i><b>${T('Masla report karein')}</b><small>${T('Crash log bhejein')}</small></button>
       <button class="tile" data-fx="lang"><i>🌐</i><b>${T('Zubaan')}</b><small>Roman • English • اردو</small></button>
       <a class="tile" href="privacy.html" target="_blank"><i>📄</i><b>${T('Privacy Policy')}</b><small>${T('Aap ka data')}</small></a>

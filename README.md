@@ -24,6 +24,7 @@ APK install karte waqt phone "unknown apps" ka poochhe to **Allow from this sour
 - 🌅 Subah aur rozana motivation ke kai auqaat
 - 📖 10 tafseeli sabaq-amoz waqiat (Quran + sahih ahadees) Urdu awaaz ke saath, ek ke baad ek chalte rahein
 - 🎵 Background awaaz: barish, ya phone se apni pasand ki naat
+- 🛡️ **Bachao Shield:** poore phone (har app aur browser) mein fahash website ya alfaaz nazar aayen to screen foran band — Allah ka naam, Quran ki ayat aur Hadees ke saath (Accessibility, sab kuch phone ke andar)
 - 🆘 SOS button — khwahish ke waqt 10 minute ka plan (A'oozu billah, saans, jagah badlo, wuzu, ayaat, apni wajahein)
 - 🤲 Tauba screen — ghalti par mayoosi nahin, naya aaghaz
 - ✅ Rozana nekiyon ki checklist + 📿 tasbeeh

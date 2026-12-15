@@ -278,6 +278,54 @@ public class BachaoAlarmPlugin extends Plugin {
         call.resolve();
     }
 
+    /* ---------------- Bachao Shield (poore phone ka blocker) ---------------- */
+    @PluginMethod
+    public void shieldStatus(PluginCall call) { call.resolve(shieldObj(getContext())); }
+
+    @PluginMethod
+    public void shieldConfig(PluginCall call) {
+        Context c = getContext();
+        android.content.SharedPreferences.Editor e = ShieldService.prefs(c).edit();
+        if (call.hasOption("on")) e.putBoolean("on", call.getBoolean("on", true));
+        JSONArray custom = call.getArray("custom");
+        if (custom != null) e.putString("custom", custom.toString());
+        e.putLong("changed", System.currentTimeMillis());
+        e.apply();
+        call.resolve(shieldObj(c));
+    }
+
+    @PluginMethod
+    public void openShieldSettings(PluginCall call) {
+        Context c = getContext();
+        try {
+            Intent i = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Exception ex) { openDetails(c); }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void testShield(PluginCall call) {
+        Intent i = new Intent(getContext(), ShieldActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(i);
+        call.resolve();
+    }
+
+    private JSObject shieldObj(Context c) {
+        android.content.SharedPreferences sp = ShieldService.prefs(c);
+        JSObject o = new JSObject();
+        o.put("enabled", ShieldService.isEnabledInSystem(c));
+        o.put("on", sp.getBoolean("on", true));
+        boolean sameDay = ShieldService.dayKey().equals(sp.getString("day", ""));
+        o.put("today", sameDay ? sp.getInt("today", 0) : 0);
+        o.put("total", sp.getInt("total", 0));
+        o.put("lastAt", sp.getLong("lastAt", 0));
+        o.put("custom", sp.getString("custom", "[]"));
+        return o;
+    }
+
     private void openDetails(Context c) {
         try {
             Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + c.getPackageName()));
