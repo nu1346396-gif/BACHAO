@@ -289,6 +289,10 @@ public class BachaoAlarmPlugin extends Plugin {
         if (call.hasOption("on")) e.putBoolean("on", call.getBoolean("on", true));
         JSONArray custom = call.getArray("custom");
         if (custom != null) e.putString("custom", custom.toString());
+        JSONArray iw = call.getArray("ignoreWords");
+        if (iw != null) e.putString("ignoreWords", iw.toString());
+        JSONArray ip = call.getArray("ignorePkgs");
+        if (ip != null) e.putString("ignorePkgs", ip.toString());
         e.putLong("changed", System.currentTimeMillis());
         e.apply();
         call.resolve(shieldObj(c));
@@ -323,6 +327,14 @@ public class BachaoAlarmPlugin extends Plugin {
         o.put("total", sp.getInt("total", 0));
         o.put("lastAt", sp.getLong("lastAt", 0));
         o.put("custom", sp.getString("custom", "[]"));
+        o.put("ignoreWords", sp.getString("ignoreWords", "[]"));
+        o.put("ignorePkgs", sp.getString("ignorePkgs", "[]"));
+        String lp = sp.getString("lastPkg", "");
+        o.put("lastPkg", lp);
+        o.put("lastHit", sp.getString("lastHit", ""));
+        String label = lp;
+        try { label = c.getPackageManager().getApplicationLabel(c.getPackageManager().getApplicationInfo(lp, 0)).toString(); } catch (Exception ignored) {}
+        o.put("lastApp", label);
         return o;
     }
 

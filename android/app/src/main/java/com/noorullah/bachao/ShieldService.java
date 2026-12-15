@@ -14,55 +14,97 @@ import org.json.JSONArray;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Bachao Shield — poore phone ki har app aur browser mein screen par likha hua
- * parhta hai. Fahash website ya alfaaz nazar aayen to foran wapas jata hai aur
- * Allah ke naam + Quran/Hadees wali screen dikhata hai.
- * Kuch bhi phone se bahar nahin jata — sab phone ke andar hi hota hai.
+ * Bachao Shield v2 — samajhdar blocker.
+ * Ghalat block se bachne ke liye 3 darje:
+ *  1) Pakki fahash websites (pornhub, xvideos…) — kahin bhi nazar aayen → block
+ *  2) Address bar / search box mein likha hua (jo aap khud dhoondte hain) → saare alfaaz check
+ *  3) Screen ka baaqi text → sirf wazeh fahash jumle; aam alfaaz ("sexy", "hot") nahin.
+ *     Chat apps (WhatsApp waghera) ka baaqi text check nahin hota.
+ *     "addiction / tauba / bachna" jaisa mazmoon ho to alfaaz par block nahin (sirf websites par).
+ * Sab phone ke andar — koi data bahar nahin jata.
  */
 public class ShieldService extends AccessibilityService {
 
     public static final String PREFS = "bachao_shield";
 
-    /** Website ke naam — URL / text mein kahin bhi hon to block */
+    /** Pakki fahash websites — poore lafz ki soorat mein kahin bhi mile to block */
     private static final String[] DOMAINS = {
         "pornhub", "xvideos", "xnxx", "xhamster", "redtube", "youporn", "spankbang", "brazzers",
-        "onlyfans", "chaturbate", "stripchat", "bongacams", "livejasmin", "cam4", "myfreecams",
-        "eporner", "tnaflix", "porntrex", "hqporner", "txxx", "beeg", "motherless", "rule34",
-        "nhentai", "hentaihaven", "hanime", "fapello", "thothub", "erome", "imagefap", "literotica",
-        "porn.com", "sex.com", "xxx.com", "fansly", "manyvids", "clips4sale", "pornhat", "porndig",
-        "4tube", "tube8", "sunporno", "drtuber", "nuvid", "fuq.com", "ixxx", "pornone", "desitales",
-        "antarvasna", "kamababa", "freesexkahani", "indiansex", "desixnxx", "mmsbee", "aagmaal",
-        "uncutmaza", "ullu.app", "primeshots", "kooku", "hotshots", "xmaza", "fsiblog", "masahub",
-        "noodlemagazine", "sxyprn", "pornzog", "yourporn", "efukt", "fapster", "porntube", "perfectgirls"
+        "onlyfans", "chaturbate", "stripchat", "bongacams", "livejasmin", "myfreecams",
+        "eporner", "tnaflix", "porntrex", "hqporner", "nhentai", "hentaihaven", "fapello", "thothub",
+        "literotica", "fansly", "manyvids", "clips4sale", "antarvasna", "kamababa", "freesexkahani",
+        "desixnxx", "mmsbee", "uncutmaza", "noodlemagazine", "sxyprn", "perfectgirls", "pornhat",
+        "porndig", "sunporno", "drtuber", "pornone", "pornzog", "porntube", "yourporn", "efukt"
     };
 
-    /** Alfaaz — sirf poore lafz par match (taake "Sussex" jaisi cheezein block na hon) */
-    private static final String[] WORDS = {
-        "porn", "porno", "pornography", "xxx", "nsfw", "hentai", "nude", "nudes", "nudity",
-        "sex video", "sex videos", "sexy video", "sexy videos", "hot video", "bf video", "blue film",
-        "adult video", "adult videos", "18+ video", "onlyfans leak", "leaked nudes", "mms video",
-        "chudai", "chodna", "nangi", "nanga", "gandi video", "gandi film", "sexy photo", "xvideo",
-        "milf", "boobs", "pussy", "dick pic", "blowjob", "camgirl", "strip tease", "erotic",
-        "bhabhi sexy", "desi sexy", "sexting", "nude call", "video call sexy",
-        "سیکس", "ننگی", "فحش", "سیکسی", "سکس", "पोर्न", "सेक्स", "नंगी", "चुदाई", "सेक्सी"
+    /** Yeh naam aam alfaaz se milte hain — is liye sirf address bar / search box mein check */
+    private static final String[] URL_ONLY = {
+        "beeg.com", "cam4.com", "hanime.tv", "erome.com", "txxx.com", "tube8.com", "4tube.com",
+        "nuvid.com", "motherless.com", "rule34", "imagefap", "aagmaal", "masahub", "fsiblog",
+        "xmaza", "ullu.app", "porn.com", "sex.com", "xxx.com", "fuq.com", "ixxx.com", "kooku",
+        "primeshots", "hotshots.app", "desitales", "indiansex", "fapster"
     };
 
-    /** Yeh apps kabhi scan nahin hoti (apni app, keyboard, system) */
+    /** Wazeh fahash jumle — screen par kahin bhi (chat apps ke ilawa) */
+    private static final String[] STRONG = {
+        "porn", "porno", "pornography", "hentai", "nudes", "xvideo",
+        "sex video", "sex videos", "sexy video", "sexy videos", "bf video", "blue film",
+        "adult video", "adult videos", "18+ video", "leaked nudes", "onlyfans leak", "mms video",
+        "chudai", "chodna", "gandi video", "gandi film", "nangi video", "blowjob", "pussy",
+        "dick pic", "nude call", "sexy photo", "desi sexy", "bhabhi sexy",
+        "سیکس ویڈیو", "سیکسی ویڈیو", "ننگی ویڈیو", "فحش ویڈیو", "पोर्न", "सेक्स वीडियो",
+        "सेक्सी वीडियो", "चुदाई", "नंगी वीडियो"
+    };
+
+    /** Aam alfaaz — sirf jab aap khud search / address bar mein likhein */
+    private static final String[] WEAK = {
+        "sex", "sexy", "xxx", "nude", "nudity", "nsfw", "milf", "boobs", "camgirl", "strip tease",
+        "erotic", "hot video", "hot videos", "nangi", "nanga", "horny", "sexting",
+        "سیکس", "سیکسی", "ننگی", "सेक्स", "सेक्सी", "नंगी"
+    };
+
+    /** Bachne / islah ka mazmoon — aisi screen par alfaaz ki wajah se block nahin */
+    private static final String[] SAFE_CONTEXT = {
+        "addiction", "addicted", "quit", "quitting", "recovery", "relapse", "nofap", "awareness",
+        "chhodna", "chorna", "chhorna", "bachna", "bachne", "bachein", "bachao", "tauba", "toba",
+        "gunah", "haram", "siraaj", "ilaj", "nuqsan", "نقصان", "توبہ", "گناہ", "حرام", "بچنے"
+    };
+
+    private static final String[] BROWSERS = {
+        "com.android.chrome", "org.mozilla.firefox", "com.opera.browser", "com.opera.mini.native",
+        "com.brave.browser", "com.microsoft.emmx", "com.mi.globalbrowser", "com.android.browser",
+        "com.UCMobile.intl", "com.uc.browser.en", "com.sec.android.app.sbrowser",
+        "com.duckduckgo.mobile.android", "com.kiwibrowser.browser", "com.vivaldi.browser",
+        "com.google.android.googlequicksearchbox", "com.chrome.beta", "org.mozilla.focus"
+    };
+
+    /** Chat apps — doston ke messages par block nahin (sirf pakki websites ke links par) */
+    private static final String[] CHAT = {
+        "com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger", "com.google.android.apps.messaging",
+        "com.facebook.orca", "com.google.android.gm", "com.android.mms", "com.imo.android.imoim",
+        "com.viber.voip", "com.snapchat.android", "com.discord"
+    };
+
+    /** Yeh apps kabhi scan nahin hoti (apni app, keyboard, system, launcher) */
     private static final String[] SKIP_PKG = {
-        "com.siraaj.app", "com.android.systemui", "com.google.android.inputmethod",
-        "com.touchtype.swiftkey", "com.miui.securitycenter", "com.android.settings",
+        "com.siraaj.app", "com.android.systemui", "com.miui.securitycenter", "com.android.settings",
         "com.google.android.packageinstaller", "com.android.packageinstaller", "com.miui.home",
-        "com.android.launcher3", "com.google.android.apps.nexuslauncher"
+        "com.mi.android.globallauncher", "com.android.launcher3", "com.google.android.apps.nexuslauncher",
+        "com.miui.notification", "com.android.phone", "com.google.android.dialer", "com.android.incallui",
+        "com.android.vending", "com.google.android.permissioncontroller", "com.miui.packageinstaller"
     };
 
-    private static Pattern wordPattern;
-    private static List<String> extraDomains = new ArrayList<>();
-    private static long patternBuiltAt = 0;
+    private static Pattern pStrong, pWeak, pSafe, pDomain, pUrlOnly;
+    private static Set<String> ignorePkgs = new HashSet<>();
+    private static long builtAt = 0;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private long lastScan = 0, lastBlock = 0;
@@ -77,41 +119,66 @@ public class ShieldService extends AccessibilityService {
         try {
             String s = android.provider.Settings.Secure.getString(c.getContentResolver(),
                     android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-            return s != null && s.toLowerCase(Locale.ROOT).contains((c.getPackageName() + "/").toLowerCase(Locale.ROOT))
-                    && s.toLowerCase(Locale.ROOT).contains("shieldservice");
+            if (s == null) return false;
+            s = s.toLowerCase(Locale.ROOT);
+            return s.contains((c.getPackageName() + "/").toLowerCase(Locale.ROOT)) && s.contains("shieldservice");
         } catch (Exception e) { return false; }
     }
 
-    /** Apne alfaaz (JS se) shamil kar ke pattern banao */
-    private static synchronized void build(Context c) {
-        long changed = prefs(c).getLong("changed", 0);
-        if (wordPattern != null && changed <= patternBuiltAt) return;
-        List<String> words = new ArrayList<>();
-        for (String w : WORDS) words.add(w);
-        extraDomains = new ArrayList<>();
+    private static List<String> jsonList(SharedPreferences sp, String key) {
+        List<String> out = new ArrayList<>();
         try {
-            JSONArray a = new JSONArray(prefs(c).getString("custom", "[]"));
+            JSONArray a = new JSONArray(sp.getString(key, "[]"));
             for (int i = 0; i < a.length(); i++) {
                 String w = a.getString(i).trim().toLowerCase(Locale.ROOT);
-                if (w.length() < 3) continue;
-                if (w.contains(".")) extraDomains.add(w); else words.add(w);
+                if (!w.isEmpty()) out.add(w);
             }
         } catch (Exception ignored) {}
+        return out;
+    }
+
+    private static Pattern words(List<String> list) {
+        if (list.isEmpty()) return null;
         StringBuilder sb = new StringBuilder("(?<![\\p{L}\\p{N}])(?:");
-        for (int i = 0; i < words.size(); i++) {
+        for (int i = 0; i < list.size(); i++) {
             if (i > 0) sb.append('|');
-            sb.append(Pattern.quote(words.get(i)).replace(" ", "\\E[\\s_\\-.]*\\Q"));
+            sb.append(Pattern.quote(list.get(i)).replace(" ", "\\E[\\s_\\-.]*\\Q"));
         }
         sb.append(")(?![\\p{L}\\p{N}])");
-        wordPattern = Pattern.compile(sb.toString(), Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-        patternBuiltAt = System.currentTimeMillis();
+        return Pattern.compile(sb.toString(), Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    }
+
+    private static List<String> minus(String[] base, Set<String> ignore) {
+        List<String> out = new ArrayList<>();
+        for (String w : base) if (!ignore.contains(w.toLowerCase(Locale.ROOT))) out.add(w);
+        return out;
+    }
+
+    /** Patterns banao (apne alfaaz + "ignore" list ke saath) */
+    private static synchronized void build(Context c) {
+        SharedPreferences sp = prefs(c);
+        long changed = sp.getLong("changed", 0);
+        if (pStrong != null && changed <= builtAt) return;
+        Set<String> ignore = new HashSet<>(jsonList(sp, "ignoreWords"));
+        ignorePkgs = new HashSet<>(jsonList(sp, "ignorePkgs"));
+        List<String> strong = minus(STRONG, ignore), weak = minus(WEAK, ignore);
+        List<String> doms = minus(DOMAINS, ignore), urlOnly = minus(URL_ONLY, ignore);
+        for (String w : jsonList(sp, "custom")) {
+            if (w.length() < 3 || ignore.contains(w)) continue;
+            if (w.contains(".")) doms.add(w); else strong.add(w);
+        }
+        pStrong = words(strong);
+        pWeak = words(weak);
+        pDomain = words(doms);
+        pUrlOnly = words(urlOnly);
+        List<String> safe = new ArrayList<>();
+        for (String s : SAFE_CONTEXT) safe.add(s);
+        pSafe = words(safe);
+        builtAt = System.currentTimeMillis();
     }
 
     @Override
-    protected void onServiceConnected() {
-        super.onServiceConnected();
-        build(this);
-    }
+    protected void onServiceConnected() { super.onServiceConnected(); build(this); }
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
@@ -121,85 +188,122 @@ public class ShieldService extends AccessibilityService {
         if (pkg.isEmpty() || skip(pkg)) return;
         lastPkg = pkg;
 
-        // Search box mein likha (typing) — foran check
+        // Search / address bar mein typing — foran check
         if (e.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) {
             StringBuilder t = new StringBuilder();
             for (CharSequence cs : e.getText()) if (cs != null) t.append(cs).append(' ');
-            String hit = match(t.toString());
+            // Chat apps mein message likhna: sirf pakki websites
+            String hit = in(pkg, CHAT) ? find(pDomain, t) : matchField(t.toString());
             if (hit != null) { block(pkg, hit); return; }
         }
-        // Screen badli — thora ruk kar poori screen parho (battery bachao)
         long now = SystemClock.uptimeMillis();
         if (pending) return;
-        long wait = Math.max(0, 450 - (now - lastScan));
         pending = true;
-        h.postDelayed(this::scanNow, wait);
+        h.postDelayed(this::scanNow, Math.max(120, 500 - (now - lastScan)));
+    }
+
+    private static boolean in(String pkg, String[] list) {
+        for (String s : list) if (pkg.equals(s)) return true;
+        return false;
     }
 
     private boolean skip(String pkg) {
-        for (String s : SKIP_PKG) if (pkg.equals(s)) return true;
-        return pkg.contains("inputmethod") || pkg.contains("keyboard");
+        build(this);
+        if (in(pkg, SKIP_PKG) || ignorePkgs.contains(pkg.toLowerCase(Locale.ROOT))) return true;
+        return pkg.contains("inputmethod") || pkg.contains("keyboard") || pkg.contains("launcher");
     }
 
     private void scanNow() {
         pending = false;
         lastScan = SystemClock.uptimeMillis();
-        if (SystemClock.uptimeMillis() - lastBlock < 1500) return;
+        if (SystemClock.uptimeMillis() - lastBlock < 2000) return;
         AccessibilityNodeInfo root;
         try { root = getRootInActiveWindow(); } catch (Exception ex) { return; }
         if (root == null) return;
         CharSequence rp = root.getPackageName();
         String pkg = rp == null ? lastPkg : rp.toString();
         if (skip(pkg)) return;
-        StringBuilder sb = new StringBuilder(4096);
+        StringBuilder field = new StringBuilder(512), page = new StringBuilder(4096);
         int[] count = {0};
-        collect(root, sb, count, 0);
-        String hit = match(sb.toString());
+        collect(root, field, page, count, 0);
+        String hit = decide(pkg, field.toString(), page.toString());
         if (hit != null) block(pkg, hit);
     }
 
-    private void collect(AccessibilityNodeInfo n, StringBuilder sb, int[] count, int depth) {
-        if (n == null || count[0] > 1800 || depth > 40 || sb.length() > 60000) return;
+    /** Address bar / search box alag, baaqi screen alag */
+    private void collect(AccessibilityNodeInfo n, StringBuilder field, StringBuilder page, int[] count, int depth) {
+        if (n == null || count[0] > 1800 || depth > 40 || page.length() > 60000) return;
         count[0]++;
         try {
             CharSequence t = n.getText();
-            if (t != null && t.length() > 0) sb.append(t).append(" \n ");
+            String id = n.getViewIdResourceName();
+            String idl = id == null ? "" : id.toLowerCase(Locale.ROOT);
+            boolean isField = n.isEditable() || idl.contains("url") || idl.contains("address")
+                    || idl.contains("search") || idl.contains("query") || idl.contains("omnibox") || idl.contains("location_bar");
+            if (t != null && t.length() > 0) (isField ? field : page).append(t).append(" \n ");
             CharSequence d = n.getContentDescription();
-            if (d != null && d.length() > 0) sb.append(d).append(" \n ");
+            if (d != null && d.length() > 0 && d.length() < 400) page.append(d).append(" \n ");
             for (int i = 0; i < n.getChildCount(); i++) {
                 AccessibilityNodeInfo ch = n.getChild(i);
-                if (ch != null) collect(ch, sb, count, depth + 1);
+                if (ch != null) collect(ch, field, page, count, depth + 1);
             }
         } catch (Exception ignored) {}
     }
 
-    /** Text mein koi gandi cheez? — mili to wohi lafz wapas */
-    String match(String text) {
-        if (text == null || text.length() < 3) return null;
+    private static String find(Pattern p, CharSequence text) {
+        if (p == null || text == null || text.length() < 3) return null;
+        Matcher m = p.matcher(text);
+        return m.find() ? m.group() : null;
+    }
+
+    /** Jo aap khud likhte / dhoondte hain */
+    private String matchField(String t) {
         build(this);
-        String low = text.toLowerCase(Locale.ROOT);
-        for (String d : DOMAINS) if (low.contains(d)) return d;
-        for (String d : extraDomains) if (low.contains(d)) return d;
-        java.util.regex.Matcher m = wordPattern.matcher(text);
-        if (m.find()) return m.group();
+        String hit = find(pDomain, t);
+        if (hit == null) hit = find(pUrlOnly, t);
+        if (hit != null) return hit;
+        if (find(pSafe, t) != null) return null;   // "porn addiction se kaise bachein" — theek hai
+        hit = find(pStrong, t);
+        if (hit == null) hit = find(pWeak, t);
+        return hit;
+    }
+
+    String decide(String pkg, String field, String page) {
+        build(this);
+        // 1) pakki websites — har jagah
+        String hit = find(pDomain, field);
+        if (hit == null) hit = find(pDomain, page);
+        if (hit != null) return hit;
+        // 2) address bar / search box
+        hit = matchField(field);
+        if (hit != null) return hit;
+        // 3) baaqi screen — chat apps chhor kar, sirf wazeh jumle, islah wala mazmoon nahin
+        if (in(pkg, CHAT)) return null;
+        if (find(pSafe, page) != null) return null;
+        hit = find(pStrong, page);
+        if (hit != null) return hit;
+        // Browser mein page par kam az kam 3 alag aam alfaaz hon tab hi
+        if (in(pkg, BROWSERS) && pWeak != null) {
+            Matcher m = pWeak.matcher(page);
+            Set<String> seen = new HashSet<>();
+            while (m.find() && seen.size() < 3) seen.add(m.group().toLowerCase(Locale.ROOT));
+            if (seen.size() >= 3) return seen.iterator().next();
+        }
         return null;
     }
 
     private void block(String pkg, String hit) {
         long now = SystemClock.uptimeMillis();
-        if (now - lastBlock < 1500) return;
+        if (now - lastBlock < 2000) return;
         lastBlock = now;
-        // 1) wapas — gandi screen se hatao
         try { performGlobalAction(GLOBAL_ACTION_BACK); } catch (Exception ignored) {}
-        h.postDelayed(() -> { try { performGlobalAction(GLOBAL_ACTION_BACK); } catch (Exception ignored) {} }, 180);
-        // 2) ginti
         SharedPreferences sp = prefs(this);
         String day = dayKey();
         int today = day.equals(sp.getString("day", "")) ? sp.getInt("today", 0) : 0;
         sp.edit().putString("day", day).putInt("today", today + 1)
                 .putInt("total", sp.getInt("total", 0) + 1)
-                .putLong("lastAt", System.currentTimeMillis()).apply();
-        // 3) Allah ke naam wali screen
+                .putLong("lastAt", System.currentTimeMillis())
+                .putString("lastPkg", pkg).putString("lastHit", hit.toLowerCase(Locale.ROOT).trim()).apply();
         h.postDelayed(() -> {
             try {
                 Intent i = new Intent(this, ShieldActivity.class);
@@ -209,7 +313,7 @@ public class ShieldService extends AccessibilityService {
             } catch (Exception ignored) {
                 try { performGlobalAction(GLOBAL_ACTION_HOME); } catch (Exception ig) {}
             }
-        }, 260);
+        }, 220);
     }
 
     static String dayKey() {

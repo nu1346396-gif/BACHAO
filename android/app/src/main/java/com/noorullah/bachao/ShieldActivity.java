@@ -157,6 +157,10 @@ public class ShieldActivity extends Activity {
             finish();
         });
         col.addView(sos);
+        col.addView(space(14));
+        col.addView(text(pick(li, "Ghalti se block hua? Siraaj → Bachao Shield → \"Aakhri block\" se theek karein.",
+                "Blocked by mistake? Fix it in Siraaj → Bachao Shield → \"Last block\".",
+                "غلطی سے بلاک ہوا؟ سراج ← بچاؤ شیلڈ ← \"آخری بلاک\" سے ٹھیک کریں۔"), 12, "#a9cfc3", false));
         setContentView(sv);
 
         vibrate();

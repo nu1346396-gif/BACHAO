@@ -517,6 +517,13 @@ async function openBlocker(){
       ${stateHtml}
       ${Alarm ? `<div class="row"><button class="btn" id="shOpen">${on?'⚙️ '+T('Settings dekhein'):'🛡️ '+T('Shield ON karein')}</button><button class="chip" id="shTest">👁️ ${T('Block screen dekhein')}</button></div>` : ''}
     </div>
+    ${Alarm && st && st.lastPkg ? `<div class="card"><h3>${T('🔎 Aakhri block')}</h3>
+      <p class="small">${T('App')}: <b>${esc(st.lastApp||st.lastPkg)}</b> • ${T('wajah')}: <b class="no-tr">"${esc(st.lastHit)}"</b>${st.lastAt?' • '+new Date(st.lastAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):''}</p>
+      <p class="tiny muted">${T('Ghalti se block hua? Neeche se theek karein. Sirf tab karein jab waqai ghalti ho — nafs ke dhoke mein na aayein.')}</p>
+      <div class="row"><button class="chip" id="shIgW">✋ ${T('Yeh lafz block na karo')}</button><button class="chip" id="shIgA">📱 ${T('Is app mein Shield band')}</button></div></div>` : ''}
+    ${Alarm && st && (JSON.parse(st.ignoreWords||'[]').length || JSON.parse(st.ignorePkgs||'[]').length) ? `<div class="card"><h3>${T('✋ Ignore list')}</h3>
+      <p class="tiny muted no-tr">${esc([...JSON.parse(st.ignoreWords||'[]'), ...JSON.parse(st.ignorePkgs||'[]')].join(', '))}</p>
+      <div class="row"><button class="chip" id="shIgClear">🧹 ${T('Ignore list saaf karein')}</button></div></div>` : ''}
     ${Alarm ? `<div class="card"><h3>${T('ON karne ka tareeqa (1 minute)')}</h3>
       <ol class="steps small">
         <li>${T('"Shield ON karein" dabayein — Accessibility settings khulengi.')}</li>
@@ -551,6 +558,10 @@ async function openBlocker(){
     if(q('#shTest')) q('#shTest').onclick = () => Alarm.testShield();
     if(q('#shInfo')) q('#shInfo').onclick = () => Alarm.openAppSettings();
     if(q('#shBatt')) q('#shBatt').onclick = () => Alarm.openBattery();
+    const addTo = async (key, val) => { let arr=[]; try{ arr=JSON.parse(st[key]||'[]'); }catch(e){} if(!arr.includes(val)) arr.push(val); await Alarm.shieldConfig({[key]:arr}); toast(T('Theek kar diya ✅')); openBlocker(); };
+    if(q('#shIgW')) q('#shIgW').onclick = () => { if(confirm(T('"{0}" ab block nahin hoga. Pakka?', st.lastHit))) addTo('ignoreWords', st.lastHit); };
+    if(q('#shIgA')) q('#shIgA').onclick = () => { if(confirm(T('{0} mein Shield kaam nahin karega. Pakka?', st.lastApp||st.lastPkg))) addTo('ignorePkgs', st.lastPkg.toLowerCase()); };
+    if(q('#shIgClear')) q('#shIgClear').onclick = async () => { await Alarm.shieldConfig({ignoreWords:[], ignorePkgs:[]}); toast(T('Saaf ho gaya 🧹')); openBlocker(); };
     if(q('#shSave')) q('#shSave').onclick = async () => {
       const list = q('#shWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=3).slice(0,200);
       await Alarm.shieldConfig({custom:list}); toast(T('Save ho gaya 🛡️'));
