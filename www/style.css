@@ -660,3 +660,53 @@ a.tile{text-decoration:none}
 /* kalme */
 .kalma{position:relative;animation:azIn .5s both}.kalma .k-n{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2b2006;font-weight:900}
 .kalma .arabic{margin:10px 0;line-height:2.1}
+
+/* ================= Rang (palettes) ================= */
+body.pal-midnight:not(.light){--e1:#0b1026;--e2:#16204a;--e3:#24357a;--e4:#3b5bdb;--gold:#f2c14e;--gold2:#ffe7a3;--mut:#b7c0e0;
+  background:radial-gradient(120% 80% at 80% -10%,#2b3a8f 0%,transparent 55%),radial-gradient(90% 70% at -10% 30%,#3b1d6e 0%,transparent 55%),linear-gradient(170deg,#16204a 0%,#0b1026 50%,#1a1035 100%);background-attachment:fixed}
+body.pal-royal:not(.light){--e1:#1e0b33;--e2:#3b1666;--e3:#5b21b6;--e4:#8b5cf6;--gold:#f5c451;--gold2:#ffe8a8;--mut:#cfc1ea;
+  background:radial-gradient(120% 80% at 80% -10%,#7c3aed 0%,transparent 55%),radial-gradient(90% 70% at -10% 30%,#be185d 0%,transparent 50%),linear-gradient(170deg,#3b1666 0%,#1e0b33 50%,#2a0e3f 100%);background-attachment:fixed}
+body.pal-sunset:not(.light){--e1:#3a0d12;--e2:#6b1d1d;--e3:#9a3412;--e4:#ea580c;--gold:#fbbf24;--gold2:#fde68a;--mut:#f2cdbf;
+  background:radial-gradient(120% 80% at 80% -10%,#ea580c 0%,transparent 50%),radial-gradient(90% 70% at -10% 30%,#9d174d 0%,transparent 55%),linear-gradient(170deg,#6b1d1d 0%,#3a0d12 50%,#2a0a1e 100%);background-attachment:fixed}
+body.pal-ocean:not(.light){--e1:#062b3a;--e2:#0c4a63;--e3:#0e7490;--e4:#06b6d4;--gold:#facc15;--gold2:#fef08a;--mut:#b9e3ee;
+  background:radial-gradient(120% 80% at 80% -10%,#0891b2 0%,transparent 55%),radial-gradient(90% 70% at -10% 30%,#1d4ed8 0%,transparent 55%),linear-gradient(170deg,#0c4a63 0%,#062b3a 50%,#0a1f3d 100%);background-attachment:fixed}
+body[class*="pal-"]:not(.pal-emerald):not(.light) .top{background:linear-gradient(180deg,color-mix(in srgb,var(--e1) 92%,transparent),color-mix(in srgb,var(--e1) 55%,transparent))}
+body[class*="pal-"]:not(.pal-emerald):not(.light) .tabs{background:color-mix(in srgb,var(--e1) 90%,transparent)}
+body[class*="pal-"]:not(.pal-emerald):not(.light) .sheet{background:linear-gradient(170deg,var(--e2),var(--e1) 60%)}
+body.pal-midnight .aurora i:nth-child(1){background:#3b5bdb}body.pal-midnight .aurora i:nth-child(2){background:#7c3aed}
+body.pal-royal .aurora i:nth-child(1){background:#8b5cf6}body.pal-royal .aurora i:nth-child(2){background:#db2777}
+body.pal-sunset .aurora i:nth-child(1){background:#ea580c}body.pal-sunset .aurora i:nth-child(2){background:#be123c}
+body.pal-ocean .aurora i:nth-child(1){background:#06b6d4}body.pal-ocean .aurora i:nth-child(2){background:#2563eb}
+.pal-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pal-sw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;border:2px solid transparent;color:#fff;font-size:.62rem;line-height:1.2;text-align:center}
+.pal-sw i{font-style:normal;font-size:1.4rem}.pal-sw.on{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(255,226,154,.25)}
+.pal-sw.pal-emerald{background:linear-gradient(160deg,#13836c,#0b3d33)}.pal-sw.pal-midnight{background:linear-gradient(160deg,#24357a,#0b1026)}
+.pal-sw.pal-royal{background:linear-gradient(160deg,#7c3aed,#1e0b33)}.pal-sw.pal-sunset{background:linear-gradient(160deg,#ea580c,#3a0d12)}.pal-sw.pal-ocean{background:linear-gradient(160deg,#0891b2,#062b3a)}
+
+/* ================= Background animations ================= */
+#bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#bgfx i{position:absolute;font-style:normal;top:-6vh}
+.fx-stars i{color:#fff6d6;text-shadow:0 0 8px #ffe29a;animation:fxTw linear infinite;top:auto}
+.fx-stars i:nth-child(odd){top:12%}.fx-stars i:nth-child(even){top:48%}.fx-stars i:nth-child(3n){top:78%}.fx-stars i:nth-child(4n){top:30%}
+@keyframes fxTw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.fx-stars .shoot{position:absolute;top:10%;left:110%;width:120px;height:2px;background:linear-gradient(90deg,#fff,transparent);border-radius:2px;transform:rotate(-20deg);animation:fxShoot 9s linear infinite;filter:drop-shadow(0 0 6px #fff)}
+.fx-stars .shoot.s2{top:32%;animation-delay:4.5s;animation-duration:11s}
+@keyframes fxShoot{0%,80%{left:110%;opacity:0}82%{opacity:1}100%{left:-30%;top:40%;opacity:0}}
+.fx-lanterns i{top:auto;bottom:-8vh;animation:fxRise linear infinite;filter:drop-shadow(0 0 10px rgba(255,170,60,.8))}
+@keyframes fxRise{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-55vh) translateX(20px)}100%{transform:translateY(-115vh) translateX(-10px)}}
+.fx-noor i{top:auto;bottom:-4vh;width:8px;height:8px;border-radius:50%;background:radial-gradient(#fff,#ffe29a 40%,transparent 70%);box-shadow:0 0 14px 4px rgba(255,226,154,.6);animation:fxRise linear infinite}
+.fx-rain i{width:2px;height:22px;border-radius:2px;background:linear-gradient(transparent,rgba(190,230,255,.9));animation:fxDrop linear infinite}
+@keyframes fxDrop{to{transform:translateY(112vh)}}
+body.light #bgfx{opacity:.35}
+
+/* ================= Salam card ================= */
+.greet-card{position:relative;overflow:hidden;margin-bottom:14px;padding:16px 18px;border-radius:var(--r);border:1px solid rgba(255,226,154,.3);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--e3) 55%,transparent),color-mix(in srgb,var(--e1) 40%,transparent));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:azIn .6s both}
+.greet-card .gc-orb{position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(rgba(255,226,154,.55),transparent 65%);animation:spGlow 2.4s ease-in-out infinite alternate}
+.gc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
+.gc-salam{font-family:"AmiriQ",serif;font-size:1.35rem;color:var(--gold2);text-shadow:0 0 14px rgba(255,226,154,.45)}
+.gc-time{font-size:.74rem;color:var(--mut);white-space:nowrap}
+.gc-line{position:relative;margin-top:8px;min-height:1.5em;font-size:1rem;font-weight:600}
+.gc-caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--gold2);animation:fxCaret .8s steps(1) infinite}
+@keyframes fxCaret{50%{opacity:0}}
+body.light .greet-card{background:linear-gradient(120deg,rgba(255,255,255,.8),rgba(232,245,239,.7))}body.light .gc-salam{color:#9a6a0a;text-shadow:none}

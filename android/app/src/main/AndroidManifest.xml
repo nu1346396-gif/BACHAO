@@ -63,6 +63,8 @@
         <service
             android:name=".ShieldService"
             android:label="@string/shield_label"
+            android:process=":shield"
+            android:foregroundServiceType="specialUse"
             android:exported="false"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
@@ -71,10 +73,14 @@
             <meta-data
                 android:name="android.accessibilityservice"
                 android:resource="@xml/shield_config" />
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="On-device content blocker (Bachao Shield) that must keep running to protect the user from indecent content" />
         </service>
 
         <activity
             android:name=".ShieldActivity"
+            android:process=":shield"
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
@@ -103,6 +109,7 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />

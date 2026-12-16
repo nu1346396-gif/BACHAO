@@ -131,7 +131,7 @@ const L3 = (obj, key, label, rows=2) => `<label class="lbl">${label}</label>` + 
 function renderAdmin(){
   draft.announcement = draft.announcement || {id:'', active:false};
   draft.daily = draft.daily || {}; draft.notifications = draft.notifications || []; draft.articles = draft.articles || []; draft.latest = draft.latest || {};
-  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['popup','💬 App khulte hi paigham'],['azaab','🎬 Gunah/Jannat/Aakhirat'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 Password/Token']];
+  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['popup','💬 App khulte hi paigham'],['design','🎨 Design'],['azaab','🎬 Gunah/Jannat/Aakhirat'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 Password/Token']];
   let body='';
   if(adTab==='ann') body = `<label class="switch"><input type="checkbox" id="adAnnOn" ${draft.announcement.active?'checked':''}><span class="sl"></span><span>Elaan sab ko dikhayein</span></label>${L3(draft.announcement,'announcement','Elaan ka text',2)}<label class="lbl">Link (ikhtiyari)</label><input class="adin1" id="adAnnLink" value="${esc(draft.announcement.link||'')}" placeholder="https://...">`;
   if(adTab==='daily') body = `${L3(draft.daily,'daily','Home par "Aaj ka paigham" (khaali chhorein to app ka apna)',3)}<label class="lbl">Arabic (ikhtiyari)</label><textarea class="adin1 arabic-in" id="adDailyAr" rows="2">${esc(draft.daily.ar||'')}</textarea><label class="lbl">Hawala</label><input class="adin1" id="adDailyRef" value="${esc(draft.daily.ref||'')}">`;
@@ -141,6 +141,10 @@ function renderAdmin(){
     + `<label class="switch"><input type="checkbox" id="adPushGo"><span class="sl"></span><span>Publish par yeh paigham sab ko bhejein (24 ghante tak)</span></label>${P.id?`<p class="muted tiny">Pichhla bheja gaya: ${esc(P.id)}</p>`:''}`; }
   if(adTab==='art') body = `<p class="muted small">Naye mazameen / waqiat / duaen — sab phones ke "Ilm" mein 🆕 Naya content mein aa jayenge.</p>` + draft.articles.map((a,i)=>`<div class="card adcard"><b>${esc(tri(a.title)||'Naya mazmoon')}</b> <button class="chip" data-editart="${i}">✏️</button><button class="chip" data-delart="${i}">🗑️</button></div>`).join('') + `<button class="chip" id="adAddArt">+ Naya mazmoon</button><div id="adArtEdit"></div>`;
   if(adTab==='azaab') body = adAzaabHtml();
+  if(adTab==='design'){ const U = draft.ui = draft.ui || {}; body = `<p class="muted small">Sab users ke liye default design (jo user khud Settings mein badal le, us ke liye uska apna).</p>
+    <label class="lbl">Rang (theme)</label><select class="adin1" id="adUiPal">${[['emerald','💚 Zumurrud (Hara)'],['midnight','🌙 Raat aur Sona'],['royal','👑 Shahi Jamni'],['sunset','🌅 Maghrib'],['ocean','🌊 Samandar']].map(([v,l])=>`<option value="${v}" ${(U.palette||'emerald')===v?'selected':''}>${l}</option>`).join('')}</select>
+    <label class="lbl">Background animation</label><select class="adin1" id="adUiFx">${[['stars','✨ Sitare'],['lanterns','🏮 Qandeel'],['noor','🌟 Noor ke zarre'],['rain','💧 Rehmat ki boondein'],['off','⭕ Band']].map(([v,l])=>`<option value="${v}" ${(U.bgfx||'stars')===v?'selected':''}>${l}</option>`).join('')}</select>
+    ${L3(U.greet||{},'uigreet','Home ke salam card mein chalne wali lines (har line nayi line mein)',5)}`; }
   if(adTab==='popup'){ const P = draft.popup = draft.popup || {}; body = `<p class="muted small">Jo aap yahan likhenge woh <b>app kholte hi</b> sab users ko khoobsurat animation ke saath dikhega.</p>
     <label class="switch"><input type="checkbox" id="adPopOn" ${P.active?'checked':''}><span class="sl"></span><span>Paigham ON</span></label>
     <label class="lbl">Emoji</label><input class="adin1" id="adPopE" value="${esc(P.e||'🌙')}">
@@ -269,6 +273,7 @@ function editArt(i){
 function collect(){
   const g = id => $(id);
   if(typeof collectAz==='function' && !window.__azSkip) collectAz();
+  if(g('#adUiPal')){ const U = draft.ui = draft.ui || {}; U.palette = g('#adUiPal').value; U.bgfx = g('#adUiFx').value; U.greet = U.greet || {}; $$('[data-k="uigreet"]').forEach(t=>U.greet[t.dataset.l]=t.value); }
   if(g('#adPopE')){ const P = draft.popup = draft.popup || {}; P.active = g('#adPopOn').checked; P.e = g('#adPopE').value; P.link = g('#adPopLink').value.trim(); P.every = g('#adPopEvery').value; P.anim = g('#adPopAnim').value;
     ['title','text','btn'].forEach(f=>{ P[f] = P[f]||{}; $$(`[data-k="pop${f}"]`).forEach(t=>P[f][t.dataset.l]=t.value); }); P.id = 'p'+[P.title&&P.title.ro, P.text&&P.text.ro, P.text&&P.text.en].join('|').length+'-'+(P.text&&(P.text.ro||P.text.en||'')).slice(0,20); }
   if(g('#adShWords')){ draft.shield = draft.shield || {}; draft.shield.words = [...new Set(g('#adShWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=2))]; }

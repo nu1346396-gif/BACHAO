@@ -91,7 +91,8 @@ class RemoteSync {
                 }
                 se.putString("content", out.toString());
             }
-            se.putLong("changed", System.currentTimeMillis()).apply();
+            se.putLong("changed", System.currentTimeMillis()).commit();
+            try { android.content.Intent b = new android.content.Intent(ShieldService.ACTION_RELOAD); b.setPackage(c.getPackageName()); c.sendBroadcast(b); } catch (Exception ignored) {}
         } catch (Exception ignored) {}
         JSONObject push = cfg.optJSONObject("push");
         if (push != null && push.optBoolean("active", false)) {

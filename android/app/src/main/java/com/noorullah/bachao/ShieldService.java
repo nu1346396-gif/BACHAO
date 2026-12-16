@@ -86,11 +86,20 @@ public class ShieldService extends AccessibilityService {
         "com.google.android.googlequicksearchbox", "com.chrome.beta", "org.mozilla.focus"
     };
 
+    /** Social apps — yahan aam alfaaz par bhi nazar (2 alag gande alfaaz = block) */
+    private static final String[] SOCIAL = {
+        "com.facebook.katana", "com.facebook.lite", "com.instagram.android", "com.instagram.lite",
+        "com.zhiliaoapp.musically", "com.ss.android.ugc.trill", "com.zhiliaoapp.musically.go", "com.google.android.youtube",
+        "com.twitter.android", "com.reddit.frontpage", "com.pinterest", "in.mohalla.video", "com.eterno.shortvideos",
+        "video.like", "com.kwai.video", "com.snapchat.android", "app.revanced.android.youtube", "com.vanced.android.youtube",
+        "com.bigo.live", "sg.bigo.live", "com.tango.me", "com.mobile.legends", "com.threads.android", "com.instagram.barcelona"
+    };
+
     /** Chat apps — doston ke messages par block nahin (sirf pakki websites ke links par) */
     private static final String[] CHAT = {
         "com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger", "com.google.android.apps.messaging",
         "com.facebook.orca", "com.google.android.gm", "com.android.mms", "com.imo.android.imoim",
-        "com.viber.voip", "com.snapchat.android", "com.discord"
+        "com.viber.voip", "com.discord"
     };
 
     /** Yeh apps kabhi scan nahin hoti (apni app, keyboard, system, launcher) */
@@ -135,7 +144,9 @@ public class ShieldService extends AccessibilityService {
     private boolean pending = false;
     private String lastPkg = "";
 
-    public static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, MODE_PRIVATE); }
+    /** Shield alag process (":shield") mein chalta hai — app band ho tab bhi. MULTI_PROCESS se dono taraf ki settings taaza rehti hain. */
+    @SuppressWarnings("deprecation")
+    public static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, MODE_PRIVATE | MODE_MULTI_PROCESS); }
 
     public static boolean isOn(Context c) { return prefs(c).getBoolean("on", true); }
 
@@ -214,7 +225,56 @@ public class ShieldService extends AccessibilityService {
     }
 
     @Override
-    protected void onServiceConnected() { super.onServiceConnected(); instance = this; build(this); }
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        instance = this;
+        build(this);
+        keepAlive();
+        try {
+            android.content.IntentFilter f = new android.content.IntentFilter(ACTION_TEST);
+            f.addAction(ACTION_RELOAD);
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(rx, f, Context.RECEIVER_NOT_EXPORTED);
+            else registerReceiver(rx, f);
+        } catch (Exception ignored) {}
+    }
+
+    static final String ACTION_TEST = "com.siraaj.app.SHIELD_TEST", ACTION_RELOAD = "com.siraaj.app.SHIELD_RELOAD";
+    private final android.content.BroadcastReceiver rx = new android.content.BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            if (ACTION_TEST.equals(i.getAction())) h.post(() -> showOverlay("test"));
+            else { builtAt = 0; build(ShieldService.this); keepAlive(); }
+        }
+    };
+
+    /** Hamesha chalu: chhoti si notification "Shield ON" — is se phone Shield ko band nahin karta */
+    private void keepAlive() {
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                android.app.NotificationChannel ch = new android.app.NotificationChannel("shield", "Bachao Shield", android.app.NotificationManager.IMPORTANCE_MIN);
+                ch.setShowBadge(false);
+                nm.createNotificationChannel(ch);
+            }
+            Intent open = new Intent(this, MainActivity.class);
+            open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            android.app.PendingIntent pi = android.app.PendingIntent.getActivity(this, 4401, open,
+                    android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
+            int today = prefs(this).getInt("today", 0);
+            android.app.Notification.Builder b = android.os.Build.VERSION.SDK_INT >= 26
+                    ? new android.app.Notification.Builder(this, "shield") : new android.app.Notification.Builder(this);
+            b.setSmallIcon(getApplicationInfo().icon)
+             .setContentTitle("🛡️ Bachao Shield ON")
+             .setContentText(dayKey().equals(prefs(this).getString("day", "")) && today > 0
+                     ? "Aaj Allah ne " + today + " dafa bachaya 🤲" : "Aap ka phone mehfooz hai — Allah dekh raha hai")
+             .setOngoing(true).setContentIntent(pi);
+            android.app.Notification n = b.build();
+            if (android.os.Build.VERSION.SDK_INT >= 34)
+                startForeground(4401, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+            else if (android.os.Build.VERSION.SDK_INT >= 29)
+                startForeground(4401, n, 0);
+            else startForeground(4401, n);
+        } catch (Throwable t) { /* notification na bhi bane to Shield chalta rahe */ }
+    }
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
@@ -324,12 +384,14 @@ public class ShieldService extends AccessibilityService {
         if (find(pSafe, page) != null) return null;
         hit = find(pStrong, page);
         if (hit != null) return hit;
-        // Browser mein page par kam az kam 3 alag aam alfaaz hon tab hi
-        if (in(pkg, BROWSERS) && pWeak != null) {
+        // Facebook/Instagram/TikTok/YouTube: 2 alag aam alfaaz; browser: 3
+        boolean social = in(pkg, SOCIAL);
+        if ((social || in(pkg, BROWSERS)) && pWeak != null) {
+            int need = social ? 2 : 3;
             Matcher m = pWeak.matcher(page);
             Set<String> seen = new HashSet<>();
-            while (m.find() && seen.size() < 3) seen.add(m.group().toLowerCase(Locale.ROOT));
-            if (seen.size() >= 3) return seen.iterator().next();
+            while (m.find() && seen.size() < need) seen.add(m.group().toLowerCase(Locale.ROOT));
+            if (seen.size() >= need) return seen.iterator().next();
         }
         return null;
     }
@@ -414,7 +476,12 @@ public class ShieldService extends AccessibilityService {
     }
 
     @Override
-    public void onDestroy() { closeOverlay(false); if (instance == this) instance = null; super.onDestroy(); }
+    public void onDestroy() {
+        closeOverlay(false);
+        try { unregisterReceiver(rx); } catch (Exception ignored) {}
+        if (instance == this) instance = null;
+        super.onDestroy();
+    }
 
     /** App ke "Block screen dekhein" button ke liye */
     static ShieldService instance;

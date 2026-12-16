@@ -524,6 +524,15 @@ async function openBlocker(){
     ${Alarm && st && (JSON.parse(st.ignoreWords||'[]').length || JSON.parse(st.ignorePkgs||'[]').length) ? `<div class="card"><h3>${T('✋ Ignore list')}</h3>
       <p class="tiny muted no-tr">${esc([...JSON.parse(st.ignoreWords||'[]'), ...JSON.parse(st.ignorePkgs||'[]')].join(', '))}</p>
       <div class="row"><button class="chip" id="shIgClear">🧹 ${T('Ignore list saaf karein')}</button></div></div>` : ''}
+    ${Alarm ? `<div class="card shield-always"><h3>🔒 ${T('Hamesha chalu rakhein (zaroori)')}</h3>
+      <p class="small">${T('Xiaomi/POCO phone app band karne par Shield ko bhi band kar dete hain. Yeh 3 kaam ek dafa kar lein — phir Shield app band ho, internet band ho ya phone restart ho, hamesha chalega:')}</p>
+      <ol class="steps small">
+        <li>${T('Autostart ON karein (neeche button)')}</li>
+        <li>${T('Battery: "No restrictions" (neeche button)')}</li>
+        <li>${T('Recent apps kholein → Siraaj ki card ko neeche kheenchein ya daba kar rakhein → 🔒 Lock dabayein')}</li>
+      </ol>
+      <div class="row"><button class="btn" id="shAuto">🚀 ${T('Autostart')}</button><button class="chip" id="shBatt2">🔋 ${T('Battery')}</button></div>
+      <p class="tiny muted">${T('Notification bar mein "🛡️ Bachao Shield ON" nazar aaye to Shield chal raha hai.')}</p></div>` : ''}
     ${Alarm ? `<div class="card"><h3>${T('ON karne ka tareeqa (1 minute)')}</h3>
       <ol class="steps small">
         <li>${T('"Shield ON karein" dabayein — Accessibility settings khulengi.')}</li>
@@ -559,6 +568,8 @@ async function openBlocker(){
     if(q('#shTest')) q('#shTest').onclick = () => Alarm.testShield();
     if(q('#shInfo')) q('#shInfo').onclick = () => Alarm.openAppSettings();
     if(q('#shBatt')) q('#shBatt').onclick = () => Alarm.openBattery();
+    if(q('#shBatt2')) q('#shBatt2').onclick = () => Alarm.openBattery();
+    if(q('#shAuto')) q('#shAuto').onclick = () => Alarm.openAutostart();
     const addTo = async (key, val) => { let arr=[]; try{ arr=JSON.parse(st[key]||'[]'); }catch(e){} if(!arr.includes(val)) arr.push(val); await Alarm.shieldConfig({[key]:arr}); toast(T('Theek kar diya ✅')); openBlocker(); };
     if(q('#shIgW')) q('#shIgW').onclick = () => { if(confirm(T('"{0}" ab block nahin hoga. Pakka?', st.lastHit))) addTo('ignoreWords', st.lastHit); };
     if(q('#shIgA')) q('#shIgA').onclick = () => { if(confirm(T('{0} mein Shield kaam nahin karega. Pakka?', st.lastApp||st.lastPkg))) addTo('ignorePkgs', st.lastPkg.toLowerCase()); };
