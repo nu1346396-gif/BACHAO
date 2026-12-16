@@ -61,7 +61,7 @@ jobs:
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease --no-daemon
+          for i in 1 2 3; do ./gradlew assembleRelease bundleRelease --no-daemon && break; echo "retry $i"; [ $i = 3 ] && exit 1; sleep 45; done
           cp app/build/outputs/bundle/release/app-release.aab ../Siraaj-PlayStore.aab
           ls app/build/outputs/apk/release/
           cp app/build/outputs/apk/release/app-release.apk ../Bachao.apk
