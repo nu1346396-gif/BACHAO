@@ -710,3 +710,16 @@ body.light #bgfx{opacity:.35}
 .gc-caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--gold2);animation:fxCaret .8s steps(1) infinite}
 @keyframes fxCaret{50%{opacity:0}}
 body.light .greet-card{background:linear-gradient(120deg,rgba(255,255,255,.8),rgba(232,245,239,.7))}body.light .gc-salam{color:#9a6a0a;text-shadow:none}
+
+/* ---- performance: halki animation (kamzor phones ke liye) ---- */
+.aurora i{filter:none !important;mix-blend-mode:normal !important;will-change:transform;opacity:.5}
+.aurora i:nth-child(1){background:radial-gradient(circle,rgba(27,168,134,.55),transparent 65%)}
+.aurora i:nth-child(2){background:radial-gradient(circle,rgba(43,108,176,.45),transparent 65%)}
+.aurora i:nth-child(3){background:radial-gradient(circle,rgba(232,181,77,.3),transparent 65%)}
+body.pal-midnight .aurora i:nth-child(1){background:radial-gradient(circle,rgba(59,91,219,.5),transparent 65%)}body.pal-midnight .aurora i:nth-child(2){background:radial-gradient(circle,rgba(124,58,237,.4),transparent 65%)}
+body.pal-royal .aurora i:nth-child(1){background:radial-gradient(circle,rgba(139,92,246,.5),transparent 65%)}body.pal-royal .aurora i:nth-child(2){background:radial-gradient(circle,rgba(219,39,119,.4),transparent 65%)}
+body.pal-sunset .aurora i:nth-child(1){background:radial-gradient(circle,rgba(234,88,12,.5),transparent 65%)}body.pal-sunset .aurora i:nth-child(2){background:radial-gradient(circle,rgba(190,18,60,.4),transparent 65%)}
+body.pal-ocean .aurora i:nth-child(1){background:radial-gradient(circle,rgba(6,182,212,.5),transparent 65%)}body.pal-ocean .aurora i:nth-child(2){background:radial-gradient(circle,rgba(37,99,235,.4),transparent 65%)}
+#bgfx i{will-change:transform}
+.btn::after{animation-duration:5s}
+@media (prefers-reduced-motion: reduce){.aurora i,#bgfx i,.btn::after,.az-playall::after,.az-home-wrap::before{animation:none !important}}
