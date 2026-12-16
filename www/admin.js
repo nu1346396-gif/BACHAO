@@ -62,12 +62,30 @@ async function checkUpdate(){
   if(REMOTE && REMOTE.latest && (!latest || REMOTE.latest.code > latest.code)) latest = {...REMOTE.latest, notes:tri(REMOTE.latest.notes)};
   if(!latest || !APP_VER.code || latest.code <= APP_VER.code) return;
   const b = $('#updBanner');
-  b.innerHTML = `<span>🎉 ${esc(T('Naya update aa gaya hai'))} (v${esc(latest.name)})${latest.notes?' — <span class="no-tr">'+esc(latest.notes)+'</span>':''}</span><a class="btn" href="${esc(latest.url)}" target="_blank">${esc(T('Update karein'))}</a>`;
+  b.innerHTML = `<span id="updTxt">🎉 ${esc(T('Naya update aa gaya hai'))} (v${esc(latest.name)})${latest.notes?' — <span class="no-tr">'+esc(latest.notes)+'</span>':''}</span><button class="btn" id="updGo">${esc(T('Update karein'))}</button>`;
   b.classList.remove('hidden');
+  $('#updGo').onclick = () => startUpdate(latest.url);
   if(NATIVE && LN && localStorage.getItem('siraaj_upd_notified') !== String(latest.code)){
     localStorage.setItem('siraaj_upd_notified', String(latest.code));
     try{ await LN.schedule({notifications:[{id:777, title:'🪔 Siraaj — '+T('Naya update aa gaya hai'), body:T('Behtar features ke liye naya version download karein'), schedule:{at:new Date(Date.now()+2000)}}]}); }catch(e){}
   }
+}
+
+/* App ke andar se update: download + install (Android) */
+let updListen = null;
+async function startUpdate(url){
+  const btn = $('#updGo'), txt = $('#updTxt');
+  if(!(NATIVE && Alarm && Alarm.updateApp)){ window.open(url, '_blank'); return; }
+  try{
+    if(!updListen && Alarm.addListener) updListen = await Alarm.addListener('updateProgress', d => {
+      if(d.state==='download'){ txt.textContent = '⬇️ '+T('Download ho raha hai…')+(d.percent>=0?' '+d.percent+'%':''); btn.disabled = true; }
+      else if(d.state==='install'){ txt.textContent = '📦 '+T('Install ho raha hai…'); }
+      else if(d.state==='confirm'){ txt.textContent = '✅ '+T('"Update" / "Install" dabayein'); btn.disabled = false; btn.textContent = T('Dobara'); }
+      else if(String(d.state).startsWith('error')){ txt.textContent = '⚠️ '+T('Download nahin hua — internet check karein'); btn.disabled = false; btn.textContent = T('Browser se'); btn.onclick = () => Alarm.openUrl({url}); }
+    });
+    const r = await Alarm.updateApp({url});
+    if(r && r.needPermission){ txt.textContent = '🔓 '+T('"Allow from this source" ON karein, phir wapas aa kar dobara "Update karein" dabayein'); }
+  }catch(e){ Alarm.openUrl ? Alarm.openUrl({url}) : window.open(url,'_blank'); }
 }
 
 /* ------------------------------------------------------------------ tones */

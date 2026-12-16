@@ -278,6 +278,36 @@ public class BachaoAlarmPlugin extends Plugin {
         call.resolve();
     }
 
+    /* ---------------- App ke andar se update ---------------- */
+    @PluginMethod
+    public void updateApp(PluginCall call) {
+        Context c = getContext();
+        String url = call.getString("url", "https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Siraaj.apk");
+        if (Build.VERSION.SDK_INT >= 26 && !c.getPackageManager().canRequestPackageInstalls()) {
+            try {
+                Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + c.getPackageName()));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                c.startActivity(i);
+            } catch (Exception ignored) {}
+            JSObject o = new JSObject(); o.put("needPermission", true); call.resolve(o); return;
+        }
+        AppUpdater.download(c, url, (pc, state) -> {
+            JSObject o = new JSObject(); o.put("percent", pc); o.put("state", state);
+            notifyListeners("updateProgress", o);
+        });
+        JSObject o = new JSObject(); o.put("started", true); call.resolve(o);
+    }
+
+    @PluginMethod
+    public void openUrl(PluginCall call) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(call.getString("url", "")));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+        } catch (Exception ignored) {}
+        call.resolve();
+    }
+
     /* ---------------- Bachao Shield (poore phone ka blocker) ---------------- */
     @PluginMethod
     public void shieldStatus(PluginCall call) { call.resolve(shieldObj(getContext())); }
