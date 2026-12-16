@@ -26,6 +26,10 @@ APK install karte waqt phone "unknown apps" ka poochhe to **Allow from this sour
 - 🎵 Background awaaz: barish, ya phone se apni pasand ki naat
 - 🛡️ **Bachao Shield:** poore phone (har app aur browser) mein fahash website ya alfaaz nazar aayen to screen foran band — Allah ka naam, Quran ki ayat aur Hadees ke saath (Accessibility, sab kuch phone ke andar)
 - 🔥 **Gunah ka Anjaam:** har gunah ka azaab (Quran + sahih Hadees), bachne ka tareeqa aur sawab — animation ke saath; Nekiyon ka sawab; Admin se mukammal control
+- 🎬 **Aakhirat ka Safar:** Gunah aur Azaab, Nekiyan aur Sawab, Jannat, Jahannam, Qabr aur Qayamat ke manazir — animated videos, AI awaaz (Urdu/English/Arabic), Roman Urdu/اردو/English
+- 🔄 **App ke andar update:** naya version khud batati hai, ek tap mein download + install
+- 💬 **Admin paigham:** app khulte hi animation ke saath; admin ka aasan password
+- ☝️ Chhe Kalme (Arabic + tarjuma + awaaz)
 - 🆘 SOS button — khwahish ke waqt 10 minute ka plan (A'oozu billah, saans, jagah badlo, wuzu, ayaat, apni wajahein)
 - 🤲 Tauba screen — ghalti par mayoosi nahin, naya aaghaz
 - ✅ Rozana nekiyon ki checklist + 📿 tasbeeh

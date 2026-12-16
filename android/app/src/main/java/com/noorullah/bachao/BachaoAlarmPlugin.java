@@ -308,6 +308,59 @@ public class BachaoAlarmPlugin extends Plugin {
         call.resolve();
     }
 
+    /* ---------------- Awaaz: phone ki TTS (Urdu/English/Arabic) — jab AI awaaz na mile ---------------- */
+    private android.speech.tts.TextToSpeech tts;
+    private boolean ttsReady = false;
+    private final java.util.Map<String, PluginCall> ttsCalls = new java.util.HashMap<>();
+
+    @PluginMethod
+    public void speak(PluginCall call) {
+        final String text = call.getString("text", "");
+        final String lang = call.getString("lang", "ur");
+        call.setKeepAlive(true);
+        Runnable go = () -> {
+            java.util.Locale loc = "en".equals(lang) ? java.util.Locale.US
+                    : ("ar".equals(lang) ? new java.util.Locale("ar") : new java.util.Locale("ur", "PK"));
+            int r = tts.setLanguage(loc);
+            if ((r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) && "ur".equals(lang))
+                r = tts.setLanguage(new java.util.Locale("hi", "IN"));
+            if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
+                JSObject o = new JSObject(); o.put("ok", false); o.put("reason", "lang"); call.resolve(o); call.setKeepAlive(false); return;
+            }
+            tts.setSpeechRate("ar".equals(lang) ? 0.85f : 0.95f);
+            String id = "s" + System.nanoTime();
+            synchronized (ttsCalls) { ttsCalls.put(id, call); }
+            tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, id);
+        };
+        if (tts != null && ttsReady) { go.run(); return; }
+        tts = new android.speech.tts.TextToSpeech(getContext(), st -> {
+            ttsReady = st == android.speech.tts.TextToSpeech.SUCCESS;
+            if (!ttsReady) { JSObject o = new JSObject(); o.put("ok", false); call.resolve(o); call.setKeepAlive(false); return; }
+            tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                public void onStart(String id) {}
+                public void onDone(String id) { finish(id, true); }
+                public void onError(String id) { finish(id, false); }
+                public void onStop(String id, boolean interrupted) { finish(id, false); }
+            });
+            go.run();
+        });
+    }
+
+    private void finish(String id, boolean ok) {
+        PluginCall c;
+        synchronized (ttsCalls) { c = ttsCalls.remove(id); }
+        if (c != null) { JSObject o = new JSObject(); o.put("ok", ok); c.resolve(o); c.setKeepAlive(false); }
+    }
+
+    @PluginMethod
+    public void stopSpeak(PluginCall call) {
+        try { if (tts != null) tts.stop(); } catch (Exception ignored) {}
+        java.util.List<String> ids;
+        synchronized (ttsCalls) { ids = new java.util.ArrayList<>(ttsCalls.keySet()); }
+        for (String id : ids) finish(id, false);
+        call.resolve();
+    }
+
     /* ---------------- Bachao Shield (poore phone ka blocker) ---------------- */
     @PluginMethod
     public void shieldStatus(PluginCall call) { call.resolve(shieldObj(getContext())); }

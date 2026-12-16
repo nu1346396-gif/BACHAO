@@ -4,271 +4,729 @@
    "id": "zina",
    "e": "🔥",
    "scene": "fire",
-   "t": "Zina (badkari)",
-   "intro": "Zina sab se bare gunahon mein se hai. Allah ne sirf zina se nahin, uske qareeb jane se bhi roka hai.",
+   "t": {
+    "ro": "Zina (badkari)",
+    "ur": "زنا (بدکاری)",
+    "en": "Zina (fornication / adultery)"
+   },
+   "intro": {
+    "ro": "Zina sab se bare gunahon mein se hai. Allah ne sirf zina se nahin, uske qareeb jane se bhi roka hai.",
+    "ur": "زنا سب سے بڑے گناہوں میں سے ہے۔ اللہ نے صرف زنا سے نہیں، اس کے قریب جانے سے بھی روکا ہے۔",
+    "en": "Zina is among the gravest sins. Allah forbade not only zina but even going near it."
+   },
    "ar": "وَلَا تَقْرَبُوا الزِّنَىٰ ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا",
-   "tr": "Aur zina ke qareeb bhi na jao, beshak woh behayai hai aur bahut bura rasta hai.",
+   "tr": {
+    "ro": "Aur zina ke qareeb bhi na jao, beshak woh behayai hai aur bahut bura rasta hai.",
+    "ur": "اور زنا کے قریب بھی نہ جاؤ، بے شک وہ بے حیائی ہے اور بہت برا راستہ ہے۔",
+    "en": "And do not go near zina. It is an indecency and an evil way."
+   },
    "arRef": "Surah Al-Isra 17:32",
-   "azaab": "Nabi ﷺ ne khwab mein (jo wahi hota hai) dekha: ek tannur (tandoor) jaisa garha jis ka munh tang aur neeche se chaura tha, neeche aag jal rahi thi. Us mein nange mard aur auratein thay — jab aag ke shole uthte to woh cheekhte chillate upar uchhal jate. Bataya gaya: yeh zina karne wale mard aur auratein hain.",
+   "azaab": {
+    "ro": "Nabi ﷺ ne khwab mein (jo wahi hota hai) dekha: ek tannur (tandoor) jaisa garha jis ka munh tang aur neeche se chaura tha, neeche aag jal rahi thi. Us mein nange mard aur auratein thay — jab aag ke shole uthte to woh cheekhte chillate upar uchhal jate. Bataya gaya: yeh zina karne wale mard aur auratein hain.",
+    "ur": "نبی ﷺ نے خواب میں (جو وحی ہوتا ہے) دیکھا: تنور جیسا ایک گڑھا جس کا منہ تنگ اور نیچے سے چوڑا تھا، نیچے آگ جل رہی تھی۔ اس میں ننگے مرد اور عورتیں تھے — جب آگ کے شعلے اٹھتے تو وہ چیختے اور اوپر اچھل جاتے۔ بتایا گیا: یہ زنا کرنے والے مرد اور عورتیں ہیں۔",
+    "en": "The Prophet ﷺ saw in a dream (prophets' dreams are revelation) a pit like an oven, narrow at the top and wide at the bottom, with fire burning beneath. In it were naked men and women; when the flames rose they screamed and were lifted up. He was told: these are the men and women who committed zina."
+   },
    "azRef": "Sahih Bukhari 7047",
-   "bachao": [
-    "Nigah neechi rakhein — zina aankh se shuru hota hai",
-    "Tanhai mein phone istemal na karein, raat ko phone kamre se bahar rakhein",
-    "Bachao Shield aur Private DNS ON rakhein",
-    "Nikah ki koshish karein; jab tak na ho, roza rakhein",
-    "Khwahish aaye to foran jagah badlein, wuzu karein, 2 rakat nafl parhein"
-   ],
-   "sawab": "Jo shakhs khoobsurat, izzat wali aurat ke bulane par kahe \"main Allah se darta hoon\" — Allah usay qayamat ke din apne Arsh ke saaye mein jagah dega, jis din koi aur saaya na hoga.",
+   "bachao": {
+    "ro": [
+     "Nigah neechi rakhein — zina aankh se shuru hota hai",
+     "Tanhai mein phone istemal na karein, raat ko phone kamre se bahar rakhein",
+     "Bachao Shield aur Private DNS ON rakhein",
+     "Nikah ki koshish karein; jab tak na ho, roza rakhein",
+     "Khwahish aaye to foran jagah badlein, wuzu karein, 2 rakat nafl parhein"
+    ],
+    "ur": [
+     "نگاہ نیچی رکھیں — زنا آنکھ سے شروع ہوتا ہے",
+     "تنہائی میں فون استعمال نہ کریں، رات کو فون کمرے سے باہر رکھیں",
+     "بچاؤ شیلڈ اور پرائیویٹ DNS آن رکھیں",
+     "نکاح کی کوشش کریں؛ جب تک نہ ہو، روزہ رکھیں",
+     "خواہش آئے تو فوراً جگہ بدلیں، وضو کریں، دو رکعت نفل پڑھیں"
+    ],
+    "en": [
+     "Lower your gaze — zina begins with the eyes",
+     "Don't use your phone alone; keep it outside the room at night",
+     "Keep Bachao Shield and Private DNS on",
+     "Try to get married; until then, fast",
+     "When the urge comes, change place, make wudu, pray 2 rakat"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo shakhs khoobsurat, izzat wali aurat ke bulane par kahe \"main Allah se darta hoon\" — Allah usay qayamat ke din apne Arsh ke saaye mein jagah dega, jis din koi aur saaya na hoga.",
+    "ur": "جو شخص خوبصورت، عزت والی عورت کے بلانے پر کہے \"میں اللہ سے ڈرتا ہوں\" — اللہ اسے قیامت کے دن اپنے عرش کے سائے میں جگہ دے گا، جس دن کوئی اور سایہ نہ ہوگا۔",
+    "en": "A man invited by a beautiful woman of status who says \"I fear Allah\" — Allah will shade him under His Throne on the Day when there is no shade but His."
+   },
    "sawabRef": "Sahih Bukhari 660"
   },
   {
    "id": "nazar",
    "e": "👁️",
    "scene": "dark",
-   "t": "Haraam dekhna (gandi videos / tasveerein)",
-   "intro": "Fahash videos aur tasveerein dekhna aankh ka zina hai. Har cheez jo aankh ne dekhi, uska hisaab hoga.",
+   "t": {
+    "ro": "Haraam dekhna (gandi videos / tasveerein)",
+    "ur": "حرام دیکھنا (گندی ویڈیوز / تصویریں)",
+    "en": "Looking at haram (indecent videos / pictures)"
+   },
+   "intro": {
+    "ro": "Fahash videos aur tasveerein dekhna aankh ka zina hai. Har cheez jo aankh ne dekhi, uska hisaab hoga.",
+    "ur": "فحش ویڈیوز اور تصویریں دیکھنا آنکھ کا زنا ہے۔ ہر چیز جو آنکھ نے دیکھی، اس کا حساب ہوگا۔",
+    "en": "Watching indecent videos and pictures is the zina of the eyes. Everything the eye sees will be accounted for."
+   },
    "ar": "إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَٰئِكَ كَانَ عَنْهُ مَسْئُولًا",
-   "tr": "Beshak kaan, aankh aur dil — in sab ke baare mein sawal kiya jayega.",
+   "tr": {
+    "ro": "Beshak kaan, aankh aur dil — in sab ke baare mein sawal kiya jayega.",
+    "ur": "بے شک کان، آنکھ اور دل — ان سب کے بارے میں سوال کیا جائے گا۔",
+    "en": "Indeed the hearing, the sight and the heart — all of them will be questioned."
+   },
    "arRef": "Surah Al-Isra 17:36",
-   "azaab": "Rasoolullah ﷺ ne farmaya: aankhon ka zina (haraam cheez ko) dekhna hai. Yeh gunah dil ko andha karta hai, namaz aur Quran ki lazzat chheen leta hai, aur aadmi ko asal zina ki taraf le jata hai. Qayamat ke din aankh khud gawahi degi.",
+   "azaab": {
+    "ro": "Rasoolullah ﷺ ne farmaya: aankhon ka zina (haraam cheez ko) dekhna hai. Yeh gunah dil ko andha karta hai, namaz aur Quran ki lazzat chheen leta hai, aur aadmi ko asal zina ki taraf le jata hai. Qayamat ke din aankh khud gawahi degi.",
+    "ur": "رسول اللہ ﷺ نے فرمایا: آنکھوں کا زنا (حرام کو) دیکھنا ہے۔ یہ گناہ دل کو اندھا کرتا ہے، نماز اور قرآن کی لذت چھین لیتا ہے، اور آدمی کو اصل زنا کی طرف لے جاتا ہے۔ قیامت کے دن آنکھ خود گواہی دے گی۔",
+    "en": "The Messenger ﷺ said: the zina of the eyes is looking (at the forbidden). This sin blinds the heart, takes away the sweetness of prayer and Quran, and leads to actual zina. On the Day of Judgement the eyes themselves will testify."
+   },
    "azRef": "Sahih Bukhari 6243, Sahih Muslim 2657; Surah Fussilat 41:20",
-   "bachao": [
-    "Jaise hi nazar pare — foran hata lein, doosri nazar na daalein",
-    "Instagram/TikTok/Facebook ke gande accounts unfollow aur block karein",
-    "YouTube Restricted Mode aur Google SafeSearch ON karein",
-    "Bachao Shield ON rakhein — har gandi cheez khud band hogi",
-    "Har dafa nafs kahe to 'A'oozu billah' parh kar app band karein"
-   ],
-   "sawab": "Jo cheez tum Allah ke liye chhor doge, Allah tumhein us se behtar cheez ata farmayega.",
+   "bachao": {
+    "ro": [
+     "Jaise hi nazar pare — foran hata lein, doosri nazar na daalein",
+     "Instagram/TikTok/Facebook ke gande accounts unfollow aur block karein",
+     "YouTube Restricted Mode aur Google SafeSearch ON karein",
+     "Bachao Shield ON rakhein — har gandi cheez khud band hogi",
+     "Har dafa nafs kahe to 'A'oozu billah' parh kar app band karein"
+    ],
+    "ur": [
+     "جیسے ہی نظر پڑے — فوراً ہٹا لیں، دوسری نظر نہ ڈالیں",
+     "انسٹاگرام/ٹک ٹاک/فیس بک کے گندے اکاؤنٹ ان فالو اور بلاک کریں",
+     "یوٹیوب ریسٹرکٹڈ موڈ اور گوگل سیف سرچ آن کریں",
+     "بچاؤ شیلڈ آن رکھیں — ہر گندی چیز خود بند ہوگی",
+     "جب بھی نفس کہے 'اعوذ باللہ' پڑھ کر ایپ بند کریں"
+    ],
+    "en": [
+     "The moment your eye falls on it — look away, no second look",
+     "Unfollow and block indecent accounts on Instagram/TikTok/Facebook",
+     "Turn on YouTube Restricted Mode and Google SafeSearch",
+     "Keep Bachao Shield on — every indecent thing closes automatically",
+     "Whenever the nafs urges, say 'A'oozu billah' and close the app"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo cheez tum Allah ke liye chhor doge, Allah tumhein us se behtar cheez ata farmayega.",
+    "ur": "جو چیز تم اللہ کے لیے چھوڑ دو گے، اللہ تمہیں اس سے بہتر چیز عطا فرمائے گا۔",
+    "en": "Whatever you leave for the sake of Allah, Allah will replace it with something better."
+   },
    "sawabRef": "Musnad Ahmad 23074 (Sahih)"
   },
   {
    "id": "hath",
    "e": "✋",
    "scene": "chain",
-   "t": "Hath se gunah (hand practice)",
-   "intro": "Quran ne momin ki sifat batai ke woh apni sharmgah ki hifazat karta hai — biwi ke ilawa har tareeqa had se badhna hai. Jamhoor ulama isi ayat ki bunyad par isay haraam kehte hain.",
+   "t": {
+    "ro": "Hath se gunah (hand practice)",
+    "ur": "ہاتھ سے گناہ (ہینڈ پریکٹس)",
+    "en": "Sin with the hand (masturbation)"
+   },
+   "intro": {
+    "ro": "Quran ne momin ki sifat batai ke woh apni sharmgah ki hifazat karta hai — biwi ke ilawa har tareeqa had se badhna hai. Jamhoor ulama isi ayat ki bunyad par isay haraam kehte hain.",
+    "ur": "قرآن نے مومن کی صفت بتائی کہ وہ اپنی شرمگاہ کی حفاظت کرتا ہے — بیوی کے علاوہ ہر طریقہ حد سے بڑھنا ہے۔ جمہور علماء اسی آیت کی بنیاد پر اسے حرام کہتے ہیں۔",
+    "en": "The Quran describes believers as those who guard their private parts — any way other than one's spouse is transgression. Most scholars declare it haram on the basis of this verse."
+   },
    "ar": "فَمَنِ ابْتَغَىٰ وَرَاءَ ذَٰلِكَ فَأُولَٰئِكَ هُمُ الْعَادُونَ",
-   "tr": "Phir jo is ke ilawa (koi aur rasta) chahe, to wohi log had se badhne wale hain.",
+   "tr": {
+    "ro": "Phir jo is ke ilawa (koi aur rasta) chahe, to wohi log had se badhne wale hain.",
+    "ur": "پھر جو اس کے علاوہ (کوئی اور راستہ) چاہے، تو وہی لوگ حد سے بڑھنے والے ہیں۔",
+    "en": "But whoever seeks beyond that — they are the transgressors."
+   },
    "arRef": "Surah Al-Mu'minun 23:5-7",
-   "azaab": "Is aadat ka nuqsan sirf aakhirat ka nahin: yeh nafs ko ghulam bana deti hai, dil mein sharmindagi aur udaasi, waqt aur taqat ki barbadi, aur dheere dheere gandi cheezein dekhne ki talab badhti jati hai. Had se badhne walon ke liye Allah ki naraazgi hai.",
+   "azaab": {
+    "ro": "Is aadat ka nuqsan sirf aakhirat ka nahin: yeh nafs ko ghulam bana deti hai, dil mein sharmindagi aur udaasi, waqt aur taqat ki barbadi, aur dheere dheere gandi cheezein dekhne ki talab badhti jati hai. Had se badhne walon ke liye Allah ki naraazgi hai.",
+    "ur": "اس عادت کا نقصان صرف آخرت کا نہیں: یہ نفس کو غلام بنا دیتی ہے، دل میں شرمندگی اور اداسی، وقت اور طاقت کی بربادی، اور آہستہ آہستہ گندی چیزیں دیکھنے کی طلب بڑھتی جاتی ہے۔ حد سے بڑھنے والوں کے لیے اللہ کی ناراضگی ہے۔",
+    "en": "The harm of this habit is not only in the Hereafter: it enslaves the nafs, brings shame and sadness, wastes time and energy, and slowly increases the craving for indecent content. Allah's displeasure is upon the transgressors."
+   },
    "azRef": "Surah Al-Mu'minun 23:7",
-   "bachao": [
-    "Roza rakhein — Nabi ﷺ ne jawanon ke liye roze ko dhaal farmaya (Bukhari 5066)",
-    "Kabhi akele bistar par phone na chalayein; jaagte hi uth jayein",
-    "Roz exercise/daud karein — thaka hua jism kam bhatakta hai",
-    "Khwahish ke waqt SOS dabayein: wuzu, jagah badlein, kisi se baat karein",
-    "Gir jayein to foran tauba — mayoosi shaitan ka hathiyar hai, naya din naya aaghaz"
-   ],
-   "sawab": "Jo apni sharmgahon ki hifazat karte hain… wohi log Firdaus ke waris honge, us mein hamesha rahenge.",
+   "bachao": {
+    "ro": [
+     "Roza rakhein — Nabi ﷺ ne jawanon ke liye roze ko dhaal farmaya (Bukhari 5066)",
+     "Kabhi akele bistar par phone na chalayein; jaagte hi uth jayein",
+     "Roz exercise/daud karein — thaka hua jism kam bhatakta hai",
+     "Khwahish ke waqt SOS dabayein: wuzu, jagah badlein, kisi se baat karein",
+     "Gir jayein to foran tauba — mayoosi shaitan ka hathiyar hai, naya din naya aaghaz"
+    ],
+    "ur": [
+     "روزہ رکھیں — نبی ﷺ نے جوانوں کے لیے روزے کو ڈھال فرمایا (بخاری 5066)",
+     "کبھی اکیلے بستر پر فون نہ چلائیں؛ جاگتے ہی اٹھ جائیں",
+     "روز ورزش/دوڑ کریں — تھکا ہوا جسم کم بھٹکتا ہے",
+     "خواہش کے وقت SOS دبائیں: وضو، جگہ بدلیں، کسی سے بات کریں",
+     "گر جائیں تو فوراً توبہ — مایوسی شیطان کا ہتھیار ہے، نیا دن نیا آغاز"
+    ],
+    "en": [
+     "Fast — the Prophet ﷺ called fasting a shield for the young (Bukhari 5066)",
+     "Never use your phone alone in bed; get up as soon as you wake",
+     "Exercise/run daily — a tired body wanders less",
+     "At the moment of urge press SOS: wudu, change place, talk to someone",
+     "If you slip, repent at once — despair is Shaytan's weapon; a new day is a new start"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo apni sharmgahon ki hifazat karte hain… wohi log Firdaus ke waris honge, us mein hamesha rahenge.",
+    "ur": "جو اپنی شرمگاہوں کی حفاظت کرتے ہیں… وہی لوگ فردوس کے وارث ہوں گے، اس میں ہمیشہ رہیں گے۔",
+    "en": "Those who guard their private parts… they are the inheritors who will inherit Firdaus, abiding therein forever."
+   },
    "sawabRef": "Surah Al-Mu'minun 23:5-11"
   },
   {
    "id": "namaz",
    "e": "🕌",
    "scene": "stone",
-   "t": "Namaz chhorna",
-   "intro": "Namaz Islam ka sutoon aur momin aur kufr ke darmiyan farq hai.",
+   "t": {
+    "ro": "Namaz chhorna",
+    "ur": "نماز چھوڑنا",
+    "en": "Abandoning salah"
+   },
+   "intro": {
+    "ro": "Namaz Islam ka sutoon aur momin aur kufr ke darmiyan farq hai.",
+    "ur": "نماز اسلام کا ستون اور مومن اور کفر کے درمیان فرق ہے۔",
+    "en": "Salah is the pillar of Islam and the line between a believer and disbelief."
+   },
    "ar": "مَا سَلَكَكُمْ فِي سَقَرَ ۝ قَالُوا لَمْ نَكُ مِنَ الْمُصَلِّينَ",
-   "tr": "(Jahannamiyon se poochha jayega) tumhein kis cheez ne Saqar (jahannam) mein daala? Woh kahenge: hum namaz parhne walon mein se na thay.",
+   "tr": {
+    "ro": "(Jahannamiyon se poochha jayega) tumhein kis cheez ne Saqar (jahannam) mein daala? Woh kahenge: hum namaz parhne walon mein se na thay.",
+    "ur": "(جہنمیوں سے پوچھا جائے گا) تمہیں کس چیز نے سقر (جہنم) میں ڈالا؟ وہ کہیں گے: ہم نماز پڑھنے والوں میں سے نہ تھے۔",
+    "en": "(The people of Hell will be asked) What put you into Saqar? They will say: We were not of those who prayed."
+   },
    "arRef": "Surah Al-Muddaththir 74:42-43",
-   "azaab": "Nabi ﷺ ne khwab mein ek shakhs dekha jo leta hua tha aur doosra bara patthar us ke sar par maar kar sar kuchal deta, phir sar theek hota aur phir kuchla jata. Bataya gaya: yeh woh hai jo Quran seekh kar usay chhor deta aur farz namaz chhor kar so jata tha.",
+   "azaab": {
+    "ro": "Nabi ﷺ ne khwab mein ek shakhs dekha jo leta hua tha aur doosra bara patthar us ke sar par maar kar sar kuchal deta, phir sar theek hota aur phir kuchla jata. Bataya gaya: yeh woh hai jo Quran seekh kar usay chhor deta aur farz namaz chhor kar so jata tha.",
+    "ur": "نبی ﷺ نے خواب میں ایک شخص دیکھا جو لیٹا ہوا تھا اور دوسرا بڑا پتھر اس کے سر پر مار کر سر کچل دیتا، پھر سر ٹھیک ہوتا اور پھر کچلا جاتا۔ بتایا گیا: یہ وہ ہے جو قرآن سیکھ کر اسے چھوڑ دیتا اور فرض نماز چھوڑ کر سو جاتا تھا۔",
+    "en": "The Prophet ﷺ saw a man lying down while another smashed his head with a big rock; the head would heal and be crushed again. He was told: this is one who learned the Quran then abandoned it, and slept through the obligatory prayers."
+   },
    "azRef": "Sahih Bukhari 7047; Sahih Muslim 82",
-   "bachao": [
-    "Siraaj mein namaz ki yaad-dihani ON rakhein",
-    "Azaan sun kar sab kaam chhor dein",
-    "Fajr ke liye jaldi soyein, 2 alarm lagayein",
-    "Jo namaz qaza ho jaye, foran ada karein aur tauba karein"
-   ],
-   "sawab": "Paanch namazon ki misaal us nehar jaisi hai jo kisi ke darwaze par behti ho aur woh roz paanch dafa us mein nahaye — kya us par koi mail baqi rahega? Isi tarah namaz gunahon ko mita deti hai.",
+   "bachao": {
+    "ro": [
+     "Siraaj mein namaz ki yaad-dihani ON rakhein",
+     "Azaan sun kar sab kaam chhor dein",
+     "Fajr ke liye jaldi soyein, 2 alarm lagayein",
+     "Jo namaz qaza ho jaye, foran ada karein aur tauba karein"
+    ],
+    "ur": [
+     "سراج میں نماز کی یاد دہانی آن رکھیں",
+     "اذان سن کر سب کام چھوڑ دیں",
+     "فجر کے لیے جلدی سوئیں، دو الارم لگائیں",
+     "جو نماز قضا ہو جائے، فوراً ادا کریں اور توبہ کریں"
+    ],
+    "en": [
+     "Keep prayer reminders on in Siraaj",
+     "Leave everything when you hear the azan",
+     "Sleep early for Fajr, set two alarms",
+     "Make up any missed prayer immediately and repent"
+    ]
+   },
+   "sawab": {
+    "ro": "Paanch namazon ki misaal us nehar jaisi hai jo kisi ke darwaze par behti ho aur woh roz paanch dafa us mein nahaye — kya us par koi mail baqi rahega? Isi tarah namaz gunahon ko mita deti hai.",
+    "ur": "پانچ نمازوں کی مثال اس نہر جیسی ہے جو کسی کے دروازے پر بہتی ہو اور وہ روز پانچ دفعہ اس میں نہائے — کیا اس پر کوئی میل باقی رہے گا؟ اسی طرح نماز گناہوں کو مٹا دیتی ہے۔",
+    "en": "The five prayers are like a river at someone's door in which he bathes five times a day — would any dirt remain? Likewise prayer wipes away sins."
+   },
    "sawabRef": "Sahih Bukhari 528, Sahih Muslim 667"
   },
   {
    "id": "jhoot",
    "e": "🗣️",
    "scene": "pain",
-   "t": "Jhoot bolna",
-   "intro": "Jhoot munafiq ki nishani hai aur gunahon ka darwaza kholta hai.",
+   "t": {
+    "ro": "Jhoot bolna",
+    "ur": "جھوٹ بولنا",
+    "en": "Lying"
+   },
+   "intro": {
+    "ro": "Jhoot munafiq ki nishani hai aur gunahon ka darwaza kholta hai.",
+    "ur": "جھوٹ منافق کی نشانی ہے اور گناہوں کا دروازہ کھولتا ہے۔",
+    "en": "Lying is a sign of hypocrisy and opens the door to sins."
+   },
    "ar": "",
-   "tr": "Sach neki ki taraf le jata hai aur neki jannat ki taraf. Jhoot gunah ki taraf le jata hai aur gunah jahannam ki taraf.",
+   "tr": {
+    "ro": "Sach neki ki taraf le jata hai aur neki jannat ki taraf. Jhoot gunah ki taraf le jata hai aur gunah jahannam ki taraf.",
+    "ur": "سچ نیکی کی طرف لے جاتا ہے اور نیکی جنت کی طرف۔ جھوٹ گناہ کی طرف لے جاتا ہے اور گناہ جہنم کی طرف۔",
+    "en": "Truthfulness leads to righteousness and righteousness to Paradise. Lying leads to sin and sin to the Fire."
+   },
    "arRef": "Sahih Bukhari 6094",
-   "azaab": "Nabi ﷺ ne khwab mein dekha: ek shakhs ke munh mein lohe ka aankda (hook) daal kar us ka kalla gardan tak cheera jata, phir doosri taraf — aur yeh qayamat tak hota rahega. Bataya gaya: yeh woh jhoota hai jis ka jhoot duniya bhar mein phail jata tha.",
+   "azaab": {
+    "ro": "Nabi ﷺ ne khwab mein dekha: ek shakhs ke munh mein lohe ka aankda (hook) daal kar us ka kalla gardan tak cheera jata, phir doosri taraf — aur yeh qayamat tak hota rahega. Bataya gaya: yeh woh jhoota hai jis ka jhoot duniya bhar mein phail jata tha.",
+    "ur": "نبی ﷺ نے خواب میں دیکھا: ایک شخص کے منہ میں لوہے کا آنکڑا ڈال کر اس کا کلا گردن تک چیرا جاتا، پھر دوسری طرف — اور یہ قیامت تک ہوتا رہے گا۔ بتایا گیا: یہ وہ جھوٹا ہے جس کا جھوٹ دنیا بھر میں پھیل جاتا تھا۔",
+    "en": "The Prophet ﷺ saw a man whose cheek was torn to the back of his neck with an iron hook, then the other side — and this will continue until the Day of Judgement. He was told: this is the liar whose lies spread across the world."
+   },
    "azRef": "Sahih Bukhari 7047",
-   "bachao": [
-    "Mazaq mein bhi jhoot na bolein",
-    "Baat bolne se pehle sochein: kya yeh sach hai?",
-    "Ghalti ho jaye to maan lein — sach mein izzat hai"
-   ],
-   "sawab": "Jo shakhs sach bolta rehta hai, Allah ke haan 'siddeeq' (bohat sachcha) likh diya jata hai.",
+   "bachao": {
+    "ro": [
+     "Mazaq mein bhi jhoot na bolein",
+     "Baat bolne se pehle sochein: kya yeh sach hai?",
+     "Ghalti ho jaye to maan lein — sach mein izzat hai"
+    ],
+    "ur": [
+     "مذاق میں بھی جھوٹ نہ بولیں",
+     "بات بولنے سے پہلے سوچیں: کیا یہ سچ ہے؟",
+     "غلطی ہو جائے تو مان لیں — سچ میں عزت ہے"
+    ],
+    "en": [
+     "Don't lie even in jest",
+     "Before speaking, think: is this true?",
+     "Admit your mistake — there is honour in truth"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo shakhs sach bolta rehta hai, Allah ke haan 'siddeeq' (bohat sachcha) likh diya jata hai.",
+    "ur": "جو شخص سچ بولتا رہتا ہے، اللہ کے ہاں 'صدیق' لکھ دیا جاتا ہے۔",
+    "en": "Whoever keeps telling the truth is recorded with Allah as 'siddeeq' (truthful)."
+   },
    "sawabRef": "Sahih Bukhari 6094"
   },
   {
    "id": "gheebat",
    "e": "🤐",
    "scene": "pain",
-   "t": "Gheebat (peeth peechhe burai)",
-   "intro": "Kisi ki woh baat jo sach ho lekin usay buri lage, us ki ghair mojoodgi mein karna gheebat hai.",
+   "t": {
+    "ro": "Gheebat (peeth peechhe burai)",
+    "ur": "غیبت (پیٹھ پیچھے برائی)",
+    "en": "Gheebah (backbiting)"
+   },
+   "intro": {
+    "ro": "Kisi ki woh baat jo sach ho lekin usay buri lage, us ki ghair mojoodgi mein karna gheebat hai.",
+    "ur": "کسی کی وہ بات جو سچ ہو لیکن اسے بری لگے، اس کی غیر موجودگی میں کرنا غیبت ہے۔",
+    "en": "Mentioning something true about someone in their absence that they would dislike is gheebah."
+   },
    "ar": "وَلَا يَغْتَب بَّعْضُكُم بَعْضًا ۚ أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ",
-   "tr": "Aur tum mein se koi kisi ki gheebat na kare — kya tum mein se koi pasand karega ke apne murda bhai ka gosht khaye? Tum isay naapasand karte ho.",
+   "tr": {
+    "ro": "Aur tum mein se koi kisi ki gheebat na kare — kya tum mein se koi pasand karega ke apne murda bhai ka gosht khaye? Tum isay naapasand karte ho.",
+    "ur": "اور تم میں سے کوئی کسی کی غیبت نہ کرے — کیا تم میں سے کوئی پسند کرے گا کہ اپنے مردہ بھائی کا گوشت کھائے؟ تم اسے ناپسند کرتے ہو۔",
+    "en": "And do not backbite one another. Would any of you like to eat the flesh of his dead brother? You would detest it."
+   },
    "arRef": "Surah Al-Hujurat 49:12",
-   "azaab": "Me'raj ki raat Nabi ﷺ aise logon ke paas se guzre jin ke nakhun taanbe ke thay aur woh apne chehre aur seene noch rahe thay. Bataya gaya: yeh woh log hain jo logon ka gosht khate (gheebat karte) aur un ki izzat par hamla karte thay.",
+   "azaab": {
+    "ro": "Me'raj ki raat Nabi ﷺ aise logon ke paas se guzre jin ke nakhun taanbe ke thay aur woh apne chehre aur seene noch rahe thay. Bataya gaya: yeh woh log hain jo logon ka gosht khate (gheebat karte) aur un ki izzat par hamla karte thay.",
+    "ur": "معراج کی رات نبی ﷺ ایسے لوگوں کے پاس سے گزرے جن کے ناخن تانبے کے تھے اور وہ اپنے چہرے اور سینے نوچ رہے تھے۔ بتایا گیا: یہ وہ لوگ ہیں جو لوگوں کا گوشت کھاتے (غیبت کرتے) اور ان کی عزت پر حملہ کرتے تھے۔",
+    "en": "On the night of Mi'raj the Prophet ﷺ passed people with copper nails scratching their faces and chests. He was told: these are those who ate people's flesh (backbit) and attacked their honour."
+   },
    "azRef": "Sunan Abu Dawud 4878 (Sahih)",
-   "bachao": [
-    "Mehfil mein gheebat ho to baat badal dein ya uth jayein",
-    "Jis ki burai ki, us ke liye dua aur istighfar karein",
-    "Apne aib dekhein, doosron ke nahin"
-   ],
-   "sawab": "Jo apne bhai ki izzat ka (us ki ghair mojoodgi mein) difa kare, Allah qayamat ke din us ke chehre se aag ko door kar dega.",
+   "bachao": {
+    "ro": [
+     "Mehfil mein gheebat ho to baat badal dein ya uth jayein",
+     "Jis ki burai ki, us ke liye dua aur istighfar karein",
+     "Apne aib dekhein, doosron ke nahin"
+    ],
+    "ur": [
+     "محفل میں غیبت ہو تو بات بدل دیں یا اٹھ جائیں",
+     "جس کی برائی کی، اس کے لیے دعا اور استغفار کریں",
+     "اپنے عیب دیکھیں، دوسروں کے نہیں"
+    ],
+    "en": [
+     "If backbiting starts in a gathering, change the topic or leave",
+     "Make dua and istighfar for the one you spoke ill of",
+     "Look at your own faults, not others'"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo apne bhai ki izzat ka (us ki ghair mojoodgi mein) difa kare, Allah qayamat ke din us ke chehre se aag ko door kar dega.",
+    "ur": "جو اپنے بھائی کی عزت کا (اس کی غیر موجودگی میں) دفاع کرے، اللہ قیامت کے دن اس کے چہرے سے آگ کو دور کر دے گا۔",
+    "en": "Whoever defends his brother's honour (in his absence), Allah will turn the Fire away from his face on the Day of Resurrection."
+   },
    "sawabRef": "Jami' Tirmidhi 1931 (Hasan)"
   },
   {
    "id": "chughli",
    "e": "👂",
    "scene": "grave",
-   "t": "Chughli (idhar ki baat udhar lagana)",
-   "intro": "Logon mein fasaad daalne ke liye baatein pahunchana chughli hai.",
+   "t": {
+    "ro": "Chughli (idhar ki baat udhar lagana)",
+    "ur": "چغلی (اِدھر کی بات اُدھر لگانا)",
+    "en": "Nameemah (tale-bearing)"
+   },
+   "intro": {
+    "ro": "Logon mein fasaad daalne ke liye baatein pahunchana chughli hai.",
+    "ur": "لوگوں میں فساد ڈالنے کے لیے باتیں پہنچانا چغلی ہے۔",
+    "en": "Carrying tales to cause discord between people is nameemah."
+   },
    "ar": "",
-   "tr": "Chughal-khor jannat mein dakhil nahin hoga.",
+   "tr": {
+    "ro": "Chughal-khor jannat mein dakhil nahin hoga.",
+    "ur": "چغل خور جنت میں داخل نہیں ہوگا۔",
+    "en": "The tale-bearer will not enter Paradise."
+   },
    "arRef": "Sahih Bukhari 6056, Sahih Muslim 105",
-   "azaab": "Nabi ﷺ do qabron ke paas se guzre aur farmaya: in dono ko azaab ho raha hai — ek pishaab (ke chheenton) se nahin bachta tha aur doosra chughli karta phirta tha.",
+   "azaab": {
+    "ro": "Nabi ﷺ do qabron ke paas se guzre aur farmaya: in dono ko azaab ho raha hai — ek pishaab (ke chheenton) se nahin bachta tha aur doosra chughli karta phirta tha.",
+    "ur": "نبی ﷺ دو قبروں کے پاس سے گزرے اور فرمایا: ان دونوں کو عذاب ہو رہا ہے — ایک پیشاب (کے چھینٹوں) سے نہیں بچتا تھا اور دوسرا چغلی کرتا پھرتا تھا۔",
+    "en": "The Prophet ﷺ passed by two graves and said: both are being punished — one did not protect himself from urine, and the other went about spreading tales."
+   },
    "azRef": "Sahih Bukhari 216",
-   "bachao": [
-    "Suni hui baat aage na pahunchayein",
-    "Kisi ki shikayat ho to seedha usi se baat karein",
-    "Pishaab ke baad achhi tarah safai karein"
-   ],
-   "sawab": "Jo zubaan ki hifazat ki zamanat de, Nabi ﷺ us ke liye jannat ki zamanat dete hain.",
+   "bachao": {
+    "ro": [
+     "Suni hui baat aage na pahunchayein",
+     "Kisi ki shikayat ho to seedha usi se baat karein",
+     "Pishaab ke baad achhi tarah safai karein"
+    ],
+    "ur": [
+     "سنی ہوئی بات آگے نہ پہنچائیں",
+     "کسی کی شکایت ہو تو سیدھا اسی سے بات کریں",
+     "پیشاب کے بعد اچھی طرح صفائی کریں"
+    ],
+    "en": [
+     "Don't pass on what you hear",
+     "If you have a complaint, speak directly to that person",
+     "Clean yourself properly after urinating"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo zubaan ki hifazat ki zamanat de, Nabi ﷺ us ke liye jannat ki zamanat dete hain.",
+    "ur": "جو زبان کی حفاظت کی ضمانت دے، نبی ﷺ اس کے لیے جنت کی ضمانت دیتے ہیں۔",
+    "en": "Whoever guarantees guarding his tongue, the Prophet ﷺ guarantees him Paradise."
+   },
    "sawabRef": "Sahih Bukhari 6474"
   },
   {
    "id": "sood",
    "e": "💰",
    "scene": "river",
-   "t": "Sood (byaj / interest)",
-   "intro": "Sood lene aur dene walon ke khilaf Allah aur us ke Rasool ki taraf se jang ka elaan hai.",
+   "t": {
+    "ro": "Sood (byaj / interest)",
+    "ur": "سود (بیاج / انٹرسٹ)",
+    "en": "Riba (interest / usury)"
+   },
+   "intro": {
+    "ro": "Sood lene aur dene walon ke khilaf Allah aur us ke Rasool ki taraf se jang ka elaan hai.",
+    "ur": "سود لینے اور دینے والوں کے خلاف اللہ اور اس کے رسول کی طرف سے جنگ کا اعلان ہے۔",
+    "en": "Allah and His Messenger have declared war on those who deal in riba."
+   },
    "ar": "فَإِن لَّمْ تَفْعَلُوا فَأْذَنُوا بِحَرْبٍ مِّنَ اللَّهِ وَرَسُولِهِ",
-   "tr": "Phir agar tum (sood) na chhoro to Allah aur us ke Rasool se jang ke liye tayyar ho jao.",
+   "tr": {
+    "ro": "Phir agar tum (sood) na chhoro to Allah aur us ke Rasool se jang ke liye tayyar ho jao.",
+    "ur": "پھر اگر تم (سود) نہ چھوڑو تو اللہ اور اس کے رسول سے جنگ کے لیے تیار ہو جاؤ۔",
+    "en": "If you do not (give up riba), then be informed of a war from Allah and His Messenger."
+   },
    "arRef": "Surah Al-Baqarah 2:279",
-   "azaab": "Nabi ﷺ ne khwab mein khoon ki ek nehar dekhi jis mein ek aadmi tair raha tha; kinare par khara shakhs jab woh bahar nikalna chahta to us ke munh mein patthar maar kar wapas dhakel deta. Bataya gaya: yeh sood khane wala hai.",
+   "azaab": {
+    "ro": "Nabi ﷺ ne khwab mein khoon ki ek nehar dekhi jis mein ek aadmi tair raha tha; kinare par khara shakhs jab woh bahar nikalna chahta to us ke munh mein patthar maar kar wapas dhakel deta. Bataya gaya: yeh sood khane wala hai.",
+    "ur": "نبی ﷺ نے خواب میں خون کی ایک نہر دیکھی جس میں ایک آدمی تیر رہا تھا؛ کنارے پر کھڑا شخص جب وہ باہر نکلنا چاہتا تو اس کے منہ میں پتھر مار کر واپس دھکیل دیتا۔ بتایا گیا: یہ سود کھانے والا ہے۔",
+    "en": "The Prophet ﷺ saw a river of blood in which a man was swimming; whenever he tried to come out, a man on the bank threw a stone into his mouth and pushed him back. He was told: this is the one who consumed riba."
+   },
    "azRef": "Sahih Bukhari 7047, 2085",
-   "bachao": [
-    "Sood wale loan, committee ya account se bachein",
-    "Halal karobar aur Islamic banking talash karein",
-    "Thore halal par sabr — Allah barkat deta hai"
-   ],
-   "sawab": "Allah sood ko mitata hai aur sadqon ko badhata hai.",
+   "bachao": {
+    "ro": [
+     "Sood wale loan, committee ya account se bachein",
+     "Halal karobar aur Islamic banking talash karein",
+     "Thore halal par sabr — Allah barkat deta hai"
+    ],
+    "ur": [
+     "سود والے قرض، کمیٹی یا اکاؤنٹ سے بچیں",
+     "حلال کاروبار اور اسلامی بینکاری تلاش کریں",
+     "تھوڑے حلال پر صبر — اللہ برکت دیتا ہے"
+    ],
+    "en": [
+     "Avoid interest-based loans and accounts",
+     "Seek halal business and Islamic banking",
+     "Be patient with a little halal — Allah gives barakah"
+    ]
+   },
+   "sawab": {
+    "ro": "Allah sood ko mitata hai aur sadqon ko badhata hai.",
+    "ur": "اللہ سود کو مٹاتا ہے اور صدقوں کو بڑھاتا ہے۔",
+    "en": "Allah destroys riba and increases charity."
+   },
    "sawabRef": "Surah Al-Baqarah 2:276"
   },
   {
    "id": "sharab",
    "e": "🍺",
    "scene": "dark",
-   "t": "Sharab aur nasha",
-   "intro": "Har nasha-aawar cheez haraam hai, thori ho ya zyada.",
+   "t": {
+    "ro": "Sharab aur nasha",
+    "ur": "شراب اور نشہ",
+    "en": "Alcohol and intoxicants"
+   },
+   "intro": {
+    "ro": "Har nasha-aawar cheez haraam hai, thori ho ya zyada.",
+    "ur": "ہر نشہ آور چیز حرام ہے، تھوڑی ہو یا زیادہ۔",
+    "en": "Every intoxicant is haram, whether a little or a lot."
+   },
    "ar": "إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ",
-   "tr": "Sharab, jua, aastane aur paanse — sab napaak shaitani kaam hain, in se bacho.",
+   "tr": {
+    "ro": "Sharab, jua, aastane aur paanse — sab napaak shaitani kaam hain, in se bacho.",
+    "ur": "شراب، جوا، آستانے اور پانسے — سب ناپاک شیطانی کام ہیں، ان سے بچو۔",
+    "en": "Intoxicants, gambling, idols and divining arrows are filth from Shaytan's work — avoid them."
+   },
    "arRef": "Surah Al-Ma'idah 5:90",
-   "azaab": "Jo duniya mein sharab piye aur tauba na kare, woh aakhirat mein (jannat ki) sharab se mehroom rahega. Sharab ke baare mein 10 logon par lanat ki gayi: banane wala, pine wala, pilane wala, bechne wala…",
+   "azaab": {
+    "ro": "Jo duniya mein sharab piye aur tauba na kare, woh aakhirat mein (jannat ki) sharab se mehroom rahega. Sharab ke baare mein 10 logon par lanat ki gayi: banane wala, pine wala, pilane wala, bechne wala…",
+    "ur": "جو دنیا میں شراب پیے اور توبہ نہ کرے، وہ آخرت میں (جنت کی) شراب سے محروم رہے گا۔ شراب کے بارے میں دس لوگوں پر لعنت کی گئی: بنانے والا، پینے والا، پلانے والا، بیچنے والا…",
+    "en": "Whoever drinks wine in this world and does not repent will be deprived of it (the drink of Paradise) in the Hereafter. Ten people were cursed regarding wine: the one who makes it, drinks it, serves it, sells it…"
+   },
    "azRef": "Sahih Bukhari 5575; Jami' Tirmidhi 1295",
-   "bachao": [
-    "Nashe wale doston ki mehfil chhor dein",
-    "Cigarette/naswar/nasha — sab se tauba ka iraada karein",
-    "Zaroorat ho to doctor ya rehab se madad lein"
-   ],
-   "sawab": "Jannat mein aisi pakeeza sharab hai jis se na sar chakrayega na aql jayegi.",
+   "bachao": {
+    "ro": [
+     "Nashe wale doston ki mehfil chhor dein",
+     "Cigarette/naswar/nasha — sab se tauba ka iraada karein",
+     "Zaroorat ho to doctor ya rehab se madad lein"
+    ],
+    "ur": [
+     "نشے والے دوستوں کی محفل چھوڑ دیں",
+     "سگریٹ/نسوار/نشہ — سب سے توبہ کا ارادہ کریں",
+     "ضرورت ہو تو ڈاکٹر یا بحالی مرکز سے مدد لیں"
+    ],
+    "en": [
+     "Leave the company of friends who use intoxicants",
+     "Resolve to repent from cigarettes/naswar/drugs",
+     "If needed, seek help from a doctor or rehab"
+    ]
+   },
+   "sawab": {
+    "ro": "Jannat mein aisi pakeeza sharab hai jis se na sar chakrayega na aql jayegi.",
+    "ur": "جنت میں ایسی پاکیزہ شراب ہے جس سے نہ سر چکرائے گا نہ عقل جائے گی۔",
+    "en": "In Paradise is a pure drink that causes neither headache nor intoxication."
+   },
    "sawabRef": "Surah As-Saffat 37:45-47"
   },
   {
    "id": "walidain",
    "e": "👨‍👩‍👦",
    "scene": "scale",
-   "t": "Maa-baap ki nafarmani",
-   "intro": "Allah ki ibadat ke baad sab se bara haq walidain ka hai.",
+   "t": {
+    "ro": "Maa-baap ki nafarmani",
+    "ur": "ماں باپ کی نافرمانی",
+    "en": "Disobeying parents"
+   },
+   "intro": {
+    "ro": "Allah ki ibadat ke baad sab se bara haq walidain ka hai.",
+    "ur": "اللہ کی عبادت کے بعد سب سے بڑا حق والدین کا ہے۔",
+    "en": "After worshipping Allah, the greatest right is that of the parents."
+   },
    "ar": "فَلَا تَقُل لَّهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا",
-   "tr": "Unhein 'uff' tak na kaho, na jhirko, aur un se izzat se baat karo.",
+   "tr": {
+    "ro": "Unhein 'uff' tak na kaho, na jhirko, aur un se izzat se baat karo.",
+    "ur": "انہیں 'اُف' تک نہ کہو، نہ جھڑکو، اور ان سے عزت سے بات کرو۔",
+    "en": "Do not say to them even 'uff', nor rebuke them, but speak to them with honour."
+   },
    "arRef": "Surah Al-Isra 17:23",
-   "azaab": "Nabi ﷺ ne sab se bare kabeera gunah bataye: Allah ke saath shirk aur walidain ki nafarmani.",
+   "azaab": {
+    "ro": "Nabi ﷺ ne sab se bare kabeera gunah bataye: Allah ke saath shirk aur walidain ki nafarmani.",
+    "ur": "نبی ﷺ نے سب سے بڑے کبیرہ گناہ بتائے: اللہ کے ساتھ شرک اور والدین کی نافرمانی۔",
+    "en": "The Prophet ﷺ named the greatest of major sins: associating partners with Allah and disobeying parents."
+   },
    "azRef": "Sahih Bukhari 5976",
-   "bachao": [
-    "Roz maa-baap ke paas baithein, haal poochhein",
-    "Unki baat aawaz neechi kar ke sunein",
-    "Un ke liye dua: Rabbir hamhuma kama rabbayani sagheera"
-   ],
-   "sawab": "Ek shakhs ne poochha: logon mein mere achhe sulook ka sab se zyada haqdar kaun? Farmaya: teri maa (3 dafa), phir tera baap.",
+   "bachao": {
+    "ro": [
+     "Roz maa-baap ke paas baithein, haal poochhein",
+     "Unki baat aawaz neechi kar ke sunein",
+     "Un ke liye dua: Rabbir hamhuma kama rabbayani sagheera"
+    ],
+    "ur": [
+     "روز ماں باپ کے پاس بیٹھیں، حال پوچھیں",
+     "ان کی بات آواز نیچی کر کے سنیں",
+     "ان کے لیے دعا: رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"
+    ],
+    "en": [
+     "Sit with your parents daily and ask how they are",
+     "Listen to them with a lowered voice",
+     "Make dua for them: Rabbir-hamhuma kama rabbayani sagheera"
+    ]
+   },
+   "sawab": {
+    "ro": "Ek shakhs ne poochha: logon mein mere achhe sulook ka sab se zyada haqdar kaun? Farmaya: teri maa (3 dafa), phir tera baap.",
+    "ur": "ایک شخص نے پوچھا: لوگوں میں میرے اچھے سلوک کا سب سے زیادہ حقدار کون؟ فرمایا: تیری ماں (تین دفعہ)، پھر تیرا باپ۔",
+    "en": "A man asked: who most deserves my good company? He ﷺ said: your mother (three times), then your father."
+   },
    "sawabRef": "Sahih Bukhari 5971"
   },
   {
    "id": "takabbur",
    "e": "👑",
    "scene": "fire",
-   "t": "Takabbur (ghuroor)",
-   "intro": "Haq ko thukrana aur logon ko haqeer samajhna takabbur hai.",
+   "t": {
+    "ro": "Takabbur (ghuroor)",
+    "ur": "تکبر (غرور)",
+    "en": "Arrogance (kibr)"
+   },
+   "intro": {
+    "ro": "Haq ko thukrana aur logon ko haqeer samajhna takabbur hai.",
+    "ur": "حق کو ٹھکرانا اور لوگوں کو حقیر سمجھنا تکبر ہے۔",
+    "en": "Rejecting the truth and looking down on people is arrogance."
+   },
    "ar": "",
-   "tr": "Jis ke dil mein zarre barabar bhi takabbur hoga, woh jannat mein dakhil nahin hoga.",
+   "tr": {
+    "ro": "Jis ke dil mein zarre barabar bhi takabbur hoga, woh jannat mein dakhil nahin hoga.",
+    "ur": "جس کے دل میں ذرّے برابر بھی تکبر ہوگا، وہ جنت میں داخل نہیں ہوگا۔",
+    "en": "Whoever has an atom's weight of arrogance in his heart will not enter Paradise."
+   },
    "arRef": "Sahih Muslim 91",
-   "azaab": "Ghuroor karne wale qayamat ke din chiyonti (cheenti) ki tarah chhote kar ke uthaye jayenge, har taraf se zillat unhein dhanp legi.",
+   "azaab": {
+    "ro": "Ghuroor karne wale qayamat ke din chiyonti (cheenti) ki tarah chhote kar ke uthaye jayenge, har taraf se zillat unhein dhanp legi.",
+    "ur": "غرور کرنے والے قیامت کے دن چیونٹی کی طرح چھوٹے کر کے اٹھائے جائیں گے، ہر طرف سے ذلت انہیں ڈھانپ لے گی۔",
+    "en": "The arrogant will be gathered on the Day of Resurrection like small ants, covered in humiliation from every side."
+   },
    "azRef": "Jami' Tirmidhi 2492 (Hasan)",
-   "bachao": [
-    "Salam mein pehal karein, ghareebon ke saath baithein",
-    "Apni ghalti maan lena seekhein",
-    "Har nemat par 'Alhamdulillah' — sab Allah ka diya hai"
-   ],
-   "sawab": "Jo Allah ke liye aajizi ikhtiyar kare, Allah usay buland kar deta hai.",
+   "bachao": {
+    "ro": [
+     "Salam mein pehal karein, ghareebon ke saath baithein",
+     "Apni ghalti maan lena seekhein",
+     "Har nemat par 'Alhamdulillah' — sab Allah ka diya hai"
+    ],
+    "ur": [
+     "سلام میں پہل کریں، غریبوں کے ساتھ بیٹھیں",
+     "اپنی غلطی مان لینا سیکھیں",
+     "ہر نعمت پر 'الحمدللہ' — سب اللہ کا دیا ہے"
+    ],
+    "en": [
+     "Be first to give salam; sit with the poor",
+     "Learn to admit your mistakes",
+     "Say 'Alhamdulillah' for every blessing — all is from Allah"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo Allah ke liye aajizi ikhtiyar kare, Allah usay buland kar deta hai.",
+    "ur": "جو اللہ کے لیے عاجزی اختیار کرے، اللہ اسے بلند کر دیتا ہے۔",
+    "en": "Whoever humbles himself for Allah, Allah raises him."
+   },
    "sawabRef": "Sahih Muslim 2588"
   },
   {
    "id": "rishta",
    "e": "💔",
    "scene": "chain",
-   "t": "Rishta todna (qata rehmi)",
-   "intro": "Rishtedaron se ta'alluq jorna Allah ka hukm hai.",
+   "t": {
+    "ro": "Rishta todna (qata rehmi)",
+    "ur": "رشتہ توڑنا (قطع رحمی)",
+    "en": "Cutting family ties"
+   },
+   "intro": {
+    "ro": "Rishtedaron se ta'alluq jorna Allah ka hukm hai.",
+    "ur": "رشتہ داروں سے تعلق جوڑنا اللہ کا حکم ہے۔",
+    "en": "Keeping family ties is Allah's command."
+   },
    "ar": "",
-   "tr": "Rishta todne wala jannat mein dakhil nahin hoga.",
+   "tr": {
+    "ro": "Rishta todne wala jannat mein dakhil nahin hoga.",
+    "ur": "رشتہ توڑنے والا جنت میں داخل نہیں ہوگا۔",
+    "en": "The one who severs family ties will not enter Paradise."
+   },
    "arRef": "Sahih Bukhari 5984",
-   "azaab": "Rishte todne walon par Allah ne lanat farmayi, unhein behra aur un ki aankhon ko andha kar diya.",
+   "azaab": {
+    "ro": "Rishte todne walon par Allah ne lanat farmayi, unhein behra aur un ki aankhon ko andha kar diya.",
+    "ur": "رشتے توڑنے والوں پر اللہ نے لعنت فرمائی، انہیں بہرا اور ان کی آنکھوں کو اندھا کر دیا۔",
+    "en": "Allah has cursed those who sever ties, made them deaf and blinded their eyes."
+   },
    "azRef": "Surah Muhammad 47:22-23",
-   "bachao": [
-    "Naraaz rishtedar ko pehle khud salam/phone karein",
-    "Eid aur khushi ghami mein zaroor milein"
-   ],
-   "sawab": "Jo chahe ke us ke rizq mein farakhi ho aur umar lambi ho, woh rishtedaron se sila-rehmi kare.",
+   "bachao": {
+    "ro": [
+     "Naraaz rishtedar ko pehle khud salam/phone karein",
+     "Eid aur khushi ghami mein zaroor milein"
+    ],
+    "ur": [
+     "ناراض رشتہ دار کو پہلے خود سلام/فون کریں",
+     "عید اور خوشی غمی میں ضرور ملیں"
+    ],
+    "en": [
+     "Be the first to call or greet an estranged relative",
+     "Meet at Eid and at times of joy and grief"
+    ]
+   },
+   "sawab": {
+    "ro": "Jo chahe ke us ke rizq mein farakhi ho aur umar lambi ho, woh rishtedaron se sila-rehmi kare.",
+    "ur": "جو چاہے کہ اس کے رزق میں فراخی ہو اور عمر لمبی ہو، وہ رشتہ داروں سے صلہ رحمی کرے۔",
+    "en": "Whoever wishes for his provision to be increased and his life extended, let him keep ties of kinship."
+   },
    "sawabRef": "Sahih Bukhari 5986"
   },
   {
    "id": "dhoka",
    "e": "⚖️",
    "scene": "scale",
-   "t": "Dhoka aur milawat",
-   "intro": "Karobar ya rishton mein dhoka dena momin ki shaan nahin.",
+   "t": {
+    "ro": "Dhoka aur milawat",
+    "ur": "دھوکا اور ملاوٹ",
+    "en": "Cheating and fraud"
+   },
+   "intro": {
+    "ro": "Karobar ya rishton mein dhoka dena momin ki shaan nahin.",
+    "ur": "کاروبار یا رشتوں میں دھوکا دینا مومن کی شان نہیں۔",
+    "en": "Cheating in business or relationships is not the way of a believer."
+   },
    "ar": "وَيْلٌ لِّلْمُطَفِّفِينَ",
-   "tr": "Tabahi hai naap tol mein kami karne walon ke liye.",
+   "tr": {
+    "ro": "Tabahi hai naap tol mein kami karne walon ke liye.",
+    "ur": "تباہی ہے ناپ تول میں کمی کرنے والوں کے لیے۔",
+    "en": "Woe to those who give less in measure and weight."
+   },
    "arRef": "Surah Al-Mutaffifin 83:1",
-   "azaab": "Rasoolullah ﷺ ne farmaya: jo dhoka de woh hum mein se nahin.",
+   "azaab": {
+    "ro": "Rasoolullah ﷺ ne farmaya: jo dhoka de woh hum mein se nahin.",
+    "ur": "رسول اللہ ﷺ نے فرمایا: جو دھوکا دے وہ ہم میں سے نہیں۔",
+    "en": "The Messenger ﷺ said: whoever cheats is not one of us."
+   },
    "azRef": "Sahih Muslim 102",
-   "bachao": [
-    "Cheez ka aib khud bata dein",
-    "Naap tol poora rakhein",
-    "Wada poora karein"
-   ],
-   "sawab": "Khareedne aur bechne wale agar sach bolein aur (aib) saaf bata dein to un ke saude mein barkat di jati hai.",
+   "bachao": {
+    "ro": [
+     "Cheez ka aib khud bata dein",
+     "Naap tol poora rakhein",
+     "Wada poora karein"
+    ],
+    "ur": [
+     "چیز کا عیب خود بتا دیں",
+     "ناپ تول پورا رکھیں",
+     "وعدہ پورا کریں"
+    ],
+    "en": [
+     "Disclose the defect yourself",
+     "Give full measure and weight",
+     "Keep your promises"
+    ]
+   },
+   "sawab": {
+    "ro": "Khareedne aur bechne wale agar sach bolein aur (aib) saaf bata dein to un ke saude mein barkat di jati hai.",
+    "ur": "خریدنے اور بیچنے والے اگر سچ بولیں اور (عیب) صاف بتا دیں تو ان کے سودے میں برکت دی جاتی ہے۔",
+    "en": "If buyer and seller speak the truth and make things clear, their deal is blessed."
+   },
    "sawabRef": "Sahih Bukhari 2079"
   },
   {
    "id": "yateem",
    "e": "🧒",
    "scene": "fire",
-   "t": "Yateem ka maal khana",
-   "intro": "Yateem ka haq maarna Allah ko sakht naapasand hai.",
+   "t": {
+    "ro": "Yateem ka maal khana",
+    "ur": "یتیم کا مال کھانا",
+    "en": "Consuming an orphan's wealth"
+   },
+   "intro": {
+    "ro": "Yateem ka haq maarna Allah ko sakht naapasand hai.",
+    "ur": "یتیم کا حق مارنا اللہ کو سخت ناپسند ہے۔",
+    "en": "Usurping an orphan's right is severely hated by Allah."
+   },
    "ar": "إِنَّ الَّذِينَ يَأْكُلُونَ أَمْوَالَ الْيَتَامَىٰ ظُلْمًا إِنَّمَا يَأْكُلُونَ فِي بُطُونِهِمْ نَارًا",
-   "tr": "Jo log zulm se yateemon ka maal khate hain, woh apne peton mein aag bhar rahe hain.",
+   "tr": {
+    "ro": "Jo log zulm se yateemon ka maal khate hain, woh apne peton mein aag bhar rahe hain.",
+    "ur": "جو لوگ ظلم سے یتیموں کا مال کھاتے ہیں، وہ اپنے پیٹوں میں آگ بھر رہے ہیں۔",
+    "en": "Those who consume the wealth of orphans unjustly are only filling their bellies with fire."
+   },
    "arRef": "Surah An-Nisa 4:10",
-   "azaab": "Woh apne peton mein aag bhar rahe hain aur anqareeb bharakti aag mein dakhil honge.",
+   "azaab": {
+    "ro": "Woh apne peton mein aag bhar rahe hain aur anqareeb bharakti aag mein dakhil honge.",
+    "ur": "وہ اپنے پیٹوں میں آگ بھر رہے ہیں اور عنقریب بھڑکتی آگ میں داخل ہوں گے۔",
+    "en": "They are filling their bellies with fire and will soon burn in a blazing Fire."
+   },
    "azRef": "Surah An-Nisa 4:10",
-   "bachao": [
-    "Wirasat mein sab ka haq poora dein",
-    "Yateem ki madad aur kafalat karein"
-   ],
-   "sawab": "Main aur yateem ki kafalat karne wala jannat mein is tarah honge — aap ﷺ ne do ungliyan mila kar dikhayin.",
+   "bachao": {
+    "ro": [
+     "Wirasat mein sab ka haq poora dein",
+     "Yateem ki madad aur kafalat karein"
+    ],
+    "ur": [
+     "وراثت میں سب کا حق پورا دیں",
+     "یتیم کی مدد اور کفالت کریں"
+    ],
+    "en": [
+     "Give everyone their full share of inheritance",
+     "Help and sponsor orphans"
+    ]
+   },
+   "sawab": {
+    "ro": "Main aur yateem ki kafalat karne wala jannat mein is tarah honge — aap ﷺ ne do ungliyan mila kar dikhayin.",
+    "ur": "میں اور یتیم کی کفالت کرنے والا جنت میں اس طرح ہوں گے — آپ ﷺ نے دو انگلیاں ملا کر دکھائیں۔",
+    "en": "I and the one who looks after an orphan will be in Paradise like this — and he ﷺ joined two fingers."
+   },
    "sawabRef": "Sahih Bukhari 5304"
   }
  ],
@@ -277,131 +735,821 @@
    "id": "tasbeeh",
    "e": "📿",
    "scene": "light",
-   "t": "SubhanAllahi wa bihamdihi — 100 dafa",
+   "t": {
+    "ro": "SubhanAllahi wa bihamdihi — 100 dafa",
+    "ur": "سبحان اللہ وبحمدہ — 100 دفعہ",
+    "en": "SubhanAllahi wa bihamdihi — 100 times"
+   },
    "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-   "sawab": "Jo din mein 100 dafa parhe, us ke gunah maaf kar diye jate hain chahe samandar ki jhaag ke barabar hon.",
+   "sawab": {
+    "ro": "Jo din mein 100 dafa parhe, us ke gunah maaf kar diye jate hain chahe samandar ki jhaag ke barabar hon.",
+    "ur": "جو دن میں 100 دفعہ پڑھے، اس کے گناہ معاف کر دیے جاتے ہیں چاہے سمندر کی جھاگ کے برابر ہوں۔",
+    "en": "Whoever says it 100 times a day, his sins are forgiven even if they are like the foam of the sea."
+   },
    "ref": "Sahih Bukhari 6405",
-   "kaise": [
-    "Subah ya raat — 2 minute lagte hain",
-    "Siraaj ki tasbeeh se ginti karein"
-   ]
+   "kaise": {
+    "ro": [
+     "Subah ya raat — 2 minute lagte hain",
+     "Siraaj ki tasbeeh se ginti karein"
+    ],
+    "ur": [
+     "صبح یا رات — دو منٹ لگتے ہیں",
+     "سراج کی تسبیح سے گنتی کریں"
+    ],
+    "en": [
+     "Morning or night — takes 2 minutes",
+     "Count with Siraaj's tasbeeh"
+    ]
+   }
   },
   {
    "id": "durood",
    "e": "🌹",
    "scene": "light",
-   "t": "Durood Sharif",
+   "t": {
+    "ro": "Durood Sharif",
+    "ur": "درود شریف",
+    "en": "Durood (salawat) on the Prophet ﷺ"
+   },
    "ar": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ",
-   "sawab": "Jo mujh par ek dafa durood bheje, Allah us par 10 rehmatein nazil farmata hai.",
+   "sawab": {
+    "ro": "Jo mujh par ek dafa durood bheje, Allah us par 10 rehmatein nazil farmata hai.",
+    "ur": "جو مجھ پر ایک دفعہ درود بھیجے، اللہ اس پر دس رحمتیں نازل فرماتا ہے۔",
+    "en": "Whoever sends one salawat upon me, Allah sends ten upon him."
+   },
    "ref": "Sahih Muslim 408",
-   "kaise": [
-    "Har namaz ke baad 10 dafa",
-    "Jumu'ah ke din kasrat se"
-   ]
+   "kaise": {
+    "ro": [
+     "Har namaz ke baad 10 dafa",
+     "Jumu'ah ke din kasrat se"
+    ],
+    "ur": [
+     "ہر نماز کے بعد دس دفعہ",
+     "جمعہ کے دن کثرت سے"
+    ],
+    "en": [
+     "10 times after every prayer",
+     "Abundantly on Friday"
+    ]
+   }
   },
   {
    "id": "kursi",
    "e": "🛡️",
    "scene": "garden",
-   "t": "Har farz namaz ke baad Ayat-ul-Kursi",
+   "t": {
+    "ro": "Har farz namaz ke baad Ayat-ul-Kursi",
+    "ur": "ہر فرض نماز کے بعد آیت الکرسی",
+    "en": "Ayat al-Kursi after every obligatory prayer"
+   },
    "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
-   "sawab": "Jo har farz namaz ke baad Ayat-ul-Kursi parhe, us ke aur jannat ke darmiyan sirf maut ki rukawat hai.",
+   "sawab": {
+    "ro": "Jo har farz namaz ke baad Ayat-ul-Kursi parhe, us ke aur jannat ke darmiyan sirf maut ki rukawat hai.",
+    "ur": "جو ہر فرض نماز کے بعد آیت الکرسی پڑھے، اس کے اور جنت کے درمیان صرف موت کی رکاوٹ ہے۔",
+    "en": "Whoever recites Ayat al-Kursi after every obligatory prayer, nothing stands between him and Paradise except death."
+   },
    "ref": "Sunan an-Nasa'i al-Kubra (Sahih — Albani, Sahih al-Jami' 6464)",
-   "kaise": [
-    "Salam pherne ke foran baad",
-    "Sone se pehle bhi — raat bhar hifazat (Bukhari 5010)"
-   ]
+   "kaise": {
+    "ro": [
+     "Salam pherne ke foran baad",
+     "Sone se pehle bhi — raat bhar hifazat (Bukhari 5010)"
+    ],
+    "ur": [
+     "سلام پھیرنے کے فوراً بعد",
+     "سونے سے پہلے بھی — رات بھر حفاظت (بخاری 5010)"
+    ],
+    "en": [
+     "Right after the salam",
+     "Also before sleep — protection all night (Bukhari 5010)"
+    ]
+   }
   },
   {
    "id": "mulk",
    "e": "🌙",
    "scene": "garden",
-   "t": "Raat ko Surah Al-Mulk",
+   "t": {
+    "ro": "Raat ko Surah Al-Mulk",
+    "ur": "رات کو سورۃ الملک",
+    "en": "Surah Al-Mulk at night"
+   },
    "ar": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ",
-   "sawab": "Quran ki ek surat (30 ayaat) ne ek shakhs ki shafa'at ki yahan tak ke woh bakhsh diya gaya — woh Tabarakalladhi (Al-Mulk) hai.",
+   "sawab": {
+    "ro": "Quran ki ek surat (30 ayaat) ne ek shakhs ki shafa'at ki yahan tak ke woh bakhsh diya gaya — woh Tabarakalladhi (Al-Mulk) hai.",
+    "ur": "قرآن کی ایک سورت (30 آیات) نے ایک شخص کی شفاعت کی یہاں تک کہ وہ بخش دیا گیا — وہ تبارک الذی (الملک) ہے۔",
+    "en": "A surah of thirty verses interceded for a man until he was forgiven — it is Tabarakalladhi (Al-Mulk)."
+   },
    "ref": "Jami' Tirmidhi 2891 (Hasan)",
-   "kaise": [
-    "Isha ke baad ya sone se pehle",
-    "Siraaj ke Quran mein Surah 67"
-   ]
+   "kaise": {
+    "ro": [
+     "Isha ke baad ya sone se pehle",
+     "Siraaj ke Quran mein Surah 67"
+    ],
+    "ur": [
+     "عشاء کے بعد یا سونے سے پہلے",
+     "سراج کے قرآن میں سورۃ 67"
+    ],
+    "en": [
+     "After Isha or before sleep",
+     "Surah 67 in Siraaj's Quran"
+    ]
+   }
   },
   {
    "id": "sadqa",
    "e": "🤲",
    "scene": "light",
-   "t": "Sadqa",
+   "t": {
+    "ro": "Sadqa",
+    "ur": "صدقہ",
+    "en": "Charity (sadaqah)"
+   },
    "ar": "",
-   "sawab": "Sadqa gunah ko aise bujha deta hai jaise paani aag ko bujhata hai.",
+   "sawab": {
+    "ro": "Sadqa gunah ko aise bujha deta hai jaise paani aag ko bujhata hai.",
+    "ur": "صدقہ گناہ کو ایسے بجھا دیتا ہے جیسے پانی آگ کو بجھاتا ہے۔",
+    "en": "Charity extinguishes sin as water extinguishes fire."
+   },
    "ref": "Jami' Tirmidhi 614 (Sahih)",
-   "kaise": [
-    "Roz thora sa — 10 rupay bhi",
-    "Muskurana bhi sadqa hai (Tirmidhi 1956)"
-   ]
+   "kaise": {
+    "ro": [
+     "Roz thora sa — 10 rupay bhi",
+     "Muskurana bhi sadqa hai (Tirmidhi 1956)"
+    ],
+    "ur": [
+     "روز تھوڑا سا — دس روپے بھی",
+     "مسکرانا بھی صدقہ ہے (ترمذی 1956)"
+    ],
+    "en": [
+     "A little every day — even 10 rupees",
+     "Even a smile is charity (Tirmidhi 1956)"
+    ]
+   }
   },
   {
    "id": "quran",
    "e": "📖",
    "scene": "light",
-   "t": "Quran ki tilawat",
+   "t": {
+    "ro": "Quran ki tilawat",
+    "ur": "قرآن کی تلاوت",
+    "en": "Reciting the Quran"
+   },
    "ar": "",
-   "sawab": "Jo Quran ka ek harf parhe us ke liye ek neki hai, aur har neki 10 ke barabar hai.",
+   "sawab": {
+    "ro": "Jo Quran ka ek harf parhe us ke liye ek neki hai, aur har neki 10 ke barabar hai.",
+    "ur": "جو قرآن کا ایک حرف پڑھے اس کے لیے ایک نیکی ہے، اور ہر نیکی دس کے برابر ہے۔",
+    "en": "Whoever reads one letter of the Quran gets a good deed, and each good deed is multiplied by ten."
+   },
    "ref": "Jami' Tirmidhi 2910",
-   "kaise": [
-    "Roz kam az kam 1 safha",
-    "Siraaj mein tarjume ke saath"
-   ]
+   "kaise": {
+    "ro": [
+     "Roz kam az kam 1 safha",
+     "Siraaj mein tarjume ke saath"
+    ],
+    "ur": [
+     "روز کم از کم ایک صفحہ",
+     "سراج میں ترجمے کے ساتھ"
+    ],
+    "en": [
+     "At least one page daily",
+     "With translation in Siraaj"
+    ]
+   }
   },
   {
    "id": "istighfar",
    "e": "💧",
    "scene": "garden",
-   "t": "Istighfar",
+   "t": {
+    "ro": "Istighfar",
+    "ur": "استغفار",
+    "en": "Seeking forgiveness (istighfar)"
+   },
    "ar": "أَسْتَغْفِرُ اللَّهَ",
-   "sawab": "Apne Rab se maafi maango, woh bohat bakhshne wala hai — tum par baarish barsayega, maal aur aulaad se madad karega, baagh aur nehrein dega.",
+   "sawab": {
+    "ro": "Apne Rab se maafi maango, woh bohat bakhshne wala hai — tum par baarish barsayega, maal aur aulaad se madad karega, baagh aur nehrein dega.",
+    "ur": "اپنے رب سے معافی مانگو، وہ بہت بخشنے والا ہے — تم پر بارش برسائے گا، مال اور اولاد سے مدد کرے گا، باغ اور نہریں دے گا۔",
+    "en": "Ask your Lord for forgiveness, He is Most Forgiving — He will send rain, increase you in wealth and children, and give you gardens and rivers."
+   },
    "ref": "Surah Nuh 71:10-12",
-   "kaise": [
-    "Roz 100 dafa",
-    "Gunah ke foran baad"
-   ]
+   "kaise": {
+    "ro": [
+     "Roz 100 dafa",
+     "Gunah ke foran baad"
+    ],
+    "ur": [
+     "روز 100 دفعہ",
+     "گناہ کے فوراً بعد"
+    ],
+    "en": [
+     "100 times daily",
+     "Right after a sin"
+    ]
+   }
   },
   {
    "id": "akhlaq",
    "e": "😊",
    "scene": "scale",
-   "t": "Achha akhlaq",
+   "t": {
+    "ro": "Achha akhlaq",
+    "ur": "اچھا اخلاق",
+    "en": "Good character"
+   },
    "ar": "",
-   "sawab": "Qayamat ke din mizaan mein achhe akhlaq se bhari koi cheez nahin hogi.",
+   "sawab": {
+    "ro": "Qayamat ke din mizaan mein achhe akhlaq se bhari koi cheez nahin hogi.",
+    "ur": "قیامت کے دن میزان میں اچھے اخلاق سے بھاری کوئی چیز نہیں ہوگی۔",
+    "en": "Nothing will be heavier on the Scale on the Day of Judgement than good character."
+   },
    "ref": "Jami' Tirmidhi 2002 (Sahih)",
-   "kaise": [
-    "Gussa pi jayein",
-    "Narmi se baat karein"
-   ]
+   "kaise": {
+    "ro": [
+     "Gussa pi jayein",
+     "Narmi se baat karein"
+    ],
+    "ur": [
+     "غصہ پی جائیں",
+     "نرمی سے بات کریں"
+    ],
+    "en": [
+     "Swallow your anger",
+     "Speak gently"
+    ]
+   }
   },
   {
    "id": "fajrasr",
    "e": "🌅",
    "scene": "light",
-   "t": "Fajr aur Asr ki namaz",
+   "t": {
+    "ro": "Fajr aur Asr ki namaz",
+    "ur": "فجر اور عصر کی نماز",
+    "en": "Fajr and Asr prayers"
+   },
    "ar": "",
-   "sawab": "Jo do thandi namazein (Fajr aur Asr) parhe, woh jannat mein dakhil hoga.",
+   "sawab": {
+    "ro": "Jo do thandi namazein (Fajr aur Asr) parhe, woh jannat mein dakhil hoga.",
+    "ur": "جو دو ٹھنڈی نمازیں (فجر اور عصر) پڑھے، وہ جنت میں داخل ہوگا۔",
+    "en": "Whoever prays the two cool prayers (Fajr and Asr) will enter Paradise."
+   },
    "ref": "Sahih Bukhari 574",
-   "kaise": [
-    "Fajr ke liye jaldi soyein",
-    "Asr par kaam rok dein"
-   ]
+   "kaise": {
+    "ro": [
+     "Fajr ke liye jaldi soyein",
+     "Asr par kaam rok dein"
+    ],
+    "ur": [
+     "فجر کے لیے جلدی سوئیں",
+     "عصر پر کام روک دیں"
+    ],
+    "en": [
+     "Sleep early for Fajr",
+     "Pause work at Asr"
+    ]
+   }
   },
   {
    "id": "ilm",
    "e": "🎓",
    "scene": "garden",
-   "t": "Deen ka ilm seekhna",
+   "t": {
+    "ro": "Deen ka ilm seekhna",
+    "ur": "دین کا علم سیکھنا",
+    "en": "Learning the deen"
+   },
    "ar": "",
-   "sawab": "Jo ilm talash karne ke raste par chale, Allah us ke liye jannat ka rasta aasaan kar deta hai.",
+   "sawab": {
+    "ro": "Jo ilm talash karne ke raste par chale, Allah us ke liye jannat ka rasta aasaan kar deta hai.",
+    "ur": "جو علم تلاش کرنے کے راستے پر چلے، اللہ اس کے لیے جنت کا راستہ آسان کر دیتا ہے۔",
+    "en": "Whoever travels a path seeking knowledge, Allah makes easy for him a path to Paradise."
+   },
    "ref": "Sahih Muslim 2699",
-   "kaise": [
-    "Roz Siraaj mein ek sabaq",
-    "Jumu'ah ka bayan sunein"
-   ]
+   "kaise": {
+    "ro": [
+     "Roz Siraaj mein ek sabaq",
+     "Jumu'ah ka bayan sunein"
+    ],
+    "ur": [
+     "روز سراج میں ایک سبق",
+     "جمعہ کا بیان سنیں"
+    ],
+    "en": [
+     "One lesson daily in Siraaj",
+     "Listen to the Friday sermon"
+    ]
+   }
+  }
+ ],
+ "jannat": [
+  {
+   "id": "j_nehar",
+   "e": "🏞️",
+   "scene": "garden",
+   "t": {
+    "ro": "Jannat ki nehrein",
+    "ur": "جنت کی نہریں",
+    "en": "The rivers of Paradise"
+   },
+   "ar": "مَّثَلُ الْجَنَّةِ الَّتِي وُعِدَ الْمُتَّقُونَ ۖ فِيهَا أَنْهَارٌ مِّن مَّاءٍ غَيْرِ آسِنٍ وَأَنْهَارٌ مِّن لَّبَنٍ لَّمْ يَتَغَيَّرْ طَعْمُهُ",
+   "tr": {
+    "ro": "Parhezgaron se jis jannat ka wada hai: us mein aise paani ki nehrein hain jo kabhi kharab nahin hota, aur doodh ki nehrein jis ka maza kabhi nahin badalta…",
+    "ur": "پرہیزگاروں سے جس جنت کا وعدہ ہے: اس میں ایسے پانی کی نہریں ہیں جو کبھی خراب نہیں ہوتا، اور دودھ کی نہریں جس کا ذائقہ کبھی نہیں بدلتا…",
+    "en": "The Paradise promised to the righteous: in it are rivers of water that never spoils, and rivers of milk whose taste never changes…"
+   },
+   "arRef": "Surah Muhammad 47:15",
+   "desc": {
+    "ro": "Usi ayat mein aage: lazzat wali pakeeza sharab ki nehrein (jis mein nasha nahin) aur saaf shehad ki nehrein, har qisam ke phal, aur Rab ki taraf se maghfirat.",
+    "ur": "اسی آیت میں آگے: لذت والی پاکیزہ شراب کی نہریں (جس میں نشہ نہیں) اور صاف شہد کی نہریں، ہر قسم کے پھل، اور رب کی طرف سے مغفرت۔",
+    "en": "The same verse continues: rivers of delicious pure drink (without intoxication), rivers of purified honey, every kind of fruit, and forgiveness from their Lord."
+   },
+   "ref": "Surah Muhammad 47:15",
+   "sabaq": {
+    "ro": "Duniya ki haraam lazzat chhoro — Allah ne asli lazzat jannat mein rakhi hai.",
+    "ur": "دنیا کی حرام لذت چھوڑو — اللہ نے اصلی لذت جنت میں رکھی ہے۔",
+    "en": "Leave the haram pleasures of this world — Allah has kept the real pleasure in Paradise."
+   }
+  },
+  {
+   "id": "j_ankh",
+   "e": "✨",
+   "scene": "light",
+   "t": {
+    "ro": "Jo kisi aankh ne nahin dekha",
+    "ur": "جو کسی آنکھ نے نہیں دیکھا",
+    "en": "What no eye has seen"
+   },
+   "ar": "فَلَا تَعْلَمُ نَفْسٌ مَّا أُخْفِيَ لَهُم مِّن قُرَّةِ أَعْيُنٍ جَزَاءً بِمَا كَانُوا يَعْمَلُونَ",
+   "tr": {
+    "ro": "Koi jaan nahin jaanti ke un ke liye aankhon ki kya thandak chhupa kar rakhi gayi hai — un ke amal ke badle.",
+    "ur": "کوئی جان نہیں جانتی کہ ان کے لیے آنکھوں کی کیا ٹھنڈک چھپا کر رکھی گئی ہے — ان کے اعمال کے بدلے۔",
+    "en": "No soul knows what joy has been hidden for them as a reward for what they used to do."
+   },
+   "arRef": "Surah As-Sajdah 32:17",
+   "desc": {
+    "ro": "Allah farmata hai: Maine apne nek bandon ke liye woh tayyar kiya hai jo na kisi aankh ne dekha, na kisi kaan ne suna, na kisi dil mein us ka khayal aaya.",
+    "ur": "اللہ فرماتا ہے: میں نے اپنے نیک بندوں کے لیے وہ تیار کیا ہے جو نہ کسی آنکھ نے دیکھا، نہ کسی کان نے سنا، نہ کسی دل میں اس کا خیال آیا۔",
+    "en": "Allah says: I have prepared for My righteous servants what no eye has seen, no ear has heard, and no heart has ever imagined."
+   },
+   "ref": "Sahih Bukhari 3244",
+   "sabaq": {
+    "ro": "Aaj aankh ko haraam se bachao — kal us aankh ko woh dikhaya jayega jo kisi ne nahin dekha.",
+    "ur": "آج آنکھ کو حرام سے بچاؤ — کل اس آنکھ کو وہ دکھایا جائے گا جو کسی نے نہیں دیکھا۔",
+    "en": "Protect your eyes from haram today — tomorrow they will be shown what no one has ever seen."
+   }
+  },
+  {
+   "id": "j_mahal",
+   "e": "🏰",
+   "scene": "palace",
+   "t": {
+    "ro": "Do jannatein — Allah se darne walon ke liye",
+    "ur": "دو جنتیں — اللہ سے ڈرنے والوں کے لیے",
+    "en": "Two gardens — for those who fear Allah"
+   },
+   "ar": "وَلِمَنْ خَافَ مَقَامَ رَبِّهِ جَنَّتَانِ",
+   "tr": {
+    "ro": "Aur jo apne Rab ke saamne khare hone se dara, us ke liye do jannatein hain.",
+    "ur": "اور جو اپنے رب کے سامنے کھڑے ہونے سے ڈرا، اس کے لیے دو جنتیں ہیں۔",
+    "en": "And for him who fears standing before his Lord are two gardens."
+   },
+   "arRef": "Surah Ar-Rahman 55:46",
+   "desc": {
+    "ro": "Jannat mein momin ke liye ek khokhle moti ka khaima hoga jis ki chaurai 60 meel hogi, har kone mein us ke ghar wale honge.",
+    "ur": "جنت میں مومن کے لیے ایک کھوکھلے موتی کا خیمہ ہوگا جس کی چوڑائی ساٹھ میل ہوگی، ہر کونے میں اس کے گھر والے ہوں گے۔",
+    "en": "In Paradise the believer will have a tent of a single hollow pearl, sixty miles wide, with his family in every corner."
+   },
+   "ref": "Sahih Bukhari 4879",
+   "sabaq": {
+    "ro": "Jab tanhai mein gunah ka mauqa ho aur aap Allah ke dar se ruk jao — yehi 'khaafa maqama Rabbihi' hai.",
+    "ur": "جب تنہائی میں گناہ کا موقع ہو اور آپ اللہ کے ڈر سے رک جاؤ — یہی 'خاف مقام ربہ' ہے۔",
+    "en": "When you are alone with a chance to sin and you stop out of fear of Allah — that is 'fearing the standing before his Lord'."
+   }
+  },
+  {
+   "id": "j_darakht",
+   "e": "🌳",
+   "scene": "garden",
+   "t": {
+    "ro": "Jannat ka darakht aur lamba saaya",
+    "ur": "جنت کا درخت اور لمبا سایہ",
+    "en": "The tree of Paradise and the extended shade"
+   },
+   "ar": "وَظِلٍّ مَّمْدُودٍ",
+   "tr": {
+    "ro": "Aur lambe phaile hue saaye mein.",
+    "ur": "اور لمبے پھیلے ہوئے سائے میں۔",
+    "en": "And in shade extended."
+   },
+   "arRef": "Surah Al-Waqi'ah 56:30",
+   "desc": {
+    "ro": "Jannat mein ek darakht hai jis ke saaye mein sawar 100 saal tak chale to bhi usay paar na kar sake.",
+    "ur": "جنت میں ایک درخت ہے جس کے سائے میں سوار سو سال تک چلے تو بھی اسے پار نہ کر سکے۔",
+    "en": "In Paradise is a tree in whose shade a rider could travel for a hundred years without crossing it."
+   },
+   "ref": "Sahih Bukhari 3251",
+   "sabaq": {
+    "ro": "Har 'SubhanAllah' jannat mein ek darakht lagata hai — aaj kitne lagaye?",
+    "ur": "ہر 'سبحان اللہ' جنت میں ایک درخت لگاتا ہے — آج کتنے لگائے؟",
+    "en": "Every 'SubhanAllah' plants a tree in Paradise — how many have you planted today?"
+   }
+  },
+  {
+   "id": "j_deedar",
+   "e": "🌕",
+   "scene": "light",
+   "t": {
+    "ro": "Allah ka deedar — sab se bari nemat",
+    "ur": "اللہ کا دیدار — سب سے بڑی نعمت",
+    "en": "Seeing Allah — the greatest blessing"
+   },
+   "ar": "وُجُوهٌ يَوْمَئِذٍ نَّاضِرَةٌ ۝ إِلَىٰ رَبِّهَا نَاظِرَةٌ",
+   "tr": {
+    "ro": "Us din kuch chehre tar-o-taza honge, apne Rab ki taraf dekh rahe honge.",
+    "ur": "اس دن کچھ چہرے تر و تازہ ہوں گے، اپنے رب کی طرف دیکھ رہے ہوں گے۔",
+    "en": "Some faces that Day will be radiant, looking at their Lord."
+   },
+   "arRef": "Surah Al-Qiyamah 75:22-23",
+   "desc": {
+    "ro": "Nabi ﷺ ne chaudhvin ke chaand ki taraf dekh kar farmaya: tum apne Rab ko aise dekhoge jaise is chaand ko dekh rahe ho, dekhne mein koi dhakka-mukki nahin hogi — to Fajr aur Asr ki namaz na chhoro.",
+    "ur": "نبی ﷺ نے چودھویں کے چاند کی طرف دیکھ کر فرمایا: تم اپنے رب کو ایسے دیکھو گے جیسے اس چاند کو دیکھ رہے ہو، دیکھنے میں کوئی دھکم پیل نہیں ہوگی — تو فجر اور عصر کی نماز نہ چھوڑو۔",
+    "en": "Looking at the full moon, the Prophet ﷺ said: you will see your Lord as you see this moon, without crowding — so do not miss the Fajr and Asr prayers."
+   },
+   "ref": "Sahih Bukhari 554",
+   "sabaq": {
+    "ro": "Jo aankh Allah ko dekhne wali hai, usay gandi cheez dikha kar mat bigaro.",
+    "ur": "جو آنکھ اللہ کو دیکھنے والی ہے، اسے گندی چیز دکھا کر مت بگاڑو۔",
+    "en": "Do not spoil the eyes that are meant to see Allah with filthy sights."
+   }
+  },
+  {
+   "id": "j_hamesha",
+   "e": "♾️",
+   "scene": "garden",
+   "t": {
+    "ro": "Na maut, na budhapa, na gham",
+    "ur": "نہ موت، نہ بڑھاپا، نہ غم",
+    "en": "No death, no old age, no sorrow"
+   },
+   "ar": "لَا يَمَسُّهُمْ فِيهَا نَصَبٌ وَمَا هُم مِّنْهَا بِمُخْرَجِينَ",
+   "tr": {
+    "ro": "Wahan unhein koi thakan nahin chhuyegi, aur na woh wahan se nikale jayenge.",
+    "ur": "وہاں انہیں کوئی تھکن نہیں چھوئے گی، اور نہ وہ وہاں سے نکالے جائیں گے۔",
+    "en": "No fatigue will touch them there, nor will they ever be removed from it."
+   },
+   "arRef": "Surah Al-Hijr 15:48",
+   "desc": {
+    "ro": "Ek pukarne wala pukarega: tum hamesha tandurust rahoge kabhi beemar na hoge, hamesha zinda rahoge kabhi maut na aayegi, hamesha jawan rahoge kabhi budhe na hoge, hamesha nemat mein rahoge kabhi mayoos na hoge.",
+    "ur": "ایک پکارنے والا پکارے گا: تم ہمیشہ تندرست رہو گے کبھی بیمار نہ ہو گے، ہمیشہ زندہ رہو گے کبھی موت نہ آئے گی، ہمیشہ جوان رہو گے کبھی بوڑھے نہ ہو گے، ہمیشہ نعمت میں رہو گے کبھی مایوس نہ ہو گے۔",
+    "en": "A caller will call: you will be healthy and never ill, live and never die, stay young and never grow old, live in bliss and never despair."
+   },
+   "ref": "Sahih Muslim 2837",
+   "sabaq": {
+    "ro": "Duniya ki chand minute ki lazzat ke badle hamesha ki jannat — kaun sa sauda behtar hai?",
+    "ur": "دنیا کی چند منٹ کی لذت کے بدلے ہمیشہ کی جنت — کون سا سودا بہتر ہے؟",
+    "en": "A few minutes of worldly pleasure versus eternal Paradise — which deal is better?"
+   }
+  }
+ ],
+ "jahannam": [
+  {
+   "id": "h_aag",
+   "e": "🔥",
+   "scene": "fire",
+   "t": {
+    "ro": "Jahannam ki aag",
+    "ur": "جہنم کی آگ",
+    "en": "The fire of Hell"
+   },
+   "ar": "وَقُودُهَا النَّاسُ وَالْحِجَارَةُ",
+   "tr": {
+    "ro": "Jis ka eendhan insaan aur patthar hain.",
+    "ur": "جس کا ایندھن انسان اور پتھر ہیں۔",
+    "en": "Whose fuel is people and stones."
+   },
+   "arRef": "Surah At-Tahrim 66:6",
+   "desc": {
+    "ro": "Tumhari yeh (duniya ki) aag jahannam ki aag ka sattarwan (70) hissa hai — jahannam ki aag is se 69 darje zyada garam hai.",
+    "ur": "تمہاری یہ (دنیا کی) آگ جہنم کی آگ کا سترواں حصہ ہے — جہنم کی آگ اس سے انہتر درجے زیادہ گرم ہے۔",
+    "en": "Your (worldly) fire is one-seventieth of the fire of Hell — Hell's fire is sixty-nine times hotter."
+   },
+   "ref": "Sahih Bukhari 3265",
+   "sabaq": {
+    "ro": "Agar maachis ki teeli ki aag bhi ungli par bardasht nahin, to woh aag kaise?",
+    "ur": "اگر ماچس کی تیلی کی آگ بھی انگلی پر برداشت نہیں، تو وہ آگ کیسے؟",
+    "en": "If you cannot bear a matchstick's flame on your finger, how about that Fire?"
+   }
+  },
+  {
+   "id": "h_zaqqum",
+   "e": "🌵",
+   "scene": "boil",
+   "t": {
+    "ro": "Zaqqum ka khana aur khaulta paani",
+    "ur": "زقوم کا کھانا اور کھولتا پانی",
+    "en": "The tree of Zaqqum and boiling water"
+   },
+   "ar": "إِنَّ شَجَرَتَ الزَّقُّومِ ۝ طَعَامُ الْأَثِيمِ ۝ كَالْمُهْلِ يَغْلِي فِي الْبُطُونِ ۝ كَغَلْيِ الْحَمِيمِ",
+   "tr": {
+    "ro": "Beshak zaqqum ka darakht gunahgar ka khana hai — pighle hue taanbe ki tarah peton mein khaulega, jaise garam paani khaulta hai.",
+    "ur": "بے شک زقوم کا درخت گنہگار کا کھانا ہے — پگھلے ہوئے تانبے کی طرح پیٹوں میں کھولے گا، جیسے گرم پانی کھولتا ہے۔",
+    "en": "Indeed the tree of Zaqqum is the food of the sinner — like molten metal it will boil in the bellies, like the boiling of scalding water."
+   },
+   "arRef": "Surah Ad-Dukhan 44:43-46",
+   "desc": {
+    "ro": "Aur unhein khaulta paani pilaya jayega jo un ki aanton ko tukde tukde kar dega.",
+    "ur": "اور انہیں کھولتا پانی پلایا جائے گا جو ان کی آنتوں کو ٹکڑے ٹکڑے کر دے گا۔",
+    "en": "And they will be given boiling water to drink that will tear apart their intestines."
+   },
+   "ref": "Surah Muhammad 47:15",
+   "sabaq": {
+    "ro": "Haraam kamai aur haraam khana — yahan meetha, wahan zaqqum.",
+    "ur": "حرام کمائی اور حرام کھانا — یہاں میٹھا، وہاں زقوم۔",
+    "en": "Haram earnings and haram food — sweet here, Zaqqum there."
+   }
+  },
+  {
+   "id": "h_khaal",
+   "e": "🧍",
+   "scene": "fire",
+   "t": {
+    "ro": "Khaal badal di jayegi",
+    "ur": "کھال بدل دی جائے گی",
+    "en": "Skins will be replaced"
+   },
+   "ar": "كُلَّمَا نَضِجَتْ جُلُودُهُم بَدَّلْنَاهُمْ جُلُودًا غَيْرَهَا لِيَذُوقُوا الْعَذَابَ",
+   "tr": {
+    "ro": "Jab bhi un ki khaalein jal jayengi, hum unhein doosri khaalein badal denge taake woh azaab chakhte rahein.",
+    "ur": "جب بھی ان کی کھالیں جل جائیں گی، ہم انہیں دوسری کھالیں بدل دیں گے تاکہ وہ عذاب چکھتے رہیں۔",
+    "en": "Every time their skins are roasted through, We will replace them with other skins so they may taste the punishment."
+   },
+   "arRef": "Surah An-Nisa 4:56",
+   "desc": {
+    "ro": "Dard ke ehsaas wali naseen khaal mein hoti hain — is liye khaal baar baar nayi ki jayegi taake takleef kam na ho.",
+    "ur": "درد کے احساس والی رگیں کھال میں ہوتی ہیں — اس لیے کھال بار بار نئی کی جائے گی تاکہ تکلیف کم نہ ہو۔",
+    "en": "The nerves that feel pain are in the skin — so it will be renewed again and again so the pain never lessens."
+   },
+   "ref": "Surah An-Nisa 4:56",
+   "sabaq": {
+    "ro": "Tauba ka darwaza abhi khula hai — maut se pehle wapas aa jao.",
+    "ur": "توبہ کا دروازہ ابھی کھلا ہے — موت سے پہلے واپس آ جاؤ۔",
+    "en": "The door of repentance is still open — return before death comes."
+   }
+  },
+  {
+   "id": "h_halka",
+   "e": "👞",
+   "scene": "boil",
+   "t": {
+    "ro": "Sab se halka azaab",
+    "ur": "سب سے ہلکا عذاب",
+    "en": "The lightest punishment"
+   },
+   "ar": "",
+   "tr": {
+    "ro": "",
+    "ur": "",
+    "en": ""
+   },
+   "arRef": "",
+   "desc": {
+    "ro": "Qayamat ke din jahannam walon mein sab se halka azaab us ka hoga jis ke pairon ke talwon mein do angare rakhe jayenge, jin se us ka dimagh aise khaulega jaise handi khaulti hai.",
+    "ur": "قیامت کے دن جہنم والوں میں سب سے ہلکا عذاب اس کا ہوگا جس کے پیروں کے تلووں میں دو انگارے رکھے جائیں گے، جن سے اس کا دماغ ایسے کھولے گا جیسے ہانڈی کھولتی ہے۔",
+    "en": "The lightest punishment among the people of Hell will be for one under whose soles two embers are placed, causing his brain to boil like a pot."
+   },
+   "ref": "Sahih Bukhari 6562",
+   "sabaq": {
+    "ro": "Jab sab se halka yeh hai, to bara kaisa hoga? Allah hum sab ko bachaye.",
+    "ur": "جب سب سے ہلکا یہ ہے، تو بڑا کیسا ہوگا؟ اللہ ہم سب کو بچائے۔",
+    "en": "If this is the lightest, what of the severest? May Allah protect us all."
+   }
+  },
+  {
+   "id": "h_gehrai",
+   "e": "🕳️",
+   "scene": "stone",
+   "t": {
+    "ro": "Jahannam ki gehrai",
+    "ur": "جہنم کی گہرائی",
+    "en": "The depth of Hell"
+   },
+   "ar": "",
+   "tr": {
+    "ro": "",
+    "ur": "",
+    "en": ""
+   },
+   "arRef": "",
+   "desc": {
+    "ro": "Sahaba ne ek dhamaake ki aawaz suni. Nabi ﷺ ne farmaya: yeh ek patthar hai jo 70 saal pehle jahannam mein phenka gaya tha, woh abhi us ki tah tak pahuncha hai.",
+    "ur": "صحابہ نے ایک دھماکے کی آواز سنی۔ نبی ﷺ نے فرمایا: یہ ایک پتھر ہے جو ستر سال پہلے جہنم میں پھینکا گیا تھا، وہ ابھی اس کی تہہ تک پہنچا ہے۔",
+    "en": "The Companions heard a crashing sound. The Prophet ﷺ said: this is a stone thrown into Hell seventy years ago; it has only now reached its bottom."
+   },
+   "ref": "Sahih Muslim 2844",
+   "sabaq": {
+    "ro": "Ek gunah aadmi ko gehrai ki taraf dhakelta hai, ek tauba upar uthati hai.",
+    "ur": "ایک گناہ آدمی کو گہرائی کی طرف دھکیلتا ہے، ایک توبہ اوپر اٹھاتی ہے۔",
+    "en": "One sin pushes a person toward the depths; one repentance lifts him up."
+   }
+  }
+ ],
+ "qayamat": [
+  {
+   "id": "q_maut",
+   "e": "⏳",
+   "scene": "dark",
+   "t": {
+    "ro": "Maut — har jaan ko chakhni hai",
+    "ur": "موت — ہر جان کو چکھنی ہے",
+    "en": "Death — every soul shall taste it"
+   },
+   "ar": "كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ وَإِنَّمَا تُوَفَّوْنَ أُجُورَكُمْ يَوْمَ الْقِيَامَةِ",
+   "tr": {
+    "ro": "Har jaan maut ka maza chakhne wali hai, aur tumhein tumhare poore badle qayamat ke din hi diye jayenge.",
+    "ur": "ہر جان موت کا مزہ چکھنے والی ہے، اور تمہیں تمہارے پورے بدلے قیامت کے دن ہی دیے جائیں گے۔",
+    "en": "Every soul shall taste death, and you will be paid your full due only on the Day of Resurrection."
+   },
+   "arRef": "Surah Al-i-'Imran 3:185",
+   "desc": {
+    "ro": "Maut ka waqt kisi ko maloom nahin — ho sakta hai aaj raat ho. Nabi ﷺ ne farmaya: lazzaton ko tod dene wali (maut) ko kasrat se yaad karo.",
+    "ur": "موت کا وقت کسی کو معلوم نہیں — ہو سکتا ہے آج رات ہو۔ نبی ﷺ نے فرمایا: لذتوں کو توڑ دینے والی (موت) کو کثرت سے یاد کرو۔",
+    "en": "No one knows the time of death — it could be tonight. The Prophet ﷺ said: remember often the destroyer of pleasures (death)."
+   },
+   "ref": "Jami' Tirmidhi 2307",
+   "sabaq": {
+    "ro": "Kya main is haal mein maut se milna chahunga?",
+    "ur": "کیا میں اس حال میں موت سے ملنا چاہوں گا؟",
+    "en": "Would I want death to find me in this state?"
+   }
+  },
+  {
+   "id": "q_qabr",
+   "e": "⚰️",
+   "scene": "grave",
+   "t": {
+    "ro": "Qabr ke teen sawal",
+    "ur": "قبر کے تین سوال",
+    "en": "The three questions of the grave"
+   },
+   "ar": "يُثَبِّتُ اللَّهُ الَّذِينَ آمَنُوا بِالْقَوْلِ الثَّابِتِ فِي الْحَيَاةِ الدُّنْيَا وَفِي الْآخِرَةِ",
+   "tr": {
+    "ro": "Allah imaan walon ko pakki baat par duniya ki zindagi aur aakhirat mein saabit qadam rakhta hai.",
+    "ur": "اللہ ایمان والوں کو پکی بات پر دنیا کی زندگی اور آخرت میں ثابت قدم رکھتا ہے۔",
+    "en": "Allah keeps firm those who believe with the firm word, in this worldly life and in the Hereafter."
+   },
+   "arRef": "Surah Ibrahim 14:27",
+   "desc": {
+    "ro": "Do farishte aa kar poochhenge: tera Rab kaun hai? tera deen kya hai? yeh shakhs kaun hain jo tum mein bheje gaye? Momin kahega: mera Rab Allah, mera deen Islam, aur yeh Allah ke Rasool Muhammad ﷺ hain. Phir us ki qabr khol di jayegi aur jannat ki khushboo aayegi.",
+    "ur": "دو فرشتے آ کر پوچھیں گے: تیرا رب کون ہے؟ تیرا دین کیا ہے؟ یہ شخص کون ہیں جو تم میں بھیجے گئے؟ مومن کہے گا: میرا رب اللہ، میرا دین اسلام، اور یہ اللہ کے رسول محمد ﷺ ہیں۔ پھر اس کی قبر کشادہ کر دی جائے گی اور جنت کی خوشبو آئے گی۔",
+    "en": "Two angels will ask: Who is your Lord? What is your religion? Who is this man sent among you? The believer will say: my Lord is Allah, my religion is Islam, and he is Muhammad ﷺ, the Messenger of Allah. Then his grave will be widened and the fragrance of Paradise will come."
+   },
+   "ref": "Sunan Abu Dawud 4753 (Sahih)",
+   "sabaq": {
+    "ro": "Jawab zubaan se nahin, zindagi ke amal se niklega.",
+    "ur": "جواب زبان سے نہیں، زندگی کے اعمال سے نکلے گا۔",
+    "en": "The answer will come not from the tongue, but from a lifetime of deeds."
+   }
+  },
+  {
+   "id": "q_soor",
+   "e": "📯",
+   "scene": "pain",
+   "t": {
+    "ro": "Soor phoonka jayega",
+    "ur": "صور پھونکا جائے گا",
+    "en": "The Trumpet will be blown"
+   },
+   "ar": "وَنُفِخَ فِي الصُّورِ فَصَعِقَ مَن فِي السَّمَاوَاتِ وَمَن فِي الْأَرْضِ إِلَّا مَن شَاءَ اللَّهُ",
+   "tr": {
+    "ro": "Aur soor phoonka jayega to aasmanon aur zameen mein jo bhi hain sab behosh ho kar gir jayenge, siwaye un ke jinhein Allah chahe.",
+    "ur": "اور صور پھونکا جائے گا تو آسمانوں اور زمین میں جو بھی ہیں سب بے ہوش ہو کر گر جائیں گے، سوائے ان کے جنہیں اللہ چاہے۔",
+    "en": "And the Trumpet will be blown, and all in the heavens and earth will fall dead, except whom Allah wills."
+   },
+   "arRef": "Surah Az-Zumar 39:68",
+   "desc": {
+    "ro": "Phir doosri dafa phoonka jayega to sab khare ho kar dekhne lagenge. Pahar rooi ki tarah urenge aur log bikhre parwanon ki tarah honge.",
+    "ur": "پھر دوسری دفعہ پھونکا جائے گا تو سب کھڑے ہو کر دیکھنے لگیں گے۔ پہاڑ روئی کی طرح اڑیں گے اور لوگ بکھرے پروانوں کی طرح ہوں گے۔",
+    "en": "Then it will be blown again and all will stand up, looking on. Mountains will be like carded wool and people like scattered moths."
+   },
+   "ref": "Surah Az-Zumar 39:68; Surah Al-Qari'ah 101:4-5",
+   "sabaq": {
+    "ro": "Us din na koi dost kaam aayega na phone — sirf amal.",
+    "ur": "اس دن نہ کوئی دوست کام آئے گا نہ فون — صرف اعمال۔",
+    "en": "That Day neither friends nor phones will help — only deeds."
+   }
+  },
+  {
+   "id": "q_hashr",
+   "e": "☀️",
+   "scene": "sun",
+   "t": {
+    "ro": "Hashr ka maidan",
+    "ur": "حشر کا میدان",
+    "en": "The plain of gathering"
+   },
+   "ar": "يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ ۚ إِنَّ زَلْزَلَةَ السَّاعَةِ شَيْءٌ عَظِيمٌ",
+   "tr": {
+    "ro": "Ae logo! Apne Rab se daro, beshak qayamat ka zalzala bahut bari cheez hai.",
+    "ur": "اے لوگو! اپنے رب سے ڈرو، بے شک قیامت کا زلزلہ بہت بڑی چیز ہے۔",
+    "en": "O people, fear your Lord. Indeed the quake of the Hour is a tremendous thing."
+   },
+   "arRef": "Surah Al-Hajj 22:1",
+   "desc": {
+    "ro": "Qayamat ke din suraj logon ke itna qareeb kar diya jayega ke ek meel ke faasle par hoga. Log apne amal ke hisaab se paseene mein honge — kisi ke takhnon tak, kisi ke ghutnon tak, kisi ke kamar tak, aur kisi ko paseene ki lagaam lagi hogi.",
+    "ur": "قیامت کے دن سورج لوگوں کے اتنا قریب کر دیا جائے گا کہ ایک میل کے فاصلے پر ہوگا۔ لوگ اپنے اعمال کے حساب سے پسینے میں ہوں گے — کسی کے ٹخنوں تک، کسی کے گھٹنوں تک، کسی کی کمر تک، اور کسی کو پسینے کی لگام لگی ہوگی۔",
+    "en": "On the Day of Resurrection the sun will be brought a mile away. People will be in sweat according to their deeds — some to their ankles, some to their knees, some to their waists, and some bridled by it."
+   },
+   "ref": "Sahih Muslim 2864",
+   "sabaq": {
+    "ro": "Us garmi mein Arsh ka saaya — jawani mein gunah se rukne wale ko milega (Bukhari 660).",
+    "ur": "اس گرمی میں عرش کا سایہ — جوانی میں گناہ سے رکنے والے کو ملے گا (بخاری 660)۔",
+    "en": "In that heat, the shade of the Throne — for the youth who held back from sin (Bukhari 660)."
+   }
+  },
+  {
+   "id": "q_mizaan",
+   "e": "⚖️",
+   "scene": "scale",
+   "t": {
+    "ro": "Mizaan — zarra zarra tola jayega",
+    "ur": "میزان — ذرہ ذرہ تولا جائے گا",
+    "en": "The Scale — every atom will be weighed"
+   },
+   "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ۝ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ",
+   "tr": {
+    "ro": "To jis ne zarra barabar neki ki hogi woh usay dekh lega, aur jis ne zarra barabar burai ki hogi woh usay dekh lega.",
+    "ur": "تو جس نے ذرہ برابر نیکی کی ہوگی وہ اسے دیکھ لے گا، اور جس نے ذرہ برابر برائی کی ہوگی وہ اسے دیکھ لے گا۔",
+    "en": "Whoever does an atom's weight of good will see it, and whoever does an atom's weight of evil will see it."
+   },
+   "arRef": "Surah Az-Zalzalah 99:7-8",
+   "desc": {
+    "ro": "Jis ka palra bhaari hoga woh pasandeeda zindagi mein hoga, aur jis ka palra halka hoga us ka thikana 'Haawiya' (dehakti aag) hai.",
+    "ur": "جس کا پلڑا بھاری ہوگا وہ پسندیدہ زندگی میں ہوگا، اور جس کا پلڑا ہلکا ہوگا اس کا ٹھکانا 'ہاویہ' (دہکتی آگ) ہے۔",
+    "en": "Whose scale is heavy will be in a pleasing life, and whose scale is light, his home will be Haawiyah (a blazing fire)."
+   },
+   "ref": "Surah Al-Qari'ah 101:6-11",
+   "sabaq": {
+    "ro": "Har chhota gunah bhi likha ja raha hai — aur har chhoti neki bhi.",
+    "ur": "ہر چھوٹا گناہ بھی لکھا جا رہا ہے — اور ہر چھوٹی نیکی بھی۔",
+    "en": "Every small sin is being recorded — and so is every small good deed."
+   }
+  },
+  {
+   "id": "q_siraat",
+   "e": "🌉",
+   "scene": "bridge",
+   "t": {
+    "ro": "Pul-Siraat",
+    "ur": "پل صراط",
+    "en": "The Bridge (As-Sirat)"
+   },
+   "ar": "وَإِن مِّنكُمْ إِلَّا وَارِدُهَا",
+   "tr": {
+    "ro": "Aur tum mein se koi nahin magar us (jahannam) par se guzarne wala hai.",
+    "ur": "اور تم میں سے کوئی نہیں مگر اس (جہنم) پر سے گزرنے والا ہے۔",
+    "en": "And there is none of you but will pass over it (Hell)."
+   },
+   "arRef": "Surah Maryam 19:71",
+   "desc": {
+    "ro": "Jahannam ke upar pul rakha jayega. Momin apne amal ke mutabiq guzrenge — koi palak jhapakne mein, koi bijli ki tarah, koi hawa ki tarah, koi tez ghode ki tarah; koi sahi salamat nikal jayega aur koi kaat kar jahannam mein gira diya jayega.",
+    "ur": "جہنم کے اوپر پل رکھا جائے گا۔ مومن اپنے اعمال کے مطابق گزریں گے — کوئی پلک جھپکنے میں، کوئی بجلی کی طرح، کوئی ہوا کی طرح، کوئی تیز گھوڑے کی طرح؛ کوئی صحیح سلامت نکل جائے گا اور کوئی کاٹ کر جہنم میں گرا دیا جائے گا۔",
+    "en": "A bridge will be laid over Hell. Believers will cross according to their deeds — some in the blink of an eye, some like lightning, like wind, like swift horses; some will pass safely and some will be cut down into Hell."
+   },
+   "ref": "Sahih Bukhari 7439, Sahih Muslim 183",
+   "sabaq": {
+    "ro": "Pul par raftaar aaj ke amal se banti hai — namaz, haya, sach.",
+    "ur": "پل پر رفتار آج کے اعمال سے بنتی ہے — نماز، حیا، سچ۔",
+    "en": "Your speed on the Bridge is built by today's deeds — prayer, modesty, truth."
+   }
+  },
+  {
+   "id": "q_kausar",
+   "e": "🥛",
+   "scene": "garden",
+   "t": {
+    "ro": "Haudh-e-Kausar",
+    "ur": "حوضِ کوثر",
+    "en": "The Pool of Al-Kawthar"
+   },
+   "ar": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+   "tr": {
+    "ro": "Beshak humne aap ko Kausar ata kiya.",
+    "ur": "بے شک ہم نے آپ کو کوثر عطا کیا۔",
+    "en": "Indeed, We have granted you Al-Kawthar."
+   },
+   "arRef": "Surah Al-Kawthar 108:1",
+   "desc": {
+    "ro": "Mera haudh ek mahine ki musafat ka hai, us ka paani doodh se zyada safed, khushboo mushk se behtar, aur pyaale aasman ke taaron jitne — jo us se ek dafa piyega kabhi pyasa na hoga.",
+    "ur": "میرا حوض ایک مہینے کی مسافت کا ہے، اس کا پانی دودھ سے زیادہ سفید، خوشبو مشک سے بہتر، اور پیالے آسمان کے تاروں جتنے — جو اس سے ایک دفعہ پیے گا کبھی پیاسا نہ ہوگا۔",
+    "en": "My Pool is a month's journey across; its water is whiter than milk, its scent better than musk, its cups as many as the stars — whoever drinks from it once will never thirst again."
+   },
+   "ref": "Sahih Bukhari 6579",
+   "sabaq": {
+    "ro": "Sunnat par chalne wale ko Nabi ﷺ apne haath se pilayenge, in sha Allah.",
+    "ur": "سنت پر چلنے والے کو نبی ﷺ اپنے ہاتھ سے پلائیں گے، ان شاء اللہ۔",
+    "en": "Those who follow the Sunnah will be given drink by the Prophet ﷺ, in sha Allah."
+   }
   }
  ]
 }

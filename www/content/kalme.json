@@ -1,0 +1,82 @@
+{
+ "kalme": [
+  {
+   "n": {
+    "ro": "Pehla Kalma — Tayyab",
+    "ur": "پہلا کلمہ — طیب",
+    "en": "First Kalima — Tayyib"
+   },
+   "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ",
+   "t": {
+    "ro": "Allah ke siwa koi ma'bood nahin, Muhammad ﷺ Allah ke Rasool hain.",
+    "ur": "اللہ کے سوا کوئی معبود نہیں، محمد ﷺ اللہ کے رسول ہیں۔",
+    "en": "There is no god but Allah, Muhammad ﷺ is the Messenger of Allah."
+   }
+  },
+  {
+   "n": {
+    "ro": "Doosra Kalma — Shahadat",
+    "ur": "دوسرا کلمہ — شہادت",
+    "en": "Second Kalima — Shahadah"
+   },
+   "ar": "أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+   "t": {
+    "ro": "Main gawahi deta hoon ke Allah ke siwa koi ma'bood nahin, woh akela hai, us ka koi shareek nahin, aur main gawahi deta hoon ke Muhammad ﷺ us ke bande aur Rasool hain.",
+    "ur": "میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور میں گواہی دیتا ہوں کہ محمد ﷺ اس کے بندے اور رسول ہیں۔",
+    "en": "I bear witness that there is no god but Allah, alone without partner, and I bear witness that Muhammad ﷺ is His servant and Messenger."
+   }
+  },
+  {
+   "n": {
+    "ro": "Teesra Kalma — Tamjeed",
+    "ur": "تیسرا کلمہ — تمجید",
+    "en": "Third Kalima — Tamjeed"
+   },
+   "ar": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ",
+   "t": {
+    "ro": "Allah paak hai, sab tareef Allah ke liye hai, Allah ke siwa koi ma'bood nahin, Allah sab se bara hai, aur gunah se bachne ki taqat aur neki karne ki quwwat sirf Allah buland-o-azeem ki taraf se hai.",
+    "ur": "اللہ پاک ہے، سب تعریف اللہ کے لیے ہے، اللہ کے سوا کوئی معبود نہیں، اللہ سب سے بڑا ہے، اور گناہ سے بچنے کی طاقت اور نیکی کرنے کی قوت صرف اللہ بلند و عظیم کی طرف سے ہے۔",
+    "en": "Glory be to Allah, all praise is for Allah, there is no god but Allah, Allah is the Greatest, and there is no power nor strength except with Allah, the Most High, the Most Great."
+   }
+  },
+  {
+   "n": {
+    "ro": "Chautha Kalma — Tauheed",
+    "ur": "چوتھا کلمہ — توحید",
+    "en": "Fourth Kalima — Tawheed"
+   },
+   "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ حَيٌّ لَّا يَمُوْتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ",
+   "t": {
+    "ro": "Allah ke siwa koi ma'bood nahin, woh akela hai, us ka koi shareek nahin. Usi ki baadshahi hai aur usi ke liye tareef hai. Wohi zinda karta aur maarta hai, aur woh hamesha zinda hai, use kabhi maut nahin aayegi. Woh jalaal aur izzat wala hai, us ke haath mein bhalai hai aur woh har cheez par qadir hai.",
+    "ur": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اسی کی بادشاہی ہے اور اسی کے لیے تعریف ہے۔ وہی زندہ کرتا اور مارتا ہے، اور وہ ہمیشہ زندہ ہے، اسے کبھی موت نہیں آئے گی۔ وہ جلال اور عزت والا ہے، اس کے ہاتھ میں بھلائی ہے اور وہ ہر چیز پر قادر ہے۔",
+    "en": "There is no god but Allah, alone without partner. His is the dominion and His is the praise. He gives life and causes death, and He is Ever-Living and will never die. Possessor of majesty and honour, in His hand is all good, and He has power over all things."
+   }
+  },
+  {
+   "n": {
+    "ro": "Paanchwan Kalma — Istighfar",
+    "ur": "پانچواں کلمہ — استغفار",
+    "en": "Fifth Kalima — Istighfar"
+   },
+   "ar": "أَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهٗ عَمَدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَّأَتُوْبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِيْ أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِيْ لَا أَعْلَمُ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوْبِ وَسَتَّارُ الْعُيُوْبِ وَغَفَّارُ الذُّنُوْبِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ",
+   "t": {
+    "ro": "Main Allah se maafi maangta hoon jo mera Rab hai, har us gunah se jo maine jaan boojh kar ya bhool kar, chhup kar ya khule aam kiya, aur us ki taraf tauba karta hoon us gunah se jo mujhe maloom hai aur jo maloom nahin. Beshak Tu ghaib ka jaanne wala, aibon ko chhupane wala aur gunahon ko bakhshne wala hai.",
+    "ur": "میں اللہ سے معافی مانگتا ہوں جو میرا رب ہے، ہر اس گناہ سے جو میں نے جان بوجھ کر یا بھول کر، چھپ کر یا کھلے عام کیا، اور اس کی طرف توبہ کرتا ہوں اس گناہ سے جو مجھے معلوم ہے اور جو معلوم نہیں۔ بے شک تو غیب کا جاننے والا، عیبوں کو چھپانے والا اور گناہوں کو بخشنے والا ہے۔",
+    "en": "I seek forgiveness from Allah, my Lord, for every sin I committed knowingly or unknowingly, secretly or openly, and I turn to Him in repentance from the sin I know and the sin I do not know. Indeed You are the Knower of the unseen, the Concealer of faults and the Forgiver of sins."
+   }
+  },
+  {
+   "n": {
+    "ro": "Chhata Kalma — Radd-e-Kufr",
+    "ur": "چھٹا کلمہ — ردِ کفر",
+    "en": "Sixth Kalima — Rejecting disbelief"
+   },
+   "ar": "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَّأَنَا أَعْلَمُ بِهٖ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهٖ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيْبَةِ وَالْبِدْعَةِ وَالنَّمِيْمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِيْ كُلِّهَا وَأَسْلَمْتُ وَأَقُوْلُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ",
+   "t": {
+    "ro": "Ae Allah! Main Teri panah maangta hoon is baat se ke jaan boojh kar kisi ko Tera shareek banaun, aur maafi maangta hoon us se jo mujhe maloom nahin. Main ne us se tauba ki aur bezaar hua kufr, shirk, jhoot, gheebat, bid'at, chughli, behayai, bohtaan aur har gunah se. Main Islam laya aur kehta hoon: Allah ke siwa koi ma'bood nahin, Muhammad ﷺ Allah ke Rasool hain.",
+    "ur": "اے اللہ! میں تیری پناہ مانگتا ہوں اس بات سے کہ جان بوجھ کر کسی کو تیرا شریک بناؤں، اور معافی مانگتا ہوں اس سے جو مجھے معلوم نہیں۔ میں نے اس سے توبہ کی اور بیزار ہوا کفر، شرک، جھوٹ، غیبت، بدعت، چغلی، بے حیائی، بہتان اور ہر گناہ سے۔ میں اسلام لایا اور کہتا ہوں: اللہ کے سوا کوئی معبود نہیں، محمد ﷺ اللہ کے رسول ہیں۔",
+    "en": "O Allah, I seek refuge in You from knowingly associating anything with You, and I seek Your forgiveness for what I do not know. I repent from it and disown disbelief, shirk, lying, backbiting, innovation, tale-bearing, indecency, slander and all sins. I submit and I say: there is no god but Allah, Muhammad ﷺ is the Messenger of Allah."
+   }
+  }
+ ]
+}

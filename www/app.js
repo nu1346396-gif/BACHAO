@@ -379,7 +379,7 @@ async function setMusic(m, playNow=true){
   S.music = m; save(); renderMusic();
   BG.pause();
   if(m==='off') return;
-  if(m==='rain'){ BG.loop=true; BG.src='audio/rain.mp3'; BG.volume=S.vol/100; if(playNow) BG.play().catch(()=>{}); return; }
+  if(['rain','hawa','samandar'].includes(m)){ BG.loop=true; BG.src='audio/'+m+'.mp3'; BG.volume=S.vol/100; if(playNow) BG.play().catch(()=>{}); return; }
   if(m==='naat'){
     if(!S.files.length && S.naatName){ S.files=[{id:'naat',name:S.naatName}]; save(); }
     if(!S.files.length){ toast('Pehle phone se apni naat / file add karein 📂'); S.music='off'; save(); renderMusic(); return; }
@@ -393,7 +393,7 @@ function renderMusic(){
   $$('#fileList [data-play]').forEach(b=>b.onclick=()=>{ S.music='naat'; save(); playFileAt(+b.dataset.play); });
   $$('#fileList [data-del]').forEach(b=>b.onclick=async()=>{ const f=S.files.splice(+b.dataset.del,1)[0]; save(); try{ const db=await idb.open(); db.transaction('files','readwrite').objectStore('files').delete(f.id); }catch(e){} if(!S.files.length && S.music==='naat') setMusic('off'); renderMusic(); });
   $('#musicVol').value = S.vol;
-  $('#musicBtn').textContent = S.music==='off' ? '🎵' : (S.music==='rain' ? '🌧️' : '🕌');
+  $('#musicBtn').textContent = S.music==='off' ? '🎵' : ({rain:'🌧️',hawa:'🍃',samandar:'🌊'}[S.music] || '🕌');
 }
 function openMusic(){ renderMusic(); $('#musicSheet').classList.remove('hidden'); }
 function ensureMusicOnStory(){ if(S.music!=='off' && BG.paused) setMusic(S.music); }

@@ -54,17 +54,18 @@ async function fetchRemote(){
 
 /* ------------------------------------------------------------------ auto update */
 async function loadVersion(){ try{ APP_VER = await (await fetch('version.json?t='+Date.now())).json(); }catch(e){} $('#verText').textContent = `Siraaj v${APP_VER.name}`; }
-async function checkUpdate(){
-  if(!NATIVE && !APP_VER.code) return;
+async function checkUpdate(manual){
+  if(!NATIVE && !APP_VER.code){ if(manual) toast(T('Update sirf Android app mein')); return; }
   let latest = null;
   try{ const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`); if(r.ok){ const j=await r.json(); const m=(j.tag_name||'').match(/(\d+)$/);
       latest = {code: m?+m[1]:0, name:(j.tag_name||'').replace(/^v/,''), url:(j.assets||[]).find(a=>/\.apk$/.test(a.name))?.browser_download_url || `https://github.com/${REPO}/releases/latest`}; } }catch(e){}
   if(REMOTE && REMOTE.latest && (!latest || REMOTE.latest.code > latest.code)) latest = {...REMOTE.latest, notes:tri(REMOTE.latest.notes)};
-  if(!latest || !APP_VER.code || latest.code <= APP_VER.code) return;
+  if(!latest || !APP_VER.code || latest.code <= APP_VER.code){ if(manual) toast(latest ? '✅ '+T('Aap ke paas sab se naya version hai')+' (v'+APP_VER.name+')' : T('Internet check karein')); return; }
   const b = $('#updBanner');
   b.innerHTML = `<span id="updTxt">🎉 ${esc(T('Naya update aa gaya hai'))} (v${esc(latest.name)})${latest.notes?' — <span class="no-tr">'+esc(latest.notes)+'</span>':''}</span><button class="btn" id="updGo">${esc(T('Update karein'))}</button>`;
   b.classList.remove('hidden');
   $('#updGo').onclick = () => startUpdate(latest.url);
+  window.LATEST_UPD = latest; if(window.showUpdSheet) window.showUpdSheet(latest, manual);
   if(NATIVE && LN && localStorage.getItem('siraaj_upd_notified') !== String(latest.code)){
     localStorage.setItem('siraaj_upd_notified', String(latest.code));
     try{ await LN.schedule({notifications:[{id:777, title:'🪔 Siraaj — '+T('Naya update aa gaya hai'), body:T('Behtar features ke liye naya version download karein'), schedule:{at:new Date(Date.now()+2000)}}]}); }catch(e){}
@@ -74,17 +75,18 @@ async function checkUpdate(){
 /* App ke andar se update: download + install (Android) */
 let updListen = null;
 async function startUpdate(url){
-  const btn = $('#updGo'), txt = $('#updTxt');
+  const btn = $('#updGo') || document.createElement('button'), txt = $('#updTxt') || document.createElement('span');
   if(!(NATIVE && Alarm && Alarm.updateApp)){ window.open(url, '_blank'); return; }
   try{
     if(!updListen && Alarm.addListener) updListen = await Alarm.addListener('updateProgress', d => {
+      window.updSheetProgress && window.updSheetProgress(d);
       if(d.state==='download'){ txt.textContent = '⬇️ '+T('Download ho raha hai…')+(d.percent>=0?' '+d.percent+'%':''); btn.disabled = true; }
       else if(d.state==='install'){ txt.textContent = '📦 '+T('Install ho raha hai…'); }
       else if(d.state==='confirm'){ txt.textContent = '✅ '+T('"Update" / "Install" dabayein'); btn.disabled = false; btn.textContent = T('Dobara'); }
       else if(String(d.state).startsWith('error')){ txt.textContent = '⚠️ '+T('Download nahin hua — internet check karein'); btn.disabled = false; btn.textContent = T('Browser se'); btn.onclick = () => Alarm.openUrl({url}); }
     });
     const r = await Alarm.updateApp({url});
-    if(r && r.needPermission){ txt.textContent = '🔓 '+T('"Allow from this source" ON karein, phir wapas aa kar dobara "Update karein" dabayein'); }
+    if(r && r.needPermission){ window.updSheetProgress && window.updSheetProgress({state:'perm'}); txt.textContent = '🔓 '+T('"Allow from this source" ON karein, phir wapas aa kar dobara "Update karein" dabayein'); }
   }catch(e){ Alarm.openUrl ? Alarm.openUrl({url}) : window.open(url,'_blank'); }
 }
 
@@ -121,7 +123,7 @@ function renderLogin(){
   $('#adGo').onclick = async () => {
     const tries = +(sessionStorage.getItem('adTries')||0); if(tries>=5) return $('#adMsg').textContent='Bohat koshishein — app band kar ke dobara kholein.';
     const h = await sha256('siraaj-admin-v1:'+$('#adPw').value);
-    if(h===ADMIN_HASH){ adminOK=true; draft = JSON.parse(JSON.stringify(REMOTE || {version:1})); renderAdmin(); }
+    if(h===ADMIN_HASH || (REMOTE && REMOTE.adminHash && h===REMOTE.adminHash) || h===localStorage.getItem('siraaj_admin_hash')){ adminOK=true; draft = JSON.parse(JSON.stringify(REMOTE || {version:1})); renderAdmin(); }
     else { sessionStorage.setItem('adTries', tries+1); $('#adMsg').textContent='❌ Ghalat password'; vib([60,40,60]); }
   };
 }
@@ -129,7 +131,7 @@ const L3 = (obj, key, label, rows=2) => `<label class="lbl">${label}</label>` + 
 function renderAdmin(){
   draft.announcement = draft.announcement || {id:'', active:false};
   draft.daily = draft.daily || {}; draft.notifications = draft.notifications || []; draft.articles = draft.articles || []; draft.latest = draft.latest || {};
-  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['azaab','🔥 Gunah/Azaab'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 GitHub']];
+  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['popup','💬 App khulte hi paigham'],['azaab','🎬 Gunah/Jannat/Aakhirat'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 Password/Token']];
   let body='';
   if(adTab==='ann') body = `<label class="switch"><input type="checkbox" id="adAnnOn" ${draft.announcement.active?'checked':''}><span class="sl"></span><span>Elaan sab ko dikhayein</span></label>${L3(draft.announcement,'announcement','Elaan ka text',2)}<label class="lbl">Link (ikhtiyari)</label><input class="adin1" id="adAnnLink" value="${esc(draft.announcement.link||'')}" placeholder="https://...">`;
   if(adTab==='daily') body = `${L3(draft.daily,'daily','Home par "Aaj ka paigham" (khaali chhorein to app ka apna)',3)}<label class="lbl">Arabic (ikhtiyari)</label><textarea class="adin1 arabic-in" id="adDailyAr" rows="2">${esc(draft.daily.ar||'')}</textarea><label class="lbl">Hawala</label><input class="adin1" id="adDailyRef" value="${esc(draft.daily.ref||'')}">`;
@@ -139,10 +141,18 @@ function renderAdmin(){
     + `<label class="switch"><input type="checkbox" id="adPushGo"><span class="sl"></span><span>Publish par yeh paigham sab ko bhejein (24 ghante tak)</span></label>${P.id?`<p class="muted tiny">Pichhla bheja gaya: ${esc(P.id)}</p>`:''}`; }
   if(adTab==='art') body = `<p class="muted small">Naye mazameen / waqiat / duaen — sab phones ke "Ilm" mein 🆕 Naya content mein aa jayenge.</p>` + draft.articles.map((a,i)=>`<div class="card adcard"><b>${esc(tri(a.title)||'Naya mazmoon')}</b> <button class="chip" data-editart="${i}">✏️</button><button class="chip" data-delart="${i}">🗑️</button></div>`).join('') + `<button class="chip" id="adAddArt">+ Naya mazmoon</button><div id="adArtEdit"></div>`;
   if(adTab==='azaab') body = adAzaabHtml();
+  if(adTab==='popup'){ const P = draft.popup = draft.popup || {}; body = `<p class="muted small">Jo aap yahan likhenge woh <b>app kholte hi</b> sab users ko khoobsurat animation ke saath dikhega.</p>
+    <label class="switch"><input type="checkbox" id="adPopOn" ${P.active?'checked':''}><span class="sl"></span><span>Paigham ON</span></label>
+    <label class="lbl">Emoji</label><input class="adin1" id="adPopE" value="${esc(P.e||'🌙')}">
+    ${L3(P.title||{},'poptitle','Heading',1)}${L3(P.text||{},'poptext','Paigham',4)}${L3(P.btn||{},'popbtn','Button ka text (ikhtiyari)',1)}
+    <label class="lbl">Button ka link (ikhtiyari — website, YouTube, WhatsApp)</label><input class="adin1" id="adPopLink" value="${esc(P.link||'')}" placeholder="https://...">
+    <label class="lbl">Kab dikhe?</label><select class="adin1" id="adPopEvery"><option value="open" ${P.every!=='once'?'selected':''}>Har dafa app khulne par</option><option value="once" ${P.every==='once'?'selected':''}>Har user ko sirf ek dafa</option></select>
+    <label class="lbl">Animation</label><select class="adin1" id="adPopAnim">${[['stars','✨ Sitare'],['confetti','🎉 Confetti'],['lanterns','🏮 Qandeel'],['hearts','💚 Dil']].map(([v,l])=>`<option value="${v}" ${P.anim===v?'selected':''}>${l}</option>`).join('')}</select>
+    <button class="chip" id="adPopTest" style="margin-top:10px">👁️ Abhi dekhein</button>`; }
   if(adTab==='shield'){ const W=(draft.shield&&draft.shield.words)||[]; body = `<p class="muted small">Yeh alfaaz / websites <b>sab users</b> ke phones mein Bachao Shield se block honge — har app, har jagah. Jitne chahein (hazaron bhi). Har lafz nayi line mein. Website ke liye dot ke saath (example.com).</p><p class="tiny"><b id="adShCount">${W.length}</b> alfaaz</p><textarea id="adShWords" rows="14" class="adin1">${esc(W.join('\n'))}</textarea>`; }
   if(adTab==='upd') body = `<p class="muted small">Naya APK GitHub par release hote hi app khud update ka banner aur notification dikhati hai. Yahan sirf ikhtiyari paigham likhein.</p>${L3(draft.latest.notes||{},'latestnotes','Update ka paigham')}`;
   if(adTab==='raw') body = `<p class="muted small">Advanced: poori config JSON.</p><textarea id="adRaw" rows="18" class="adin1 mono">${esc(JSON.stringify(draft,null,1))}</textarea><button class="chip" id="adRawApply">Apply JSON</button>`;
-  if(adTab==='key') body = `<p class="muted small">Publish karne ke liye GitHub token chahiye (sirf aap ke phone mein rahega). github.com → Settings → Developer settings → Fine-grained token → Repository: BACHAO → Permission: <b>Contents: Read and write</b>.</p><input class="adin1" id="adTok" type="password" value="${esc(localStorage.getItem('siraaj_gh_token')||'')}" placeholder="github_pat_..."><button class="chip" id="adTokSave">Save token</button>`;
+  if(adTab==='key') body = `<h3>🔐 Admin password badlein</h3><p class="muted small">Apna aasan password rakhein (kam az kam 4 huroof). Publish ke baad sab phones mein yahi password chalega.</p><input class="adin1" id="adNewPw" type="text" placeholder="Naya password" autocomplete="off"><button class="chip" id="adPwSave">💾 Password set karein</button><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3>🔑 GitHub token</h3><p class="muted small">Publish karne ke liye GitHub token chahiye (sirf aap ke phone mein rahega). github.com → Settings → Developer settings → Fine-grained token → Repository: BACHAO → Permission: <b>Contents: Read and write</b>.</p><input class="adin1" id="adTok" type="password" value="${esc(localStorage.getItem('siraaj_gh_token')||'')}" placeholder="github_pat_..."><button class="chip" id="adTokSave">Save token</button>`;
   $('#adBody').innerHTML = `<div class="chips adtabs">${tabs.map(([k,l])=>`<button class="chip ${adTab===k?'on':''}" data-adt="${k}">${l}</button>`).join('')}</div><div class="card">${body}</div>
     <button class="btn wide" id="adPublish">🚀 Sab phones mein publish karein</button><p class="muted tiny center" id="adStatus">${REMOTE?'Abhi live config: v'+(REMOTE.version||1):''}</p>`;
   $$('[data-adt]').forEach(b=>b.onclick=()=>{ collect(); adTab=b.dataset.adt; renderAdmin(); });
@@ -155,51 +165,97 @@ function renderAdmin(){
   on('#adRawApply', ()=>{ try{ draft=JSON.parse($('#adRaw').value); toast('JSON apply ✅'); renderAdmin(); }catch(e){ toast('JSON ghalat hai: '+e.message); } });
   on('#adTokSave', ()=>{ localStorage.setItem('siraaj_gh_token', $('#adTok').value.trim()); toast('Token save ✅'); });
   on('#adPublish', publish);
+  on('#adPwSave', async ()=>{ const v=($('#adNewPw').value||'').trim(); if(v.length<4) return toast('Kam az kam 4 huroof'); const h = await sha256('siraaj-admin-v1:'+v); draft.adminHash = h; localStorage.setItem('siraaj_admin_hash', h); toast('✅ Password set — ab Publish dabayein'); });
+  on('#adPopTest', ()=>{ collect(); window.showPopup && window.showPopup(draft.popup, true); });
   if(adTab==='azaab') bindAzaab();
   const sw=$('#adShWords'); if(sw) sw.oninput=()=>{ $('#adShCount').textContent = sw.value.split(/[,\n]/).map(x=>x.trim()).filter(x=>x.length>=2).length; };
 }
 
-/* ------------------------------------------------------------------ Gunah / Azaab editor */
-let azKind = 'gunah', azEdit = -1;
-const AZ_SCENES = [['fire','🔥 Aag'],['grave','⚰️ Qabr'],['river','🩸 Khoon ki nehar'],['stone','🪨 Patthar'],['pain','⚠️ Takleef'],['dark','🌑 Andhera'],['chain','⛓️ Zanjeer'],['scale','⚖️ Mizaan'],['light','✨ Noor'],['garden','🌳 Jannat']];
+/* ------------------------------------------------------------------ Gunah / Azaab / Jannat / Jahannam / Qayamat editor */
+let azKind = 'gunah', azEdit = -1, azEdLang = 'ro';
+const AZ_KINDS = [['gunah','🔥 Gunah'],['neki','🌟 Nekiyan'],['jannat','🌴 Jannat'],['jahannam','🌋 Jahannam'],['qayamat','⏳ Qabr/Qayamat']];
+const AZ_SCENES = [['fire','🔥 Aag'],['boil','♨️ Khaulta paani'],['grave','⚰️ Qabr'],['river','🩸 Khoon ki nehar'],['stone','🪨 Patthar'],['pain','⚠️ Takleef'],['dark','🌑 Andhera'],['chain','⛓️ Zanjeer'],['scale','⚖️ Mizaan'],['sun','☀️ Hashr ka suraj'],['bridge','🌉 Pul-Siraat'],['light','✨ Noor'],['garden','🌳 Jannat ka baagh'],['palace','🏰 Jannat ka mahal']];
+const AZ_FIELDS = {
+  gunah:   [['t','Gunah ka naam',1],['intro','Taaruf',2],['ar','Arabic ayat/hadees',2,'x'],['tr','Tarjuma',2],['arRef','Hawala',1,'x'],['azaab','⚠️ Azaab (Quran/Hadees se)',4],['azRef','Azaab ka hawala',1,'x'],['bachao','✅ Bachne ka tareeqa (har nukta nayi line)',5,'list'],['sawab','🌟 Bachne ka inaam',3],['sawabRef','Inaam ka hawala',1,'x']],
+  neki:    [['t','Neki ka naam',1],['ar','Arabic',2,'x'],['sawab','🌟 Sawab',3],['ref','Hawala',1,'x'],['kaise','✅ Kaise karein (har nukta nayi line)',4,'list']],
+  jannat:  [['t','Manzar ka naam',1],['ar','Arabic ayat',2,'x'],['tr','Tarjuma',2],['arRef','Ayat ka hawala',1,'x'],['desc','Manzar (Quran/Hadees se)',4],['ref','Hawala',1,'x'],['sabaq','💡 Sabaq',2]]
+};
+AZ_FIELDS.jahannam = AZ_FIELDS.jannat; AZ_FIELDS.qayamat = AZ_FIELDS.jannat;
+const azVal = (v, list) => { if(v==null) return list?[]:''; if(typeof v==='string' || Array.isArray(v)) return azEdLang==='ro' ? v : (list?[]:''); return v[azEdLang] || (list?[]:''); };
 function adAzaabHtml(){
   if(!draft.azaab){ return `<p class="muted small">⏳ Load ho raha hai…</p>`; }
   const L = draft.azaab[azKind] = draft.azaab[azKind] || [];
-  const f = (k, label, val, rows=1, cls='') => `<label class="lbl">${label}</label>` + (rows>1 ? `<textarea class="adin1 azf ${cls}" data-f="${k}" rows="${rows}">${esc(val||'')}</textarea>` : `<input class="adin1 azf ${cls}" data-f="${k}" value="${esc(val||'')}">`);
+  const tL = v => !v ? '' : (typeof v==='string' ? v : (v.ro||v.en||v.ur||''));
   let ed = '';
   if(azEdit>=0 && L[azEdit]){ const g = L[azEdit];
-    ed = `<div class="card adcard"><b>✏️ ${esc(g.t||'Naya')}</b>
+    const fld = ([k,label,rows,kind]) => { const glob = kind==='x', list = kind==='list';
+      const val = glob ? (g[k]||'') : (list ? azVal(g[k],true).join('\n') : azVal(g[k]));
+      const cls = `adin1 azf ${k==='ar'?'arabic-in':''} ${!glob && azEdLang==='ur'?'urdu-in':''}`;
+      return `<label class="lbl">${label}${glob?'':' <small class="muted">('+{ro:'Roman Urdu',ur:'اردو',en:'English'}[azEdLang]+')</small>'}</label>` + (rows>1 ? `<textarea class="${cls}" data-f="${k}" data-kind="${kind||''}" rows="${rows}">${esc(val)}</textarea>` : `<input class="${cls}" data-f="${k}" data-kind="${kind||''}" value="${esc(val)}">`); };
+    const au = typeof g.audio==='string' ? g.audio : ((g.audio||{})[azEdLang]||'');
+    ed = `<div class="card adcard"><b>✏️ ${esc(tL(g.t)||'Naya')}</b>
+      <div class="chips">${['ro','ur','en'].map(l=>`<button class="chip ${azEdLang===l?'on':''}" data-azel="${l}">${{ro:'Roman Urdu',ur:'اردو',en:'English'}[l]}</button>`).join('')}</div>
       <label class="switch"><input type="checkbox" class="azf" data-f="off" ${g.off?'checked':''}><span class="sl"></span><span>Chhupa dein (app mein na dikhe)</span></label>
-      ${f('e','Emoji',g.e)}<label class="lbl">Animation (scene)</label><select class="adin1 azf" data-f="scene">${AZ_SCENES.map(([v,l])=>`<option value="${v}" ${g.scene===v?'selected':''}>${l}</option>`).join('')}</select>
-      ${f('t', azKind==='gunah'?'Gunah ka naam':'Neki ka naam', g.t)}
-      ${azKind==='gunah' ? f('intro','Taaruf (chhota)',g.intro,2) : ''}
-      ${f('ar','Arabic (ayat/hadees — ikhtiyari)',g.ar,2,'arabic-in')}
-      ${azKind==='gunah' ? f('tr','Tarjuma',g.tr,2)+f('arRef','Hawala (ayat/hadees)',g.arRef)+f('azaab','⚠️ Azaab (Quran/Hadees se)',g.azaab,4)+f('azRef','Azaab ka hawala',g.azRef)+f('bachao','✅ Bachne ka tareeqa (har nukta nayi line mein)',(g.bachao||[]).join('\n'),5)+f('sawab','🌟 Bachne ka inaam / sawab',g.sawab,3)+f('sawabRef','Sawab ka hawala',g.sawabRef)
-        : f('sawab','🌟 Sawab',g.sawab,3)+f('ref','Hawala',g.ref)+f('kaise','✅ Kaise karein (har nukta nayi line mein)',(g.kaise||[]).join('\n'),4)}
+      <label class="lbl">Emoji</label><input class="adin1 azf" data-f="e" data-kind="x" value="${esc(g.e||'')}">
+      <label class="lbl">Animation (manzar)</label><select class="adin1 azf" data-f="scene" data-kind="x">${AZ_SCENES.map(([v,l])=>`<option value="${v}" ${g.scene===v?'selected':''}>${l}</option>`).join('')}</select>
+      ${(AZ_FIELDS[azKind]||AZ_FIELDS.jannat).map(fld).join('')}
+      <label class="lbl">🎙️ Asli insaan ki awaaz (${{ro:'Roman Urdu',ur:'اردو',en:'English'}[azEdLang]}) — ikhtiyari</label>
+      <p class="muted tiny">Phone ke recorder se apni awaaz record karein (mp3/m4a), yahan lagayein. Lagi ho to AI awaaz ki jagah yehi chalegi. Khaali ho to AI awaaz khud banti hai (publish ke 5-10 minute baad).</p>
+      <div class="row"><input type="file" accept="audio/*" id="azAudioFile" style="max-width:100%"></div>
+      ${au?`<p class="tiny">✅ Lagi hui: <span class="no-tr">${esc(au.split('/').pop())}</span> <button class="chip" id="azAudioDel">🗑️</button> <button class="chip" id="azAudioPlay">▶</button></p>`:''}
+      <p class="tiny muted" id="azAudioMsg"></p>
       <div class="row"><button class="chip" id="azDone">✅ Done</button></div></div>`; }
-  return `<div class="chips"><button class="chip ${azKind==='gunah'?'on':''}" data-azk="gunah">🔥 Gunah (${(draft.azaab.gunah||[]).length})</button><button class="chip ${azKind==='neki'?'on':''}" data-azk="neki">🌟 Nekiyan (${(draft.azaab.neki||[]).length})</button></div>
-    <p class="muted tiny">Yahan har gunah ka azaab, bachne ka tareeqa aur sawab badlein, naya add karein ya hatayein. Publish ke baad sab phones mein (aur Shield ki block screen par bhi) yahi dikhega. Sirf Quran aur sahih ahadees ke hawale likhein.</p>
-    ${L.map((g,i)=>`<div class="card adcard"><b>${esc(g.e||'')} ${esc(g.t||'—')}</b>${g.off?' <small class="muted">(chhupa)</small>':''}<br><button class="chip" data-aze="${i}">✏️</button><button class="chip" data-azu="${i}">⬆️</button><button class="chip" data-azd="${i}">🗑️</button></div>${azEdit===i?ed:''}`).join('')}
-    <button class="chip" id="azAdd">+ Naya ${azKind==='gunah'?'gunah':'neki'}</button> <button class="chip" id="azReset">↩️ App ka asal mazmoon wapas</button>`;
+  return `<div class="chips">${AZ_KINDS.map(([k,l])=>`<button class="chip ${azKind===k?'on':''}" data-azk="${k}">${l} (${(draft.azaab[k]||[]).length})</button>`).join('')}</div>
+    <p class="muted tiny">Har cheez yahan se badlein: naam, azaab, bachne ka tareeqa, sawab, manazir, animation, awaaz — teeno zubanon mein. Naya add karein, hatayein, upar neeche karein. Publish ke baad sab phones mein (aur Shield ki block screen par bhi) yahi dikhega. Sirf Quran aur sahih ahadees ke hawale likhein.</p>
+    ${L.map((g,i)=>`<div class="card adcard"><b>${esc(g.e||'')} ${esc(tL(g.t)||'—')}</b>${g.off?' <small class="muted">(chhupa)</small>':''}<br><button class="chip" data-aze="${i}">✏️</button><button class="chip" data-azu="${i}">⬆️</button><button class="chip" data-azd="${i}">🗑️</button></div>${azEdit===i?ed:''}`).join('')}
+    <button class="chip" id="azAdd">+ Naya</button> <button class="chip" id="azReset">↩️ Is hisse ka asal mazmoon wapas</button>`;
 }
 function collectAz(){
   if(azEdit<0 || !draft.azaab || !draft.azaab[azKind] || !draft.azaab[azKind][azEdit]) return;
   const g = draft.azaab[azKind][azEdit];
-  $$('.azf').forEach(x=>{ const k=x.dataset.f;
-    if(k==='off') g.off = x.checked;
-    else if(k==='bachao' || k==='kaise') g[k] = x.value.split('\n').map(y=>y.trim()).filter(Boolean);
-    else g[k] = x.value; });
+  $$('.azf').forEach(x=>{ const k=x.dataset.f, kind=x.dataset.kind;
+    if(k==='off'){ g.off = x.checked; return; }
+    if(kind==='x'){ g[k] = x.value; return; }
+    const v = kind==='list' ? x.value.split('\n').map(y=>y.trim()).filter(Boolean) : x.value;
+    if(g[k]==null || typeof g[k]==='string' || Array.isArray(g[k])) g[k] = (g[k]!=null && (typeof g[k]==='string' || Array.isArray(g[k]))) ? {ro:g[k]} : {};
+    g[k][azEdLang] = v; });
+}
+async function ghPutFile(path, b64, msg){
+  const tok = localStorage.getItem('siraaj_gh_token'); if(!tok) throw new Error('Pehle GitHub token save karein (🔑 tab)');
+  const api = `https://api.github.com/repos/${REPO}/contents/${path}`;
+  const H = {Authorization:'Bearer '+tok, Accept:'application/vnd.github+json'};
+  let sha; const g0 = await fetch(api+'?ref=main', {headers:H}); if(g0.ok) sha = (await g0.json()).sha;
+  const r = await fetch(api, {method:'PUT', headers:{...H,'Content-Type':'application/json'}, body: JSON.stringify({message:msg, content:b64, sha, branch:'main'})});
+  if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.message||('HTTP '+r.status)); }
+  return `https://raw.githubusercontent.com/${REPO}/main/${path}`;
 }
 function bindAzaab(){
-  if(!draft.azaab){ (window.loadAZdefault ? window.loadAZdefault() : Promise.resolve({gunah:[],neki:[]})).then(d=>{ draft.azaab = d; renderAdmin(); }); return; }
-  const re = () => { collect(); renderAdmin(); };
-  $$('[data-azk]').forEach(b=>b.onclick=()=>{ collectAz(); azKind=b.dataset.azk; azEdit=-1; re(); });
+  if(!draft.azaab){ (window.loadAZdefault ? window.loadAZdefault() : Promise.resolve({})).then(d=>{ draft.azaab = d; renderAdmin(); }); return; }
+  ['gunah','neki','jannat','jahannam','qayamat'].forEach(k=>{ if(!draft.azaab[k]) draft.azaab[k] = []; });
+  const re = () => { window.__azSkip = true; try{ collect(); } finally { window.__azSkip = false; } renderAdmin(); };
+  $$('[data-azk]').forEach(b=>b.onclick=async()=>{ collectAz(); azKind=b.dataset.azk; azEdit=-1;
+    if(!(draft.azaab[azKind]||[]).length && window.loadAZdefault){ const d = await window.loadAZdefault(); draft.azaab[azKind] = d[azKind]||[]; } re(); });
+  $$('[data-azel]').forEach(b=>b.onclick=()=>{ collectAz(); azEdLang=b.dataset.azel; re(); });
   $$('[data-aze]').forEach(b=>b.onclick=()=>{ collectAz(); azEdit = azEdit===+b.dataset.aze ? -1 : +b.dataset.aze; re(); });
   $$('[data-azu]').forEach(b=>b.onclick=()=>{ collectAz(); const i=+b.dataset.azu, L=draft.azaab[azKind]; if(i>0){ [L[i-1],L[i]]=[L[i],L[i-1]]; azEdit=-1; } re(); });
   $$('[data-azd]').forEach(b=>b.onclick=()=>{ if(confirm('Delete?')){ draft.azaab[azKind].splice(+b.dataset.azd,1); azEdit=-1; re(); } });
-  const add=$('#azAdd'); if(add) add.onclick=()=>{ collectAz(); const L=draft.azaab[azKind]; L.push(azKind==='gunah'?{id:'g'+Date.now(),e:'⚠️',scene:'fire',t:'',bachao:[]}:{id:'n'+Date.now(),e:'🌟',scene:'light',t:'',kaise:[]}); azEdit=L.length-1; re(); };
-  const rs=$('#azReset'); if(rs) rs.onclick=async()=>{ if(confirm('Admin ki saari tabdeeliyan hata kar app ka asal mazmoon wapas?')){ draft.azaab = await window.loadAZdefault(); azEdit=-1; re(); } };
+  const add=$('#azAdd'); if(add) add.onclick=()=>{ collectAz(); const L=draft.azaab[azKind];
+    L.push({id:azKind[0]+Date.now(), e:{gunah:'⚠️',neki:'🌟',jannat:'🌴',jahannam:'🔥',qayamat:'⏳'}[azKind], scene:{gunah:'fire',neki:'light',jannat:'garden',jahannam:'fire',qayamat:'dark'}[azKind], t:{}}); azEdit=L.length-1; re(); };
+  const rs=$('#azReset'); if(rs) rs.onclick=async()=>{ if(confirm('Is hisse ki admin tabdeeliyan hata kar app ka asal mazmoon wapas?')){ const d = await window.loadAZdefault(); draft.azaab[azKind] = d[azKind]||[]; azEdit=-1; re(); } };
   const dn=$('#azDone'); if(dn) dn.onclick=()=>{ collectAz(); azEdit=-1; re(); };
+  const g = azEdit>=0 ? (draft.azaab[azKind]||[])[azEdit] : null;
+  const setAudio = url => { if(!g) return; if(!g.audio || typeof g.audio==='string') g.audio = g.audio ? {ro:g.audio} : {}; if(url) g.audio[azEdLang]=url; else delete g.audio[azEdLang]; };
+  const af=$('#azAudioFile'); if(af) af.onchange = async e => {
+    const f = e.target.files[0]; if(!f || !g) return; const msg=$('#azAudioMsg');
+    if(f.size > 15*1024*1024) return msg.textContent='❌ 15 MB se chhoti file chunein';
+    collectAz(); msg.textContent='⏳ Upload ho raha hai…';
+    try{ const b64 = await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(String(fr.result).split(',')[1]); fr.readAsDataURL(f); });
+      const ext = (f.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'') || 'mp3';
+      const url = await ghPutFile(`remote/audio/${(g.id||'x')}-${azEdLang}-${Date.now()}.${ext}`, b64, 'Admin awaaz: '+(g.id||''));
+      setAudio(url); msg.textContent='✅ Awaaz lag gayi — ab "Publish" dabayein'; re(); }
+    catch(err){ msg.textContent='❌ '+err.message; } };
+  const ad=$('#azAudioDel'); if(ad) ad.onclick=()=>{ collectAz(); setAudio(null); re(); };
+  const ap=$('#azAudioPlay'); if(ap) ap.onclick=()=>{ const u = typeof g.audio==='string'?g.audio:(g.audio||{})[azEdLang]; if(u){ const a=new Audio(u); a.play().catch(()=>toast('Play nahin hua')); } };
 }
 let artIdx = -1;
 function editArt(i){
@@ -212,7 +268,9 @@ function editArt(i){
 }
 function collect(){
   const g = id => $(id);
-  if(typeof collectAz==='function') collectAz();
+  if(typeof collectAz==='function' && !window.__azSkip) collectAz();
+  if(g('#adPopE')){ const P = draft.popup = draft.popup || {}; P.active = g('#adPopOn').checked; P.e = g('#adPopE').value; P.link = g('#adPopLink').value.trim(); P.every = g('#adPopEvery').value; P.anim = g('#adPopAnim').value;
+    ['title','text','btn'].forEach(f=>{ P[f] = P[f]||{}; $$(`[data-k="pop${f}"]`).forEach(t=>P[f][t.dataset.l]=t.value); }); P.id = 'p'+[P.title&&P.title.ro, P.text&&P.text.ro, P.text&&P.text.en].join('|').length+'-'+(P.text&&(P.text.ro||P.text.en||'')).slice(0,20); }
   if(g('#adShWords')){ draft.shield = draft.shield || {}; draft.shield.words = [...new Set(g('#adShWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=2))]; }
   if(g('#adAnnOn')){ draft.announcement.active = g('#adAnnOn').checked; draft.announcement.link = g('#adAnnLink').value.trim(); }
   $$('.adin').forEach(t=>{ const k=t.dataset.k, l=t.dataset.l, v=t.value;

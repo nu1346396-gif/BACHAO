@@ -1,0 +1,38 @@
+name: AI awaaz banao (Gunah/Jannat/Aakhirat)
+on:
+  push:
+    branches: [main]
+    paths: ['www/content/azaab.json', 'www/content/kalme.json', 'remote/config.json', 'scripts/make_az_voice.py', '.github/workflows/voices.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voices
+  cancel-in-progress: false
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: voices branch
+        run: |
+          git fetch origin voices --depth=1 || true
+          if git rev-parse --verify origin/voices >/dev/null 2>&1; then
+            git worktree add vo origin/voices && cd vo && git checkout -B voices
+          else
+            git worktree add --detach vo && cd vo && git checkout --orphan voices && git rm -rf . -q || true
+            echo "# Siraaj AI awaaz (khud banti hai)" > README.md
+          fi
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install edge-tts
+      - name: Awaaz banao
+        run: python scripts/make_az_voice.py vo/v
+      - name: Push
+        run: |
+          cd vo
+          git config user.name "siraaj-bot"; git config user.email "siraaj-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "AI awaaz update" || { echo "kuch naya nahin"; exit 0; }
+          git push origin voices
