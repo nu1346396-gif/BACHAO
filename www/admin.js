@@ -111,7 +111,7 @@ const L3 = (obj, key, label, rows=2) => `<label class="lbl">${label}</label>` + 
 function renderAdmin(){
   draft.announcement = draft.announcement || {id:'', active:false};
   draft.daily = draft.daily || {}; draft.notifications = draft.notifications || []; draft.articles = draft.articles || []; draft.latest = draft.latest || {};
-  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 GitHub']];
+  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['azaab','🔥 Gunah/Azaab'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 GitHub']];
   let body='';
   if(adTab==='ann') body = `<label class="switch"><input type="checkbox" id="adAnnOn" ${draft.announcement.active?'checked':''}><span class="sl"></span><span>Elaan sab ko dikhayein</span></label>${L3(draft.announcement,'announcement','Elaan ka text',2)}<label class="lbl">Link (ikhtiyari)</label><input class="adin1" id="adAnnLink" value="${esc(draft.announcement.link||'')}" placeholder="https://...">`;
   if(adTab==='daily') body = `${L3(draft.daily,'daily','Home par "Aaj ka paigham" (khaali chhorein to app ka apna)',3)}<label class="lbl">Arabic (ikhtiyari)</label><textarea class="adin1 arabic-in" id="adDailyAr" rows="2">${esc(draft.daily.ar||'')}</textarea><label class="lbl">Hawala</label><input class="adin1" id="adDailyRef" value="${esc(draft.daily.ref||'')}">`;
@@ -120,6 +120,8 @@ function renderAdmin(){
     + ['ro','en','ur'].map(l=>`<input class="adpush ${l==='ur'?'urdu-in':''}" data-l="${l}" data-f="title" value="${esc((P[l]||{}).title||'')}" placeholder="Title (${l})"><textarea class="adpush ${l==='ur'?'urdu-in':''}" data-l="${l}" data-f="text" rows="2" placeholder="Text (${l})">${esc((P[l]||{}).text||'')}</textarea>`).join('')
     + `<label class="switch"><input type="checkbox" id="adPushGo"><span class="sl"></span><span>Publish par yeh paigham sab ko bhejein (24 ghante tak)</span></label>${P.id?`<p class="muted tiny">Pichhla bheja gaya: ${esc(P.id)}</p>`:''}`; }
   if(adTab==='art') body = `<p class="muted small">Naye mazameen / waqiat / duaen — sab phones ke "Ilm" mein 🆕 Naya content mein aa jayenge.</p>` + draft.articles.map((a,i)=>`<div class="card adcard"><b>${esc(tri(a.title)||'Naya mazmoon')}</b> <button class="chip" data-editart="${i}">✏️</button><button class="chip" data-delart="${i}">🗑️</button></div>`).join('') + `<button class="chip" id="adAddArt">+ Naya mazmoon</button><div id="adArtEdit"></div>`;
+  if(adTab==='azaab') body = adAzaabHtml();
+  if(adTab==='shield'){ const W=(draft.shield&&draft.shield.words)||[]; body = `<p class="muted small">Yeh alfaaz / websites <b>sab users</b> ke phones mein Bachao Shield se block honge — har app, har jagah. Jitne chahein (hazaron bhi). Har lafz nayi line mein. Website ke liye dot ke saath (example.com).</p><p class="tiny"><b id="adShCount">${W.length}</b> alfaaz</p><textarea id="adShWords" rows="14" class="adin1">${esc(W.join('\n'))}</textarea>`; }
   if(adTab==='upd') body = `<p class="muted small">Naya APK GitHub par release hote hi app khud update ka banner aur notification dikhati hai. Yahan sirf ikhtiyari paigham likhein.</p>${L3(draft.latest.notes||{},'latestnotes','Update ka paigham')}`;
   if(adTab==='raw') body = `<p class="muted small">Advanced: poori config JSON.</p><textarea id="adRaw" rows="18" class="adin1 mono">${esc(JSON.stringify(draft,null,1))}</textarea><button class="chip" id="adRawApply">Apply JSON</button>`;
   if(adTab==='key') body = `<p class="muted small">Publish karne ke liye GitHub token chahiye (sirf aap ke phone mein rahega). github.com → Settings → Developer settings → Fine-grained token → Repository: BACHAO → Permission: <b>Contents: Read and write</b>.</p><input class="adin1" id="adTok" type="password" value="${esc(localStorage.getItem('siraaj_gh_token')||'')}" placeholder="github_pat_..."><button class="chip" id="adTokSave">Save token</button>`;
@@ -135,6 +137,51 @@ function renderAdmin(){
   on('#adRawApply', ()=>{ try{ draft=JSON.parse($('#adRaw').value); toast('JSON apply ✅'); renderAdmin(); }catch(e){ toast('JSON ghalat hai: '+e.message); } });
   on('#adTokSave', ()=>{ localStorage.setItem('siraaj_gh_token', $('#adTok').value.trim()); toast('Token save ✅'); });
   on('#adPublish', publish);
+  if(adTab==='azaab') bindAzaab();
+  const sw=$('#adShWords'); if(sw) sw.oninput=()=>{ $('#adShCount').textContent = sw.value.split(/[,\n]/).map(x=>x.trim()).filter(x=>x.length>=2).length; };
+}
+
+/* ------------------------------------------------------------------ Gunah / Azaab editor */
+let azKind = 'gunah', azEdit = -1;
+const AZ_SCENES = [['fire','🔥 Aag'],['grave','⚰️ Qabr'],['river','🩸 Khoon ki nehar'],['stone','🪨 Patthar'],['pain','⚠️ Takleef'],['dark','🌑 Andhera'],['chain','⛓️ Zanjeer'],['scale','⚖️ Mizaan'],['light','✨ Noor'],['garden','🌳 Jannat']];
+function adAzaabHtml(){
+  if(!draft.azaab){ return `<p class="muted small">⏳ Load ho raha hai…</p>`; }
+  const L = draft.azaab[azKind] = draft.azaab[azKind] || [];
+  const f = (k, label, val, rows=1, cls='') => `<label class="lbl">${label}</label>` + (rows>1 ? `<textarea class="adin1 azf ${cls}" data-f="${k}" rows="${rows}">${esc(val||'')}</textarea>` : `<input class="adin1 azf ${cls}" data-f="${k}" value="${esc(val||'')}">`);
+  let ed = '';
+  if(azEdit>=0 && L[azEdit]){ const g = L[azEdit];
+    ed = `<div class="card adcard"><b>✏️ ${esc(g.t||'Naya')}</b>
+      <label class="switch"><input type="checkbox" class="azf" data-f="off" ${g.off?'checked':''}><span class="sl"></span><span>Chhupa dein (app mein na dikhe)</span></label>
+      ${f('e','Emoji',g.e)}<label class="lbl">Animation (scene)</label><select class="adin1 azf" data-f="scene">${AZ_SCENES.map(([v,l])=>`<option value="${v}" ${g.scene===v?'selected':''}>${l}</option>`).join('')}</select>
+      ${f('t', azKind==='gunah'?'Gunah ka naam':'Neki ka naam', g.t)}
+      ${azKind==='gunah' ? f('intro','Taaruf (chhota)',g.intro,2) : ''}
+      ${f('ar','Arabic (ayat/hadees — ikhtiyari)',g.ar,2,'arabic-in')}
+      ${azKind==='gunah' ? f('tr','Tarjuma',g.tr,2)+f('arRef','Hawala (ayat/hadees)',g.arRef)+f('azaab','⚠️ Azaab (Quran/Hadees se)',g.azaab,4)+f('azRef','Azaab ka hawala',g.azRef)+f('bachao','✅ Bachne ka tareeqa (har nukta nayi line mein)',(g.bachao||[]).join('\n'),5)+f('sawab','🌟 Bachne ka inaam / sawab',g.sawab,3)+f('sawabRef','Sawab ka hawala',g.sawabRef)
+        : f('sawab','🌟 Sawab',g.sawab,3)+f('ref','Hawala',g.ref)+f('kaise','✅ Kaise karein (har nukta nayi line mein)',(g.kaise||[]).join('\n'),4)}
+      <div class="row"><button class="chip" id="azDone">✅ Done</button></div></div>`; }
+  return `<div class="chips"><button class="chip ${azKind==='gunah'?'on':''}" data-azk="gunah">🔥 Gunah (${(draft.azaab.gunah||[]).length})</button><button class="chip ${azKind==='neki'?'on':''}" data-azk="neki">🌟 Nekiyan (${(draft.azaab.neki||[]).length})</button></div>
+    <p class="muted tiny">Yahan har gunah ka azaab, bachne ka tareeqa aur sawab badlein, naya add karein ya hatayein. Publish ke baad sab phones mein (aur Shield ki block screen par bhi) yahi dikhega. Sirf Quran aur sahih ahadees ke hawale likhein.</p>
+    ${L.map((g,i)=>`<div class="card adcard"><b>${esc(g.e||'')} ${esc(g.t||'—')}</b>${g.off?' <small class="muted">(chhupa)</small>':''}<br><button class="chip" data-aze="${i}">✏️</button><button class="chip" data-azu="${i}">⬆️</button><button class="chip" data-azd="${i}">🗑️</button></div>${azEdit===i?ed:''}`).join('')}
+    <button class="chip" id="azAdd">+ Naya ${azKind==='gunah'?'gunah':'neki'}</button> <button class="chip" id="azReset">↩️ App ka asal mazmoon wapas</button>`;
+}
+function collectAz(){
+  if(azEdit<0 || !draft.azaab || !draft.azaab[azKind] || !draft.azaab[azKind][azEdit]) return;
+  const g = draft.azaab[azKind][azEdit];
+  $$('.azf').forEach(x=>{ const k=x.dataset.f;
+    if(k==='off') g.off = x.checked;
+    else if(k==='bachao' || k==='kaise') g[k] = x.value.split('\n').map(y=>y.trim()).filter(Boolean);
+    else g[k] = x.value; });
+}
+function bindAzaab(){
+  if(!draft.azaab){ (window.loadAZdefault ? window.loadAZdefault() : Promise.resolve({gunah:[],neki:[]})).then(d=>{ draft.azaab = d; renderAdmin(); }); return; }
+  const re = () => { collect(); renderAdmin(); };
+  $$('[data-azk]').forEach(b=>b.onclick=()=>{ collectAz(); azKind=b.dataset.azk; azEdit=-1; re(); });
+  $$('[data-aze]').forEach(b=>b.onclick=()=>{ collectAz(); azEdit = azEdit===+b.dataset.aze ? -1 : +b.dataset.aze; re(); });
+  $$('[data-azu]').forEach(b=>b.onclick=()=>{ collectAz(); const i=+b.dataset.azu, L=draft.azaab[azKind]; if(i>0){ [L[i-1],L[i]]=[L[i],L[i-1]]; azEdit=-1; } re(); });
+  $$('[data-azd]').forEach(b=>b.onclick=()=>{ if(confirm('Delete?')){ draft.azaab[azKind].splice(+b.dataset.azd,1); azEdit=-1; re(); } });
+  const add=$('#azAdd'); if(add) add.onclick=()=>{ collectAz(); const L=draft.azaab[azKind]; L.push(azKind==='gunah'?{id:'g'+Date.now(),e:'⚠️',scene:'fire',t:'',bachao:[]}:{id:'n'+Date.now(),e:'🌟',scene:'light',t:'',kaise:[]}); azEdit=L.length-1; re(); };
+  const rs=$('#azReset'); if(rs) rs.onclick=async()=>{ if(confirm('Admin ki saari tabdeeliyan hata kar app ka asal mazmoon wapas?')){ draft.azaab = await window.loadAZdefault(); azEdit=-1; re(); } };
+  const dn=$('#azDone'); if(dn) dn.onclick=()=>{ collectAz(); azEdit=-1; re(); };
 }
 let artIdx = -1;
 function editArt(i){
@@ -147,6 +194,8 @@ function editArt(i){
 }
 function collect(){
   const g = id => $(id);
+  if(typeof collectAz==='function') collectAz();
+  if(g('#adShWords')){ draft.shield = draft.shield || {}; draft.shield.words = [...new Set(g('#adShWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=2))]; }
   if(g('#adAnnOn')){ draft.announcement.active = g('#adAnnOn').checked; draft.announcement.link = g('#adAnnLink').value.trim(); }
   $$('.adin').forEach(t=>{ const k=t.dataset.k, l=t.dataset.l, v=t.value;
     if(k==='announcement'){ draft.announcement[l]=v; }

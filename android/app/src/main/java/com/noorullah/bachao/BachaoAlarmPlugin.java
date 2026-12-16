@@ -291,6 +291,10 @@ public class BachaoAlarmPlugin extends Plugin {
         if (custom != null) e.putString("custom", custom.toString());
         JSONArray iw = call.getArray("ignoreWords");
         if (iw != null) e.putString("ignoreWords", iw.toString());
+        JSONArray content = call.getArray("content");
+        if (content != null) e.putString("content", content.toString());
+        JSONArray aw = call.getArray("adminWords");
+        if (aw != null) e.putString("adminWords", aw.toString());
         JSONArray ip = call.getArray("ignorePkgs");
         if (ip != null) e.putString("ignorePkgs", ip.toString());
         e.putLong("changed", System.currentTimeMillis());
@@ -311,6 +315,7 @@ public class BachaoAlarmPlugin extends Plugin {
 
     @PluginMethod
     public void testShield(PluginCall call) {
+        if (ShieldService.isEnabledInSystem(getContext()) && ShieldService.testOverlay()) { call.resolve(); return; }
         Intent i = new Intent(getContext(), ShieldActivity.class);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         getContext().startActivity(i);

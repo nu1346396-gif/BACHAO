@@ -103,6 +103,30 @@ public class ShieldService extends AccessibilityService {
     };
 
     private static Pattern pStrong, pWeak, pSafe, pDomain, pUrlOnly;
+    /** Hazaron alfaaz bhi tez chalein: akele alfaaz HashSet mein, jumle alag */
+    private static Set<String> cSingles = new HashSet<>();
+    private static List<String> cPhrases = new ArrayList<>();
+    private static final Pattern NON_WORD = Pattern.compile("[^\\p{L}\\p{M}\\p{N}+]+");
+
+    private static String norm(CharSequence t) {
+        return " " + NON_WORD.matcher(t.toString().toLowerCase(Locale.ROOT)).replaceAll(" ").trim() + " ";
+    }
+
+    private static String findCustom(CharSequence text) {
+        if (text == null || text.length() < 2 || (cSingles.isEmpty() && cPhrases.isEmpty())) return null;
+        String n = norm(text);
+        if (!cSingles.isEmpty()) {
+            int i = 1, len = n.length();
+            while (i < len) {
+                int j = n.indexOf(' ', i);
+                if (j < 0) j = len;
+                if (j > i && cSingles.contains(n.substring(i, j))) return n.substring(i, j);
+                i = j + 1;
+            }
+        }
+        for (String ph : cPhrases) if (n.contains(ph)) return ph.trim();
+        return null;
+    }
     private static Set<String> ignorePkgs = new HashSet<>();
     private static long builtAt = 0;
 
@@ -163,10 +187,22 @@ public class ShieldService extends AccessibilityService {
         ignorePkgs = new HashSet<>(jsonList(sp, "ignorePkgs"));
         List<String> strong = minus(STRONG, ignore), weak = minus(WEAK, ignore);
         List<String> doms = minus(DOMAINS, ignore), urlOnly = minus(URL_ONLY, ignore);
-        for (String w : jsonList(sp, "custom")) {
-            if (w.length() < 3 || ignore.contains(w)) continue;
-            if (w.contains(".")) doms.add(w); else strong.add(w);
+        List<String> mine = jsonList(sp, "custom");
+        mine.addAll(jsonList(sp, "adminWords"));   // admin ke alfaaz (sab users ke liye)
+        List<String> custom = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (String w : mine) {
+            if (w.length() < 2 || ignore.contains(w) || !seen.add(w)) continue;
+            if (w.contains(".") && !w.contains(" ")) doms.add(w); else custom.add(w);
         }
+        // aap ke / admin ke alfaaz — har jagah, har app mein
+        Set<String> singles = new HashSet<>(); List<String> phrases = new ArrayList<>();
+        for (String w : custom) {
+            String nw = norm(w);
+            if (nw.trim().isEmpty()) continue;
+            if (nw.trim().contains(" ")) phrases.add(nw); else singles.add(nw.trim());
+        }
+        cSingles = singles; cPhrases = phrases;
         pStrong = words(strong);
         pWeak = words(weak);
         pDomain = words(doms);
@@ -178,11 +214,11 @@ public class ShieldService extends AccessibilityService {
     }
 
     @Override
-    protected void onServiceConnected() { super.onServiceConnected(); build(this); }
+    protected void onServiceConnected() { super.onServiceConnected(); instance = this; build(this); }
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
-        if (e == null || !isOn(this)) return;
+        if (e == null || !isOn(this) || overlay != null) return;
         CharSequence p = e.getPackageName();
         String pkg = p == null ? "" : p.toString();
         if (pkg.isEmpty() || skip(pkg)) return;
@@ -193,7 +229,8 @@ public class ShieldService extends AccessibilityService {
             StringBuilder t = new StringBuilder();
             for (CharSequence cs : e.getText()) if (cs != null) t.append(cs).append(' ');
             // Chat apps mein message likhna: sirf pakki websites
-            String hit = in(pkg, CHAT) ? find(pDomain, t) : matchField(t.toString());
+            String hit = findCustom(t);
+            if (hit == null) hit = in(pkg, CHAT) ? find(pDomain, t) : matchField(t.toString());
             if (hit != null) { block(pkg, hit); return; }
         }
         long now = SystemClock.uptimeMillis();
@@ -216,6 +253,7 @@ public class ShieldService extends AccessibilityService {
     private void scanNow() {
         pending = false;
         lastScan = SystemClock.uptimeMillis();
+        if (overlay != null) return;
         if (SystemClock.uptimeMillis() - lastBlock < 2000) return;
         AccessibilityNodeInfo root;
         try { root = getRootInActiveWindow(); } catch (Exception ex) { return; }
@@ -274,6 +312,10 @@ public class ShieldService extends AccessibilityService {
         String hit = find(pDomain, field);
         if (hit == null) hit = find(pDomain, page);
         if (hit != null) return hit;
+        // 1b) aap ke apne / admin ke alfaaz — har jagah
+        hit = findCustom(field);
+        if (hit == null) hit = findCustom(page);
+        if (hit != null) return hit;
         // 2) address bar / search box
         hit = matchField(field);
         if (hit != null) return hit;
@@ -304,16 +346,83 @@ public class ShieldService extends AccessibilityService {
                 .putInt("total", sp.getInt("total", 0) + 1)
                 .putLong("lastAt", System.currentTimeMillis())
                 .putString("lastPkg", pkg).putString("lastHit", hit.toLowerCase(Locale.ROOT).trim()).apply();
-        h.postDelayed(() -> {
+        h.postDelayed(() -> showOverlay(pkg), 200);
+    }
+
+    /* ---------- Block screen: Accessibility overlay — Xiaomi/POCO bhi isay rok nahin sakte ---------- */
+    private android.view.View overlay;
+    private ShieldView overlayView;
+
+    private void showOverlay(String pkg) {
+        if (overlay != null) return;
+        try {
+            final android.view.WindowManager wm = (android.view.WindowManager) getSystemService(WINDOW_SERVICE);
+            android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams(
+                    android.view.WindowManager.LayoutParams.MATCH_PARENT,
+                    android.view.WindowManager.LayoutParams.MATCH_PARENT,
+                    android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                    android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                            | android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
+                    android.graphics.PixelFormat.OPAQUE);
+            lp.gravity = android.view.Gravity.TOP;
+            overlayView = new ShieldView(this);
+            android.widget.FrameLayout root = new android.widget.FrameLayout(this) {
+                @Override
+                public boolean dispatchKeyEvent(android.view.KeyEvent ev) {
+                    if (ev.getKeyCode() == android.view.KeyEvent.KEYCODE_BACK) return true; // back se gandi app wapas nahin
+                    return super.dispatchKeyEvent(ev);
+                }
+            };
+            root.addView(overlayView.build(new ShieldView.Actions() {
+                public void home() { closeOverlay(true); }
+                public void sos() {
+                    closeOverlay(true);
+                    try {
+                        Intent i = new Intent(ShieldService.this, MainActivity.class);
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        i.putExtra("open", "sos");
+                        startActivity(i);
+                    } catch (Exception ignored) {}
+                }
+            }));
+            root.setFocusableInTouchMode(true);
+            wm.addView(root, lp);
+            root.requestFocus();
+            overlay = root;
+            try { performGlobalAction(GLOBAL_ACTION_HOME); } catch (Exception ignored) {}  // peeche gandi app band
+        } catch (Throwable t) {
+            overlay = null;
+            // aakhri koshish: purana tareeqa
             try {
                 Intent i = new Intent(this, ShieldActivity.class);
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                i.putExtra("pkg", pkg);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(i);
-            } catch (Exception ignored) {
+            } catch (Exception e) {
                 try { performGlobalAction(GLOBAL_ACTION_HOME); } catch (Exception ig) {}
             }
-        }, 220);
+        }
+    }
+
+    private void closeOverlay(boolean goHome) {
+        if (overlayView != null) overlayView.cancel();
+        if (overlay != null) {
+            try { ((android.view.WindowManager) getSystemService(WINDOW_SERVICE)).removeView(overlay); } catch (Exception ignored) {}
+        }
+        overlay = null; overlayView = null;
+        lastBlock = SystemClock.uptimeMillis();
+        if (goHome) try { performGlobalAction(GLOBAL_ACTION_HOME); } catch (Exception ignored) {}
+    }
+
+    @Override
+    public void onDestroy() { closeOverlay(false); if (instance == this) instance = null; super.onDestroy(); }
+
+    /** App ke "Block screen dekhein" button ke liye */
+    static ShieldService instance;
+    static boolean testOverlay() {
+        ShieldService s = instance;
+        if (s == null) return false;
+        s.h.post(() -> s.showOverlay("test"));
+        return true;
     }
 
     static String dayKey() {

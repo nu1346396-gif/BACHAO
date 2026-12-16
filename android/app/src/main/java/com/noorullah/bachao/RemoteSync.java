@@ -71,6 +71,28 @@ class RemoteSync {
             }
             p.edit().putString("remote", out.toString()).apply();
         }
+        // Admin: Shield ke alfaaz + Gunah/Azaab mazmoon (block screen ke liye)
+        try {
+            SharedPreferences sh = ShieldService.prefs(c);
+            SharedPreferences.Editor se = sh.edit();
+            JSONObject shield = cfg.optJSONObject("shield");
+            if (shield != null && shield.optJSONArray("words") != null) se.putString("adminWords", shield.optJSONArray("words").toString());
+            JSONObject az = cfg.optJSONObject("azaab");
+            JSONArray g = az == null ? null : az.optJSONArray("gunah");
+            if (g != null && g.length() > 0) {
+                JSONArray out = new JSONArray();
+                for (int i = 0; i < g.length(); i++) {
+                    JSONObject x = g.optJSONObject(i); if (x == null || x.optBoolean("off", false)) continue;
+                    JSONObject o = new JSONObject();
+                    o.put("e", x.optString("e", "")); o.put("t", x.optString("t", ""));
+                    o.put("az", x.optString("azaab", "")); o.put("ref", x.optString("azRef", x.optString("ref", "")));
+                    JSONArray b = x.optJSONArray("bachao"); if (b != null) o.put("bachao", b);
+                    out.put(o);
+                }
+                se.putString("content", out.toString());
+            }
+            se.putLong("changed", System.currentTimeMillis()).apply();
+        } catch (Exception ignored) {}
         JSONObject push = cfg.optJSONObject("push");
         if (push != null && push.optBoolean("active", false)) {
             String id = push.optString("id", "");

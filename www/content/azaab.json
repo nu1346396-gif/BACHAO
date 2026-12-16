@@ -1,0 +1,407 @@
+{
+ "gunah": [
+  {
+   "id": "zina",
+   "e": "🔥",
+   "scene": "fire",
+   "t": "Zina (badkari)",
+   "intro": "Zina sab se bare gunahon mein se hai. Allah ne sirf zina se nahin, uske qareeb jane se bhi roka hai.",
+   "ar": "وَلَا تَقْرَبُوا الزِّنَىٰ ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا",
+   "tr": "Aur zina ke qareeb bhi na jao, beshak woh behayai hai aur bahut bura rasta hai.",
+   "arRef": "Surah Al-Isra 17:32",
+   "azaab": "Nabi ﷺ ne khwab mein (jo wahi hota hai) dekha: ek tannur (tandoor) jaisa garha jis ka munh tang aur neeche se chaura tha, neeche aag jal rahi thi. Us mein nange mard aur auratein thay — jab aag ke shole uthte to woh cheekhte chillate upar uchhal jate. Bataya gaya: yeh zina karne wale mard aur auratein hain.",
+   "azRef": "Sahih Bukhari 7047",
+   "bachao": [
+    "Nigah neechi rakhein — zina aankh se shuru hota hai",
+    "Tanhai mein phone istemal na karein, raat ko phone kamre se bahar rakhein",
+    "Bachao Shield aur Private DNS ON rakhein",
+    "Nikah ki koshish karein; jab tak na ho, roza rakhein",
+    "Khwahish aaye to foran jagah badlein, wuzu karein, 2 rakat nafl parhein"
+   ],
+   "sawab": "Jo shakhs khoobsurat, izzat wali aurat ke bulane par kahe \"main Allah se darta hoon\" — Allah usay qayamat ke din apne Arsh ke saaye mein jagah dega, jis din koi aur saaya na hoga.",
+   "sawabRef": "Sahih Bukhari 660"
+  },
+  {
+   "id": "nazar",
+   "e": "👁️",
+   "scene": "dark",
+   "t": "Haraam dekhna (gandi videos / tasveerein)",
+   "intro": "Fahash videos aur tasveerein dekhna aankh ka zina hai. Har cheez jo aankh ne dekhi, uska hisaab hoga.",
+   "ar": "إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَٰئِكَ كَانَ عَنْهُ مَسْئُولًا",
+   "tr": "Beshak kaan, aankh aur dil — in sab ke baare mein sawal kiya jayega.",
+   "arRef": "Surah Al-Isra 17:36",
+   "azaab": "Rasoolullah ﷺ ne farmaya: aankhon ka zina (haraam cheez ko) dekhna hai. Yeh gunah dil ko andha karta hai, namaz aur Quran ki lazzat chheen leta hai, aur aadmi ko asal zina ki taraf le jata hai. Qayamat ke din aankh khud gawahi degi.",
+   "azRef": "Sahih Bukhari 6243, Sahih Muslim 2657; Surah Fussilat 41:20",
+   "bachao": [
+    "Jaise hi nazar pare — foran hata lein, doosri nazar na daalein",
+    "Instagram/TikTok/Facebook ke gande accounts unfollow aur block karein",
+    "YouTube Restricted Mode aur Google SafeSearch ON karein",
+    "Bachao Shield ON rakhein — har gandi cheez khud band hogi",
+    "Har dafa nafs kahe to 'A'oozu billah' parh kar app band karein"
+   ],
+   "sawab": "Jo cheez tum Allah ke liye chhor doge, Allah tumhein us se behtar cheez ata farmayega.",
+   "sawabRef": "Musnad Ahmad 23074 (Sahih)"
+  },
+  {
+   "id": "hath",
+   "e": "✋",
+   "scene": "chain",
+   "t": "Hath se gunah (hand practice)",
+   "intro": "Quran ne momin ki sifat batai ke woh apni sharmgah ki hifazat karta hai — biwi ke ilawa har tareeqa had se badhna hai. Jamhoor ulama isi ayat ki bunyad par isay haraam kehte hain.",
+   "ar": "فَمَنِ ابْتَغَىٰ وَرَاءَ ذَٰلِكَ فَأُولَٰئِكَ هُمُ الْعَادُونَ",
+   "tr": "Phir jo is ke ilawa (koi aur rasta) chahe, to wohi log had se badhne wale hain.",
+   "arRef": "Surah Al-Mu'minun 23:5-7",
+   "azaab": "Is aadat ka nuqsan sirf aakhirat ka nahin: yeh nafs ko ghulam bana deti hai, dil mein sharmindagi aur udaasi, waqt aur taqat ki barbadi, aur dheere dheere gandi cheezein dekhne ki talab badhti jati hai. Had se badhne walon ke liye Allah ki naraazgi hai.",
+   "azRef": "Surah Al-Mu'minun 23:7",
+   "bachao": [
+    "Roza rakhein — Nabi ﷺ ne jawanon ke liye roze ko dhaal farmaya (Bukhari 5066)",
+    "Kabhi akele bistar par phone na chalayein; jaagte hi uth jayein",
+    "Roz exercise/daud karein — thaka hua jism kam bhatakta hai",
+    "Khwahish ke waqt SOS dabayein: wuzu, jagah badlein, kisi se baat karein",
+    "Gir jayein to foran tauba — mayoosi shaitan ka hathiyar hai, naya din naya aaghaz"
+   ],
+   "sawab": "Jo apni sharmgahon ki hifazat karte hain… wohi log Firdaus ke waris honge, us mein hamesha rahenge.",
+   "sawabRef": "Surah Al-Mu'minun 23:5-11"
+  },
+  {
+   "id": "namaz",
+   "e": "🕌",
+   "scene": "stone",
+   "t": "Namaz chhorna",
+   "intro": "Namaz Islam ka sutoon aur momin aur kufr ke darmiyan farq hai.",
+   "ar": "مَا سَلَكَكُمْ فِي سَقَرَ ۝ قَالُوا لَمْ نَكُ مِنَ الْمُصَلِّينَ",
+   "tr": "(Jahannamiyon se poochha jayega) tumhein kis cheez ne Saqar (jahannam) mein daala? Woh kahenge: hum namaz parhne walon mein se na thay.",
+   "arRef": "Surah Al-Muddaththir 74:42-43",
+   "azaab": "Nabi ﷺ ne khwab mein ek shakhs dekha jo leta hua tha aur doosra bara patthar us ke sar par maar kar sar kuchal deta, phir sar theek hota aur phir kuchla jata. Bataya gaya: yeh woh hai jo Quran seekh kar usay chhor deta aur farz namaz chhor kar so jata tha.",
+   "azRef": "Sahih Bukhari 7047; Sahih Muslim 82",
+   "bachao": [
+    "Siraaj mein namaz ki yaad-dihani ON rakhein",
+    "Azaan sun kar sab kaam chhor dein",
+    "Fajr ke liye jaldi soyein, 2 alarm lagayein",
+    "Jo namaz qaza ho jaye, foran ada karein aur tauba karein"
+   ],
+   "sawab": "Paanch namazon ki misaal us nehar jaisi hai jo kisi ke darwaze par behti ho aur woh roz paanch dafa us mein nahaye — kya us par koi mail baqi rahega? Isi tarah namaz gunahon ko mita deti hai.",
+   "sawabRef": "Sahih Bukhari 528, Sahih Muslim 667"
+  },
+  {
+   "id": "jhoot",
+   "e": "🗣️",
+   "scene": "pain",
+   "t": "Jhoot bolna",
+   "intro": "Jhoot munafiq ki nishani hai aur gunahon ka darwaza kholta hai.",
+   "ar": "",
+   "tr": "Sach neki ki taraf le jata hai aur neki jannat ki taraf. Jhoot gunah ki taraf le jata hai aur gunah jahannam ki taraf.",
+   "arRef": "Sahih Bukhari 6094",
+   "azaab": "Nabi ﷺ ne khwab mein dekha: ek shakhs ke munh mein lohe ka aankda (hook) daal kar us ka kalla gardan tak cheera jata, phir doosri taraf — aur yeh qayamat tak hota rahega. Bataya gaya: yeh woh jhoota hai jis ka jhoot duniya bhar mein phail jata tha.",
+   "azRef": "Sahih Bukhari 7047",
+   "bachao": [
+    "Mazaq mein bhi jhoot na bolein",
+    "Baat bolne se pehle sochein: kya yeh sach hai?",
+    "Ghalti ho jaye to maan lein — sach mein izzat hai"
+   ],
+   "sawab": "Jo shakhs sach bolta rehta hai, Allah ke haan 'siddeeq' (bohat sachcha) likh diya jata hai.",
+   "sawabRef": "Sahih Bukhari 6094"
+  },
+  {
+   "id": "gheebat",
+   "e": "🤐",
+   "scene": "pain",
+   "t": "Gheebat (peeth peechhe burai)",
+   "intro": "Kisi ki woh baat jo sach ho lekin usay buri lage, us ki ghair mojoodgi mein karna gheebat hai.",
+   "ar": "وَلَا يَغْتَب بَّعْضُكُم بَعْضًا ۚ أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ",
+   "tr": "Aur tum mein se koi kisi ki gheebat na kare — kya tum mein se koi pasand karega ke apne murda bhai ka gosht khaye? Tum isay naapasand karte ho.",
+   "arRef": "Surah Al-Hujurat 49:12",
+   "azaab": "Me'raj ki raat Nabi ﷺ aise logon ke paas se guzre jin ke nakhun taanbe ke thay aur woh apne chehre aur seene noch rahe thay. Bataya gaya: yeh woh log hain jo logon ka gosht khate (gheebat karte) aur un ki izzat par hamla karte thay.",
+   "azRef": "Sunan Abu Dawud 4878 (Sahih)",
+   "bachao": [
+    "Mehfil mein gheebat ho to baat badal dein ya uth jayein",
+    "Jis ki burai ki, us ke liye dua aur istighfar karein",
+    "Apne aib dekhein, doosron ke nahin"
+   ],
+   "sawab": "Jo apne bhai ki izzat ka (us ki ghair mojoodgi mein) difa kare, Allah qayamat ke din us ke chehre se aag ko door kar dega.",
+   "sawabRef": "Jami' Tirmidhi 1931 (Hasan)"
+  },
+  {
+   "id": "chughli",
+   "e": "👂",
+   "scene": "grave",
+   "t": "Chughli (idhar ki baat udhar lagana)",
+   "intro": "Logon mein fasaad daalne ke liye baatein pahunchana chughli hai.",
+   "ar": "",
+   "tr": "Chughal-khor jannat mein dakhil nahin hoga.",
+   "arRef": "Sahih Bukhari 6056, Sahih Muslim 105",
+   "azaab": "Nabi ﷺ do qabron ke paas se guzre aur farmaya: in dono ko azaab ho raha hai — ek pishaab (ke chheenton) se nahin bachta tha aur doosra chughli karta phirta tha.",
+   "azRef": "Sahih Bukhari 216",
+   "bachao": [
+    "Suni hui baat aage na pahunchayein",
+    "Kisi ki shikayat ho to seedha usi se baat karein",
+    "Pishaab ke baad achhi tarah safai karein"
+   ],
+   "sawab": "Jo zubaan ki hifazat ki zamanat de, Nabi ﷺ us ke liye jannat ki zamanat dete hain.",
+   "sawabRef": "Sahih Bukhari 6474"
+  },
+  {
+   "id": "sood",
+   "e": "💰",
+   "scene": "river",
+   "t": "Sood (byaj / interest)",
+   "intro": "Sood lene aur dene walon ke khilaf Allah aur us ke Rasool ki taraf se jang ka elaan hai.",
+   "ar": "فَإِن لَّمْ تَفْعَلُوا فَأْذَنُوا بِحَرْبٍ مِّنَ اللَّهِ وَرَسُولِهِ",
+   "tr": "Phir agar tum (sood) na chhoro to Allah aur us ke Rasool se jang ke liye tayyar ho jao.",
+   "arRef": "Surah Al-Baqarah 2:279",
+   "azaab": "Nabi ﷺ ne khwab mein khoon ki ek nehar dekhi jis mein ek aadmi tair raha tha; kinare par khara shakhs jab woh bahar nikalna chahta to us ke munh mein patthar maar kar wapas dhakel deta. Bataya gaya: yeh sood khane wala hai.",
+   "azRef": "Sahih Bukhari 7047, 2085",
+   "bachao": [
+    "Sood wale loan, committee ya account se bachein",
+    "Halal karobar aur Islamic banking talash karein",
+    "Thore halal par sabr — Allah barkat deta hai"
+   ],
+   "sawab": "Allah sood ko mitata hai aur sadqon ko badhata hai.",
+   "sawabRef": "Surah Al-Baqarah 2:276"
+  },
+  {
+   "id": "sharab",
+   "e": "🍺",
+   "scene": "dark",
+   "t": "Sharab aur nasha",
+   "intro": "Har nasha-aawar cheez haraam hai, thori ho ya zyada.",
+   "ar": "إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ",
+   "tr": "Sharab, jua, aastane aur paanse — sab napaak shaitani kaam hain, in se bacho.",
+   "arRef": "Surah Al-Ma'idah 5:90",
+   "azaab": "Jo duniya mein sharab piye aur tauba na kare, woh aakhirat mein (jannat ki) sharab se mehroom rahega. Sharab ke baare mein 10 logon par lanat ki gayi: banane wala, pine wala, pilane wala, bechne wala…",
+   "azRef": "Sahih Bukhari 5575; Jami' Tirmidhi 1295",
+   "bachao": [
+    "Nashe wale doston ki mehfil chhor dein",
+    "Cigarette/naswar/nasha — sab se tauba ka iraada karein",
+    "Zaroorat ho to doctor ya rehab se madad lein"
+   ],
+   "sawab": "Jannat mein aisi pakeeza sharab hai jis se na sar chakrayega na aql jayegi.",
+   "sawabRef": "Surah As-Saffat 37:45-47"
+  },
+  {
+   "id": "walidain",
+   "e": "👨‍👩‍👦",
+   "scene": "scale",
+   "t": "Maa-baap ki nafarmani",
+   "intro": "Allah ki ibadat ke baad sab se bara haq walidain ka hai.",
+   "ar": "فَلَا تَقُل لَّهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا",
+   "tr": "Unhein 'uff' tak na kaho, na jhirko, aur un se izzat se baat karo.",
+   "arRef": "Surah Al-Isra 17:23",
+   "azaab": "Nabi ﷺ ne sab se bare kabeera gunah bataye: Allah ke saath shirk aur walidain ki nafarmani.",
+   "azRef": "Sahih Bukhari 5976",
+   "bachao": [
+    "Roz maa-baap ke paas baithein, haal poochhein",
+    "Unki baat aawaz neechi kar ke sunein",
+    "Un ke liye dua: Rabbir hamhuma kama rabbayani sagheera"
+   ],
+   "sawab": "Ek shakhs ne poochha: logon mein mere achhe sulook ka sab se zyada haqdar kaun? Farmaya: teri maa (3 dafa), phir tera baap.",
+   "sawabRef": "Sahih Bukhari 5971"
+  },
+  {
+   "id": "takabbur",
+   "e": "👑",
+   "scene": "fire",
+   "t": "Takabbur (ghuroor)",
+   "intro": "Haq ko thukrana aur logon ko haqeer samajhna takabbur hai.",
+   "ar": "",
+   "tr": "Jis ke dil mein zarre barabar bhi takabbur hoga, woh jannat mein dakhil nahin hoga.",
+   "arRef": "Sahih Muslim 91",
+   "azaab": "Ghuroor karne wale qayamat ke din chiyonti (cheenti) ki tarah chhote kar ke uthaye jayenge, har taraf se zillat unhein dhanp legi.",
+   "azRef": "Jami' Tirmidhi 2492 (Hasan)",
+   "bachao": [
+    "Salam mein pehal karein, ghareebon ke saath baithein",
+    "Apni ghalti maan lena seekhein",
+    "Har nemat par 'Alhamdulillah' — sab Allah ka diya hai"
+   ],
+   "sawab": "Jo Allah ke liye aajizi ikhtiyar kare, Allah usay buland kar deta hai.",
+   "sawabRef": "Sahih Muslim 2588"
+  },
+  {
+   "id": "rishta",
+   "e": "💔",
+   "scene": "chain",
+   "t": "Rishta todna (qata rehmi)",
+   "intro": "Rishtedaron se ta'alluq jorna Allah ka hukm hai.",
+   "ar": "",
+   "tr": "Rishta todne wala jannat mein dakhil nahin hoga.",
+   "arRef": "Sahih Bukhari 5984",
+   "azaab": "Rishte todne walon par Allah ne lanat farmayi, unhein behra aur un ki aankhon ko andha kar diya.",
+   "azRef": "Surah Muhammad 47:22-23",
+   "bachao": [
+    "Naraaz rishtedar ko pehle khud salam/phone karein",
+    "Eid aur khushi ghami mein zaroor milein"
+   ],
+   "sawab": "Jo chahe ke us ke rizq mein farakhi ho aur umar lambi ho, woh rishtedaron se sila-rehmi kare.",
+   "sawabRef": "Sahih Bukhari 5986"
+  },
+  {
+   "id": "dhoka",
+   "e": "⚖️",
+   "scene": "scale",
+   "t": "Dhoka aur milawat",
+   "intro": "Karobar ya rishton mein dhoka dena momin ki shaan nahin.",
+   "ar": "وَيْلٌ لِّلْمُطَفِّفِينَ",
+   "tr": "Tabahi hai naap tol mein kami karne walon ke liye.",
+   "arRef": "Surah Al-Mutaffifin 83:1",
+   "azaab": "Rasoolullah ﷺ ne farmaya: jo dhoka de woh hum mein se nahin.",
+   "azRef": "Sahih Muslim 102",
+   "bachao": [
+    "Cheez ka aib khud bata dein",
+    "Naap tol poora rakhein",
+    "Wada poora karein"
+   ],
+   "sawab": "Khareedne aur bechne wale agar sach bolein aur (aib) saaf bata dein to un ke saude mein barkat di jati hai.",
+   "sawabRef": "Sahih Bukhari 2079"
+  },
+  {
+   "id": "yateem",
+   "e": "🧒",
+   "scene": "fire",
+   "t": "Yateem ka maal khana",
+   "intro": "Yateem ka haq maarna Allah ko sakht naapasand hai.",
+   "ar": "إِنَّ الَّذِينَ يَأْكُلُونَ أَمْوَالَ الْيَتَامَىٰ ظُلْمًا إِنَّمَا يَأْكُلُونَ فِي بُطُونِهِمْ نَارًا",
+   "tr": "Jo log zulm se yateemon ka maal khate hain, woh apne peton mein aag bhar rahe hain.",
+   "arRef": "Surah An-Nisa 4:10",
+   "azaab": "Woh apne peton mein aag bhar rahe hain aur anqareeb bharakti aag mein dakhil honge.",
+   "azRef": "Surah An-Nisa 4:10",
+   "bachao": [
+    "Wirasat mein sab ka haq poora dein",
+    "Yateem ki madad aur kafalat karein"
+   ],
+   "sawab": "Main aur yateem ki kafalat karne wala jannat mein is tarah honge — aap ﷺ ne do ungliyan mila kar dikhayin.",
+   "sawabRef": "Sahih Bukhari 5304"
+  }
+ ],
+ "neki": [
+  {
+   "id": "tasbeeh",
+   "e": "📿",
+   "scene": "light",
+   "t": "SubhanAllahi wa bihamdihi — 100 dafa",
+   "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+   "sawab": "Jo din mein 100 dafa parhe, us ke gunah maaf kar diye jate hain chahe samandar ki jhaag ke barabar hon.",
+   "ref": "Sahih Bukhari 6405",
+   "kaise": [
+    "Subah ya raat — 2 minute lagte hain",
+    "Siraaj ki tasbeeh se ginti karein"
+   ]
+  },
+  {
+   "id": "durood",
+   "e": "🌹",
+   "scene": "light",
+   "t": "Durood Sharif",
+   "ar": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ",
+   "sawab": "Jo mujh par ek dafa durood bheje, Allah us par 10 rehmatein nazil farmata hai.",
+   "ref": "Sahih Muslim 408",
+   "kaise": [
+    "Har namaz ke baad 10 dafa",
+    "Jumu'ah ke din kasrat se"
+   ]
+  },
+  {
+   "id": "kursi",
+   "e": "🛡️",
+   "scene": "garden",
+   "t": "Har farz namaz ke baad Ayat-ul-Kursi",
+   "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+   "sawab": "Jo har farz namaz ke baad Ayat-ul-Kursi parhe, us ke aur jannat ke darmiyan sirf maut ki rukawat hai.",
+   "ref": "Sunan an-Nasa'i al-Kubra (Sahih — Albani, Sahih al-Jami' 6464)",
+   "kaise": [
+    "Salam pherne ke foran baad",
+    "Sone se pehle bhi — raat bhar hifazat (Bukhari 5010)"
+   ]
+  },
+  {
+   "id": "mulk",
+   "e": "🌙",
+   "scene": "garden",
+   "t": "Raat ko Surah Al-Mulk",
+   "ar": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ",
+   "sawab": "Quran ki ek surat (30 ayaat) ne ek shakhs ki shafa'at ki yahan tak ke woh bakhsh diya gaya — woh Tabarakalladhi (Al-Mulk) hai.",
+   "ref": "Jami' Tirmidhi 2891 (Hasan)",
+   "kaise": [
+    "Isha ke baad ya sone se pehle",
+    "Siraaj ke Quran mein Surah 67"
+   ]
+  },
+  {
+   "id": "sadqa",
+   "e": "🤲",
+   "scene": "light",
+   "t": "Sadqa",
+   "ar": "",
+   "sawab": "Sadqa gunah ko aise bujha deta hai jaise paani aag ko bujhata hai.",
+   "ref": "Jami' Tirmidhi 614 (Sahih)",
+   "kaise": [
+    "Roz thora sa — 10 rupay bhi",
+    "Muskurana bhi sadqa hai (Tirmidhi 1956)"
+   ]
+  },
+  {
+   "id": "quran",
+   "e": "📖",
+   "scene": "light",
+   "t": "Quran ki tilawat",
+   "ar": "",
+   "sawab": "Jo Quran ka ek harf parhe us ke liye ek neki hai, aur har neki 10 ke barabar hai.",
+   "ref": "Jami' Tirmidhi 2910",
+   "kaise": [
+    "Roz kam az kam 1 safha",
+    "Siraaj mein tarjume ke saath"
+   ]
+  },
+  {
+   "id": "istighfar",
+   "e": "💧",
+   "scene": "garden",
+   "t": "Istighfar",
+   "ar": "أَسْتَغْفِرُ اللَّهَ",
+   "sawab": "Apne Rab se maafi maango, woh bohat bakhshne wala hai — tum par baarish barsayega, maal aur aulaad se madad karega, baagh aur nehrein dega.",
+   "ref": "Surah Nuh 71:10-12",
+   "kaise": [
+    "Roz 100 dafa",
+    "Gunah ke foran baad"
+   ]
+  },
+  {
+   "id": "akhlaq",
+   "e": "😊",
+   "scene": "scale",
+   "t": "Achha akhlaq",
+   "ar": "",
+   "sawab": "Qayamat ke din mizaan mein achhe akhlaq se bhari koi cheez nahin hogi.",
+   "ref": "Jami' Tirmidhi 2002 (Sahih)",
+   "kaise": [
+    "Gussa pi jayein",
+    "Narmi se baat karein"
+   ]
+  },
+  {
+   "id": "fajrasr",
+   "e": "🌅",
+   "scene": "light",
+   "t": "Fajr aur Asr ki namaz",
+   "ar": "",
+   "sawab": "Jo do thandi namazein (Fajr aur Asr) parhe, woh jannat mein dakhil hoga.",
+   "ref": "Sahih Bukhari 574",
+   "kaise": [
+    "Fajr ke liye jaldi soyein",
+    "Asr par kaam rok dein"
+   ]
+  },
+  {
+   "id": "ilm",
+   "e": "🎓",
+   "scene": "garden",
+   "t": "Deen ka ilm seekhna",
+   "ar": "",
+   "sawab": "Jo ilm talash karne ke raste par chale, Allah us ke liye jannat ka rasta aasaan kar deta hai.",
+   "ref": "Sahih Muslim 2699",
+   "kaise": [
+    "Roz Siraaj mein ek sabaq",
+    "Jumu'ah ka bayan sunein"
+   ]
+  }
+ ]
+}

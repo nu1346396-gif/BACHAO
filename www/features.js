@@ -534,8 +534,9 @@ async function openBlocker(){
       <div class="row"><button class="chip" id="shInfo">ℹ️ ${T('App info')}</button><button class="chip" id="shBatt">🔋 ${T('Battery: No restrictions')}</button></div>
       <p class="tiny muted">${T('Battery setting "No restrictions" kar dein taake phone Shield ko band na kare.')}</p></div>
     <div class="card"><h3>${T('🚫 Apne alfaaz / websites')}</h3>
-      <p class="tiny muted">${T('Koi khaas lafz, account ka naam ya website jo aap block karna chahte hain (comma se alag). Website ke liye dot ke saath likhein, jaise example.com')}</p>
-      <textarea id="shWords" rows="3" style="width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--txt);font-size:.95rem">${esc(custom.join(', '))}</textarea>
+      <p class="tiny muted">${T('Jitne chahein alfaaz add karein — 500, 1000 ya zyada, koi hadd nahin. Har lafz nayi line mein ya comma se alag. Website ke liye dot ke saath likhein, jaise example.com. Yeh alfaaz poore phone mein har jagah (har app, har dafa) block honge.')}</p>
+      <p class="tiny"><b id="shCount">${custom.length}</b> ${T('alfaaz add hain')}</p>
+      <textarea id="shWords" rows="8" style="width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--txt);font-size:.95rem">${esc(custom.join('\n'))}</textarea>
       <div class="row"><button class="btn" id="shSave">💾 ${T('Save')}</button></div></div>
     <div class="card"><h3>${T('🔒 Data ki hifazat')}</h3><p class="tiny muted">${T('Shield sirf phone ke andar screen ka text check karta hai. Kuch bhi save ya kahin bheja nahin jata — sirf block ki ginti rakhi jati hai.')}</p></div>` : ''}
     <div class="card"><h3>${T('🌐 Doosri deewar: Private DNS')}</h3>
@@ -563,8 +564,9 @@ async function openBlocker(){
     if(q('#shIgA')) q('#shIgA').onclick = () => { if(confirm(T('{0} mein Shield kaam nahin karega. Pakka?', st.lastApp||st.lastPkg))) addTo('ignorePkgs', st.lastPkg.toLowerCase()); };
     if(q('#shIgClear')) q('#shIgClear').onclick = async () => { await Alarm.shieldConfig({ignoreWords:[], ignorePkgs:[]}); toast(T('Saaf ho gaya 🧹')); openBlocker(); };
     if(q('#shSave')) q('#shSave').onclick = async () => {
-      const list = q('#shWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=3).slice(0,200);
-      await Alarm.shieldConfig({custom:list}); toast(T('Save ho gaya 🛡️'));
+      const list = q('#shWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=3);
+      const uniq = [...new Set(list)];
+      await Alarm.shieldConfig({custom:uniq}); q('#shCount').textContent = uniq.length; toast(T('Save ho gaya 🛡️')+' ('+uniq.length+')');
     };
     q('#dnsCopy').onclick = async () => { try{ await navigator.clipboard.writeText(DNS_HOST); toast(T('Copy ho gaya 📋')); }catch(e){ prompt('Copy:', DNS_HOST); } };
     q('#dnsOpen').onclick = async () => { if(Alarm) await Alarm.openPrivateDns(); else toast(T('Yeh sirf Android app mein')); };
