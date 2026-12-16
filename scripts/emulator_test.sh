@@ -5,16 +5,17 @@ PKG=com.siraaj.app
 ACT=com.noorullah.bachao
 RCV=$PKG/$ACT.AlarmReceiver
 mkdir -p shots
-fail(){ echo "❌ TEST FAIL: $1"; adb logcat -d -b crash | tail -60; adb logcat -d | grep -iE "bachao|Capacitor|AndroidRuntime" | tail -80 > shots/log.txt; FAILED=1; }
+fail(){ echo "❌ TEST FAIL: $1"; echo "----- LIVE LOGCAT (aakhri hissa) -----"; grep -iE "FATAL|AndroidRuntime|crash|ANR|lowmemory|lmkd|watchdog|chromium|siraaj|Capacitor|died|signal|OutOfMemory|Killing" shots/live.txt | tail -150; echo "-----"; tail -60 shots/live.txt; adb logcat -d -b crash | tail -60; adb logcat -d | grep -iE "bachao|Capacitor|AndroidRuntime" | tail -80 > shots/log.txt; FAILED=1; }
 FAILED=0
 
 adb install -r Bachao.apk || { echo "install fail"; exit 1; }
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
 adb shell appops set $PKG SCHEDULE_EXACT_ALARM allow || true
 adb logcat -c
+(adb logcat -v time > shots/live.txt 2>&1 &)
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 25
-adb shell pidof $PKG >/dev/null && echo "✅ App khul gayi aur chal rahi hai" || fail "app band ho gayi (crash)"
+timeout 30 adb shell pidof $PKG >/dev/null && echo "✅ App khul gayi aur chal rahi hai" || { fail "app band ho gayi (crash)"; exit 1; }
 adb exec-out screencap -p > shots/1_launch.png
 
 adb shell dumpsys alarm > shots/alarm_dump.txt
