@@ -1,8 +1,16 @@
 {
- "version": 1,
- "announcement": {"id": "welcome1", "active": true, "ro": "Siraaj mein khush aamdeed! Quran, Hadees, Seerat aur bohat kuch — ab teen zubanon mein.", "en": "Welcome to Siraaj! Qur'an, Hadith, Seerah and much more — now in three languages.", "ur": "سراج میں خوش آمدید! قرآن، حدیث، سیرت اور بہت کچھ — اب تین زبانوں میں۔", "link": ""},
+ "version": 2,
+ "announcement": {
+  "id": "welcome1",
+  "active": true,
+  "ro": "Siraaj mein khush aamdeed! Quran, Hadees, Seerat aur bohat kuch — ab teen zubanon mein.",
+  "en": "Welcome to Siraaj! Qur'an, Hadith, Seerah and much more — now in three languages.",
+  "ur": "سراج میں خوش آمدید! قرآن، حدیث، سیرت اور بہت کچھ — اب تین زبانوں میں۔",
+  "link": ""
+ },
  "daily": {},
  "notifications": [],
  "articles": [],
- "latest": {}
+ "latest": {},
+ "adminHash": "50e5bb586c1bdc95d3e6727357921f3d92e1bba1945ce5cd26402592651aea48"
 }
