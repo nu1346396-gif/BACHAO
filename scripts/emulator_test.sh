@@ -5,7 +5,7 @@ PKG=com.siraaj.app
 ACT=com.noorullah.bachao
 RCV=$PKG/$ACT.AlarmReceiver
 mkdir -p shots
-fail(){ echo "❌ TEST FAIL: $1"; echo "----- LIVE LOGCAT (aakhri hissa) -----"; grep -iE "FATAL|AndroidRuntime|crash|ANR|lowmemory|lmkd|watchdog|chromium|siraaj|Capacitor|died|signal|OutOfMemory|Killing" shots/live.txt | tail -150; echo "-----"; tail -60 shots/live.txt; adb logcat -d -b crash | tail -60; adb logcat -d | grep -iE "bachao|Capacitor|AndroidRuntime" | tail -80 > shots/log.txt; FAILED=1; }
+fail(){ echo "❌ TEST FAIL: $1"; echo "----- LIVE LOGCAT (aakhri hissa) -----"; grep -iE "FATAL|AndroidRuntime|crash|ANR|lowmemory|lmkd|watchdog|chromium|siraaj|Capacitor|died|signal|OutOfMemory|Killing" shots/live.txt | tail -150; echo "-----"; tail -60 shots/live.txt; timeout 15 adb logcat -d -b crash | tail -60; timeout 15 adb logcat -d | grep -iE "bachao|Capacitor|AndroidRuntime" | tail -80 > shots/log.txt; FAILED=1; }
 FAILED=0
 
 adb install -r Bachao.apk || { echo "install fail"; exit 1; }
