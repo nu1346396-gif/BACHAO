@@ -524,6 +524,12 @@ async function openBlocker(){
     ${Alarm && st && (JSON.parse(st.ignoreWords||'[]').length || JSON.parse(st.ignorePkgs||'[]').length) ? `<div class="card"><h3>${T('✋ Ignore list')}</h3>
       <p class="tiny muted no-tr">${esc([...JSON.parse(st.ignoreWords||'[]'), ...JSON.parse(st.ignorePkgs||'[]')].join(', '))}</p>
       <div class="row"><button class="chip" id="shIgClear">🧹 ${T('Ignore list saaf karein')}</button></div></div>` : ''}
+    ${Alarm && st && st.enabled ? `<div class="card"><h3>📱 ${T('Kin apps par Shield na chale?')}</h3>
+      <p class="small">${T('Kisi khaas app (jaise bank, office, padhai ki app) ko Shield se azaad karna ho to yahan se chunein. Baaqi sab apps mein Shield chalta rahega.')}</p>
+      <p class="tiny"><b>${JSON.parse(st.ignorePkgs||'[]').length}</b> ${T('apps azaad hain')}</p>
+      <div class="row"><button class="btn" id="shApps">📱 ${T('Apps chunein')}</button></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+      <label class="switch"><input type="checkbox" id="shOnOff" ${st.on?'checked':''}><span class="sl"></span><span><b>${T('Shield ON / OFF')}</b> <small class="muted">${T('(poori tarah band karna ho to)')}</small></span></label></div>` : ''}
     ${Alarm ? `<div class="card shield-always"><h3>🔒 ${T('Hamesha chalu rakhein (zaroori)')}</h3>
       <p class="small">${T('Xiaomi/POCO phone app band karne par Shield ko bhi band kar dete hain. Yeh 3 kaam ek dafa kar lein — phir Shield app band ho, internet band ho ya phone restart ho, hamesha chalega:')}</p>
       <ol class="steps small">
@@ -570,6 +576,16 @@ async function openBlocker(){
     if(q('#shBatt')) q('#shBatt').onclick = () => Alarm.openBattery();
     if(q('#shBatt2')) q('#shBatt2').onclick = () => Alarm.openBattery();
     if(q('#shAuto')) q('#shAuto').onclick = () => Alarm.openAutostart();
+    if(q('#shApps')) q('#shApps').onclick = () => openShieldApps();
+    if(q('#shOnOff')) q('#shOnOff').onchange = async e => {
+      if(!e.target.checked){
+        if(!confirm(T('Shield band karna chahte hain? Shaitan isi lamhe ka intezar karta hai. 10 second ruk kar sochiye…'))){ e.target.checked = true; return; }
+        toast(T('10 second… Astaghfirullah parhiye')); e.target.disabled = true;
+        await new Promise(r=>setTimeout(r,10000)); e.target.disabled = false;
+        if(!confirm(T('Pakka band karein?'))){ e.target.checked = true; return; }
+      }
+      await Alarm.shieldConfig({on:e.target.checked}); toast(e.target.checked ? '🛡️ '+T('Shield ON') : T('Shield band — Allah aap ki hifazat kare')); renderShieldCard();
+    };
     const addTo = async (key, val) => { let arr=[]; try{ arr=JSON.parse(st[key]||'[]'); }catch(e){} if(!arr.includes(val)) arr.push(val); await Alarm.shieldConfig({[key]:arr}); toast(T('Theek kar diya ✅')); openBlocker(); };
     if(q('#shIgW')) q('#shIgW').onclick = () => { if(confirm(T('"{0}" ab block nahin hoga. Pakka?', st.lastHit))) addTo('ignoreWords', st.lastHit); };
     if(q('#shIgA')) q('#shIgA').onclick = () => { if(confirm(T('{0} mein Shield kaam nahin karega. Pakka?', st.lastApp||st.lastPkg))) addTo('ignorePkgs', st.lastPkg.toLowerCase()); };
@@ -582,6 +598,22 @@ async function openBlocker(){
     q('#dnsCopy').onclick = async () => { try{ await navigator.clipboard.writeText(DNS_HOST); toast(T('Copy ho gaya 📋')); }catch(e){ prompt('Copy:', DNS_HOST); } };
     q('#dnsOpen').onclick = async () => { if(Alarm) await Alarm.openPrivateDns(); else toast(T('Yeh sirf Android app mein')); };
   });
+}
+/* Shield se azaad apps */
+async function openShieldApps(){
+  let apps = [], st = await shieldStat(); let ign = []; try{ ign = JSON.parse(st.ignorePkgs||'[]'); }catch(e){}
+  FX.open(T('📱 Shield se azaad apps'), `<p class="muted small center">⏳ ${T('Apps load ho rahi hain…')}</p>`);
+  try{ apps = (await Alarm.listApps()).apps || []; }catch(e){ return toast(T('Apps ki list nahin mili')); }
+  const draw = (f='') => FX.open(T('📱 Shield se azaad apps'), `
+    <p class="small">${T('Jin apps par ✔ lagayenge, un mein Shield kuch block nahin karega. Social media aur browser ko azaad na karein.')}</p>
+    <input id="saQ" placeholder="🔎 ${T('App dhoondein')}" value="${esc(f)}" style="width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--txt);margin:8px 0">
+    <div class="sa-list">${apps.filter(a=>!f || a.label.toLowerCase().includes(f.toLowerCase())).map(a=>`<label class="sa-row"><span class="sa-ic">${esc((a.label||'?')[0].toUpperCase())}</span><span class="sa-n"><b class="no-tr">${esc(a.label)}</b><small class="no-tr">${esc(a.pkg)}</small></span><input type="checkbox" data-pkg="${esc(a.pkg)}" ${ign.includes(a.pkg.toLowerCase())?'checked':''}></label>`).join('')}</div>
+    <div class="row center" style="position:sticky;bottom:0;padding:10px 0"><button class="btn" id="saSave">💾 ${T('Save')} (<span id="saN">${ign.length}</span>)</button></div>`, b=>{
+    const q = b.querySelector('#saQ'); q.oninput = () => { clearTimeout(q._t); q._t = setTimeout(()=>{ draw(q.value); const n=document.getElementById('saQ'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } }, 250); };
+    b.querySelectorAll('[data-pkg]').forEach(c=>c.onchange=()=>{ const p=c.dataset.pkg.toLowerCase(); if(c.checked){ if(!ign.includes(p)) ign.push(p); } else ign = ign.filter(x=>x!==p); b.querySelector('#saN').textContent = ign.length; });
+    b.querySelector('#saSave').onclick = async () => { await Alarm.shieldConfig({ignorePkgs:ign}); toast(T('Save ho gaya ✅')); openBlocker(); };
+  });
+  draw();
 }
 /* Home par Shield ka card — jab tak ON na ho, yaad dilata rahe */
 async function renderShieldCard(){

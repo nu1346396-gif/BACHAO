@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siraaj — Islamic App | Quran, Namaz, Bachao Shield | Free Download</title>
+<meta name="description" content="Siraaj: Quran tarjume ke saath, namaz ke auqaat, Bachao Shield (gandi cheezon se hifazat), Aakhirat ka Safar animation, Ibadat Tracker, Quiz — Roman Urdu, اردو aur English mein. Bilkul free.">
+<meta name="theme-color" content="#0b3d33">
+<meta property="og:title" content="Siraaj — Noor-e-Hidayat 🪔">
+<meta property="og:description" content="Ek hi app mein Quran, namaz, gunah se hifazat, Jannat-Jahannam ke manazir, quiz aur bohat kuch. Free download.">
+<meta property="og:image" content="shots/w_s2_jannat.jpg">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f2fbf7;background:radial-gradient(120% 70% at 80% -10%,#1ba886 0%,transparent 55%),linear-gradient(170deg,#0f5c4d,#0b3d33 40%,#061f1a);min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.stars i{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff6d6;box-shadow:0 0 8px #ffe29a;animation:tw 3s ease-in-out infinite;z-index:-1}
+@keyframes tw{50%{opacity:.15}}
+header{padding:56px 0 30px;text-align:center}
+.logo{width:110px;height:110px;border-radius:28px;box-shadow:0 0 0 8px rgba(255,226,154,.12),0 20px 50px rgba(0,0,0,.45);animation:pop 1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-25deg)}}
+h1{font-size:clamp(2.4rem,8vw,4rem);font-weight:900;margin-top:16px;background:linear-gradient(90deg,#fff,#ffe29a,#e8b54d,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;color:#ffe29a;font-size:1.4rem;margin-top:4px}
+.tag{max-width:620px;margin:14px auto 0;color:#cfe9df;line-height:1.6}
+.dl{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:18px 30px;border-radius:999px;font-weight:800;font-size:1.15rem;text-decoration:none;color:#2b2006;background:linear-gradient(135deg,#ffe29a,#e8b54d);box-shadow:0 12px 36px rgba(232,181,77,.45);position:relative;overflow:hidden;animation:pulse 2.2s ease-in-out infinite}
+.dl::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);background-size:250% 100%;animation:sh 2.5s linear infinite}
+@keyframes pulse{50%{box-shadow:0 12px 36px rgba(232,181,77,.45),0 0 0 12px rgba(232,181,77,.12)}}
+.meta{margin-top:12px;font-size:.85rem;color:#a9cfc3}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.badges span{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.82rem}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:30px 4px 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:0 0 auto;width:220px;border-radius:26px;scroll-snap-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45);border:2px solid rgba(255,226,154,.25)}
+h2{font-size:1.6rem;text-align:center;margin:36px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.f{padding:20px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.f i{font-style:normal;font-size:2rem}.f b{display:block;margin:8px 0 4px;font-size:1.05rem}.f p{color:#cfe9df;font-size:.9rem;line-height:1.55}
+.steps{counter-reset:s;display:grid;gap:10px;max-width:640px;margin:0 auto}
+.steps li{list-style:none;counter-increment:s;padding:14px 16px 14px 58px;border-radius:18px;background:rgba(0,0,0,.2);position:relative;line-height:1.5}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#ffe29a,#e8b54d);color:#2b2006}
+.share{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0}
+.share a,.share button{padding:12px 20px;border-radius:999px;border:0;font-weight:700;text-decoration:none;cursor:pointer;font-size:.95rem}
+.wa{background:#25d366;color:#062a16}.fb{background:#1877f2;color:#fff}.cp{background:rgba(255,255,255,.12);color:#fff}
+footer{text-align:center;padding:30px 0 50px;color:#a9cfc3;font-size:.85rem;line-height:1.8}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+<header>
+  <img class="logo" src="icons/icon-512.png" alt="Siraaj">
+  <h1>Siraaj</h1>
+  <div class="ur">نورِ ہدایت — Noor-e-Hidayat</div>
+  <p class="tag">Quran, namaz, Bachao Shield, Jannat aur Jahannam ke manazir, Ibadat Tracker aur Islamic Quiz — sab kuch ek hi app mein. Roman Urdu, اردو aur English. <b>Bilkul free, koi ad nahin.</b></p>
+  <a class="dl" id="dl" href="https://github.com/nu1346396-gif/BACHAO/releases/latest/download/Siraaj.apk">⬇️ Download karein (Android)</a>
+  <p class="meta" id="ver">Android 6+ • ~28 MB • Free</p>
+  <div class="badges"><span>🔒 Koi data bahar nahin</span><span>🚫 Koi ad nahin</span><span>📶 Offline bhi chalti hai</span><span>🔄 App ke andar update</span></div>
+</header>
+
+<div class="shots reveal">
+  <img src="shots/w_s1_home.jpg" alt="Home" loading="lazy"><img src="shots/w_s2_jannat.jpg" alt="Jannat" loading="lazy"><img src="shots/w_s3_azaab.jpg" alt="Azaab" loading="lazy"><img src="shots/w_s4_tracker.jpg" alt="Tracker" loading="lazy"><img src="shots/w_s5_quiz.jpg" alt="Quiz" loading="lazy"><img src="shots/w_s6_shield.jpg" alt="Shield" loading="lazy"><img src="shots/w_s7_kalme.jpg" alt="Kalme" loading="lazy">
+</div>
+
+<h2 class="reveal">✨ App mein kya hai?</h2>
+<div class="grid">
+  <div class="f reveal"><i>🛡️</i><b>Bachao Shield</b><p>Poore phone mein (Facebook, YouTube, Chrome…) gandi website ya alfaaz aate hi screen band, aur Allah ka naam, Quran ki ayat aur Hadees.</p></div>
+  <div class="f reveal"><i>🎬</i><b>Aakhirat ka Safar</b><p>Gunah aur azaab, nekiyan aur sawab, Jannat, Jahannam, Qabr aur Qayamat ke manazir — animation aur AI awaaz ke saath.</p></div>
+  <div class="f reveal"><i>📖</i><b>Quran-e-Kareem</b><p>Tarjume aur tilawat ke saath, search, Hadees, Seerat, Sahaba ke waqiat aur Duaen.</p></div>
+  <div class="f reveal"><i>🕌</i><b>Namaz ke auqaat</b><p>Har shehar ke liye, azaan ki yaad-dihani, Qibla compass, Hijri calendar.</p></div>
+  <div class="f reveal"><i>📊</i><b>Ibadat Tracker</b><p>Namaz, roza, Quran, azkar — streak, badges, Sehri/Iftar timer.</p></div>
+  <div class="f reveal"><i>🧠</i><b>Quiz aur Games</b><p>Rozana quiz, speed round, bachon ka quiz, Asma-ul-Husna ki jodiyan.</p></div>
+  <div class="f reveal"><i>🆘</i><b>SOS + Streak</b><p>Gunah ki khwahish ke waqt foran madad, saaf dinon ki ginti, hisaab ka saathi.</p></div>
+  <div class="f reveal"><i>🎨</i><b>Khoobsurat design</b><p>5 rang, background animations, sukoon ki awaazein — Roman Urdu, اردو, English.</p></div>
+</div>
+
+<h2 class="reveal">📲 Install kaise karein?</h2>
+<ol class="steps reveal">
+  <li>Upar <b>"Download karein"</b> dabayein (Chrome mein kholein).</li>
+  <li>Download hone ke baad <b>Siraaj.apk</b> par tap karein.</li>
+  <li>Phone poochhe to <b>"Allow from this source"</b> ON karein aur <b>Install</b> dabayein.</li>
+  <li>Play Protect roke to <b>"More details → Install anyway"</b> dabayein.</li>
+  <li>Bas! Aage ke sab update app ke andar khud aa jayenge.</li>
+</ol>
+
+<div class="share reveal">
+  <a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp par share</a>
+  <a class="fb" id="fb" target="_blank" rel="noopener">Facebook par share</a>
+  <button class="cp" id="cp">🔗 Link copy</button>
+</div>
+
+<footer>
+  🪔 Siraaj — “Allah ki raah mein ek chiragh”<br>
+  <a href="privacy.html">Privacy Policy</a> • <a href="index.html">Web version kholein</a> • <a href="https://github.com/nu1346396-gif/BACHAO">Source</a><br>
+  Allah hum sab ki hifazat farmaye 🤲
+</footer>
+</div>
+<script>
+(function(){
+  var s=document.getElementById('stars');
+  for(var i=0;i<40;i++){ var e=document.createElement('i'); e.style.left=(i*37%100)+'%'; e.style.top=(i*53%100)+'%'; e.style.animationDelay=(i%7*0.4)+'s'; s.appendChild(e); }
+  var url=location.href.split('#')[0], msg='🪔 Siraaj — Quran, namaz, Bachao Shield, Jannat ke manazir aur bohat kuch, ek hi free app mein. Download karein: '+url;
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  document.getElementById('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+  document.getElementById('cp').onclick=function(){ try{ navigator.clipboard.writeText(url); this.textContent='✅ Copy ho gaya'; }catch(e){ prompt('Link:',url); } };
+  fetch('version.json').then(function(r){return r.json()}).then(function(v){ if(v&&v.name) document.getElementById('ver').textContent='Version '+v.name+' • Android 6+ • ~28 MB • Free'; }).catch(function(){});
+  var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(x){ io.observe(x); });
+})();
+</script>
+</body>
+</html>

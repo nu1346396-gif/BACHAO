@@ -131,7 +131,7 @@ const L3 = (obj, key, label, rows=2) => `<label class="lbl">${label}</label>` + 
 function renderAdmin(){
   draft.announcement = draft.announcement || {id:'', active:false};
   draft.daily = draft.daily || {}; draft.notifications = draft.notifications || []; draft.articles = draft.articles || []; draft.latest = draft.latest || {};
-  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['popup','💬 App khulte hi paigham'],['design','🎨 Design'],['azaab','🎬 Gunah/Jannat/Aakhirat'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 Password/Token']];
+  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['popup','💬 App khulte hi paigham'],['design','🎨 Design'],['quiz','❓ Quiz'],['azaab','🎬 Gunah/Jannat/Aakhirat'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 Password/Token']];
   let body='';
   if(adTab==='ann') body = `<label class="switch"><input type="checkbox" id="adAnnOn" ${draft.announcement.active?'checked':''}><span class="sl"></span><span>Elaan sab ko dikhayein</span></label>${L3(draft.announcement,'announcement','Elaan ka text',2)}<label class="lbl">Link (ikhtiyari)</label><input class="adin1" id="adAnnLink" value="${esc(draft.announcement.link||'')}" placeholder="https://...">`;
   if(adTab==='daily') body = `${L3(draft.daily,'daily','Home par "Aaj ka paigham" (khaali chhorein to app ka apna)',3)}<label class="lbl">Arabic (ikhtiyari)</label><textarea class="adin1 arabic-in" id="adDailyAr" rows="2">${esc(draft.daily.ar||'')}</textarea><label class="lbl">Hawala</label><input class="adin1" id="adDailyRef" value="${esc(draft.daily.ref||'')}">`;
@@ -141,6 +141,19 @@ function renderAdmin(){
     + `<label class="switch"><input type="checkbox" id="adPushGo"><span class="sl"></span><span>Publish par yeh paigham sab ko bhejein (24 ghante tak)</span></label>${P.id?`<p class="muted tiny">Pichhla bheja gaya: ${esc(P.id)}</p>`:''}`; }
   if(adTab==='art') body = `<p class="muted small">Naye mazameen / waqiat / duaen — sab phones ke "Ilm" mein 🆕 Naya content mein aa jayenge.</p>` + draft.articles.map((a,i)=>`<div class="card adcard"><b>${esc(tri(a.title)||'Naya mazmoon')}</b> <button class="chip" data-editart="${i}">✏️</button><button class="chip" data-delart="${i}">🗑️</button></div>`).join('') + `<button class="chip" id="adAddArt">+ Naya mazmoon</button><div id="adArtEdit"></div>`;
   if(adTab==='azaab') body = adAzaabHtml();
+  if(adTab==='quiz'){ const Z = draft.quiz = draft.quiz || {questions:[]}; Z.questions = Z.questions || [];
+    const tq = q => (q.q && (q.q.ro||q.q.en||q.q.ur)) || '—';
+    let ed = ''; const qq = Z.questions[qzEdit];
+    if(qq){ const oL = {ro:(qq.o&&qq.o.ro||[]).join('\n'), en:(qq.o&&qq.o.en||[]).join('\n'), ur:(qq.o&&qq.o.ur||[]).join('\n')};
+      ed = `<div class="card adcard"><b>✏️ Sawal ${qzEdit+1}</b>${L3(qq.q||{},'qzq','Sawal',2)}${L3(oL,'qzo','4 jawab (har jawab nayi line mein — tarteeb teeno zubanon mein ek jaisi)',4)}
+        <label class="lbl">Sahi jawab kaun sa hai?</label><select class="adin1" id="qzA">${[0,1,2,3].map(i=>`<option value="${i}" ${(+qq.a||0)===i?'selected':''}>${i+1}${['st','nd','rd','th'][i]} (line ${i+1})</option>`).join('')}</select>
+        <label class="lbl">Mauzoo</label><select class="adin1" id="qzC">${['quran','nabi','sahaba','anbiya','ibadat','aqeedah','akhlaq'].map(c=>`<option ${qq.cat===c?'selected':''}>${c}</option>`).join('')}</select>
+        <label class="switch"><input type="checkbox" id="qzK" ${qq.kid?'checked':''}><span class="sl"></span><span>Bachon ke liye aasan</span></label>
+        ${L3(qq.x||{},'qzx','Wazahat / hawala (ikhtiyari)',2)}<div class="row"><button class="chip" id="qzDone">✅ Done</button></div></div>`; }
+    body = `<p class="muted small">Yahan naye quiz sawal add karein — publish ke baad sab users ke "Quiz aur Games" mein aa jayenge. App ke apne 41 sawal bhi saath chalte rahenge.</p>
+      <label class="switch"><input type="checkbox" id="qzRep" ${Z.replace?'checked':''}><span class="sl"></span><span>Sirf mere (admin ke) sawal dikhayein</span></label>
+      ${Z.questions.map((q,i)=>`<div class="card adcard"><b>${i+1}. ${esc(tq(q))}</b><br><button class="chip" data-qze="${i}">✏️</button><button class="chip" data-qzd="${i}">🗑️</button></div>${qzEdit===i?ed:''}`).join('')}
+      <button class="chip" id="qzAdd">+ Naya sawal</button>`; }
   if(adTab==='design'){ const U = draft.ui = draft.ui || {}; body = `<p class="muted small">Sab users ke liye default design (jo user khud Settings mein badal le, us ke liye uska apna).</p>
     <label class="lbl">Rang (theme)</label><select class="adin1" id="adUiPal">${[['emerald','💚 Zumurrud (Hara)'],['midnight','🌙 Raat aur Sona'],['royal','👑 Shahi Jamni'],['sunset','🌅 Maghrib'],['ocean','🌊 Samandar']].map(([v,l])=>`<option value="${v}" ${(U.palette||'emerald')===v?'selected':''}>${l}</option>`).join('')}</select>
     <label class="lbl">Background animation</label><select class="adin1" id="adUiFx">${[['stars','✨ Sitare'],['lanterns','🏮 Qandeel'],['noor','🌟 Noor ke zarre'],['rain','💧 Rehmat ki boondein'],['off','⭕ Band']].map(([v,l])=>`<option value="${v}" ${(U.bgfx||'stars')===v?'selected':''}>${l}</option>`).join('')}</select>
@@ -172,11 +185,16 @@ function renderAdmin(){
   on('#adPwSave', async ()=>{ const v=($('#adNewPw').value||'').trim(); if(v.length<4) return toast('Kam az kam 4 huroof'); const h = await sha256('siraaj-admin-v1:'+v); draft.adminHash = h; localStorage.setItem('siraaj_admin_hash', h); toast('✅ Password set — ab Publish dabayein'); });
   on('#adPopTest', ()=>{ collect(); window.showPopup && window.showPopup(draft.popup, true); });
   if(adTab==='azaab') bindAzaab();
+  if(adTab==='quiz'){ const reQ=()=>{ collect(); renderAdmin(); };
+    $$('[data-qze]').forEach(b=>b.onclick=()=>{ collect(); qzEdit = qzEdit===+b.dataset.qze ? -1 : +b.dataset.qze; renderAdmin(); });
+    $$('[data-qzd]').forEach(b=>b.onclick=()=>{ if(confirm('Delete?')){ collect(); draft.quiz.questions.splice(+b.dataset.qzd,1); qzEdit=-1; renderAdmin(); } });
+    on('#qzAdd', ()=>{ collect(); draft.quiz.questions.push({id:'a'+Date.now(), cat:'ibadat', a:0, q:{}, o:{ro:[],en:[],ur:[]}, x:{}}); qzEdit = draft.quiz.questions.length-1; renderAdmin(); });
+    on('#qzDone', ()=>{ collect(); qzEdit=-1; renderAdmin(); }); }
   const sw=$('#adShWords'); if(sw) sw.oninput=()=>{ $('#adShCount').textContent = sw.value.split(/[,\n]/).map(x=>x.trim()).filter(x=>x.length>=2).length; };
 }
 
 /* ------------------------------------------------------------------ Gunah / Azaab / Jannat / Jahannam / Qayamat editor */
-let azKind = 'gunah', azEdit = -1, azEdLang = 'ro';
+let azKind = 'gunah', azEdit = -1, azEdLang = 'ro', qzEdit = -1;
 const AZ_KINDS = [['gunah','🔥 Gunah'],['neki','🌟 Nekiyan'],['jannat','🌴 Jannat'],['jahannam','🌋 Jahannam'],['qayamat','⏳ Qabr/Qayamat']];
 const AZ_SCENES = [['fire','🔥 Aag'],['boil','♨️ Khaulta paani'],['grave','⚰️ Qabr'],['river','🩸 Khoon ki nehar'],['stone','🪨 Patthar'],['pain','⚠️ Takleef'],['dark','🌑 Andhera'],['chain','⛓️ Zanjeer'],['scale','⚖️ Mizaan'],['sun','☀️ Hashr ka suraj'],['bridge','🌉 Pul-Siraat'],['light','✨ Noor'],['garden','🌳 Jannat ka baagh'],['palace','🏰 Jannat ka mahal']];
 const AZ_FIELDS = {
@@ -273,6 +291,11 @@ function editArt(i){
 function collect(){
   const g = id => $(id);
   if(typeof collectAz==='function' && !window.__azSkip) collectAz();
+  if(g('#qzRep')){ const Z = draft.quiz = draft.quiz || {questions:[]}; Z.replace = g('#qzRep').checked;
+    const qq = Z.questions[qzEdit]; if(qq && g('#qzA')){ qq.q = qq.q||{}; $$('[data-k="qzq"]').forEach(t=>qq.q[t.dataset.l]=t.value);
+      qq.o = {}; $$('[data-k="qzo"]').forEach(t=>qq.o[t.dataset.l]=t.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4));
+      qq.x = qq.x||{}; $$('[data-k="qzx"]').forEach(t=>qq.x[t.dataset.l]=t.value);
+      qq.a = +g('#qzA').value; qq.cat = g('#qzC').value; qq.kid = g('#qzK').checked; } }
   if(g('#adUiPal')){ const U = draft.ui = draft.ui || {}; U.palette = g('#adUiPal').value; U.bgfx = g('#adUiFx').value; U.greet = U.greet || {}; $$('[data-k="uigreet"]').forEach(t=>U.greet[t.dataset.l]=t.value); }
   if(g('#adPopE')){ const P = draft.popup = draft.popup || {}; P.active = g('#adPopOn').checked; P.e = g('#adPopE').value; P.link = g('#adPopLink').value.trim(); P.every = g('#adPopEvery').value; P.anim = g('#adPopAnim').value;
     ['title','text','btn'].forEach(f=>{ P[f] = P[f]||{}; $$(`[data-k="pop${f}"]`).forEach(t=>P[f][t.dataset.l]=t.value); }); P.id = 'p'+[P.title&&P.title.ro, P.text&&P.text.ro, P.text&&P.text.en].join('|').length+'-'+(P.text&&(P.text.ro||P.text.en||'')).slice(0,20); }

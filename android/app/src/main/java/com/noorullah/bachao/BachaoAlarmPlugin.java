@@ -409,6 +409,32 @@ public class BachaoAlarmPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Phone ki apps ki list (Shield se azaad karne ke liye) */
+    @PluginMethod
+    public void listApps(PluginCall call) {
+        new Thread(() -> {
+            try {
+                android.content.pm.PackageManager pm = getContext().getPackageManager();
+                Intent i = new Intent(Intent.ACTION_MAIN); i.addCategory(Intent.CATEGORY_LAUNCHER);
+                java.util.List<android.content.pm.ResolveInfo> l = pm.queryIntentActivities(i, 0);
+                java.util.TreeMap<String, String> m = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+                for (android.content.pm.ResolveInfo r : l) {
+                    String pkg = r.activityInfo.packageName;
+                    if (pkg.equals(getContext().getPackageName())) continue;
+                    m.put(String.valueOf(r.loadLabel(pm)) + "\t" + pkg, pkg);
+                }
+                JSONArray arr = new JSONArray();
+                for (java.util.Map.Entry<String, String> e : m.entrySet()) {
+                    JSObject o = new JSObject();
+                    o.put("label", e.getKey().split("\t")[0]);
+                    o.put("pkg", e.getValue());
+                    arr.put(o);
+                }
+                JSObject res = new JSObject(); res.put("apps", arr); call.resolve(res);
+            } catch (Exception ex) { call.reject(ex.getMessage()); }
+        }).start();
+    }
+
     private JSObject shieldObj(Context c) {
         android.content.SharedPreferences sp = ShieldService.prefs(c);
         JSObject o = new JSObject();

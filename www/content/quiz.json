@@ -1,0 +1,1439 @@
+{
+ "questions": [
+  {
+   "id": "q1",
+   "cat": "quran",
+   "kid": true,
+   "q": {
+    "ro": "Quran-e-Kareem mein kitni surtein hain?",
+    "en": "How many surahs are in the Quran?",
+    "ur": "قرآن کریم میں کتنی سورتیں ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "114",
+     "110",
+     "120",
+     "99"
+    ],
+    "en": [
+     "114",
+     "110",
+     "120",
+     "99"
+    ],
+    "ur": [
+     "114",
+     "110",
+     "120",
+     "99"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Quran mein 114 surtein hain.",
+    "en": "The Quran has 114 surahs."
+   }
+  },
+  {
+   "id": "q2",
+   "cat": "quran",
+   "kid": true,
+   "q": {
+    "ro": "Quran ki pehli surat kaun si hai?",
+    "en": "Which is the first surah of the Quran?",
+    "ur": "قرآن کی پہلی سورت کون سی ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Al-Fatiha",
+     "Al-Baqarah",
+     "An-Nas",
+     "Al-Ikhlas"
+    ],
+    "en": [
+     "Al-Fatiha",
+     "Al-Baqarah",
+     "An-Nas",
+     "Al-Ikhlas"
+    ],
+    "ur": [
+     "الفاتحہ",
+     "البقرہ",
+     "الناس",
+     "الاخلاص"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Al-Fatiha Quran ka aaghaz hai.",
+    "en": "Al-Fatiha opens the Quran."
+   }
+  },
+  {
+   "id": "q3",
+   "cat": "quran",
+   "kid": false,
+   "q": {
+    "ro": "Quran ki sab se lambi surat kaun si hai?",
+    "en": "Which is the longest surah?",
+    "ur": "قرآن کی سب سے لمبی سورت کون سی ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Al-Baqarah",
+     "Al-Imran",
+     "An-Nisa",
+     "Yasin"
+    ],
+    "en": [
+     "Al-Baqarah",
+     "Al-Imran",
+     "An-Nisa",
+     "Yasin"
+    ],
+    "ur": [
+     "البقرہ",
+     "آل عمران",
+     "النساء",
+     "یٰسین"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Al-Baqarah mein 286 ayaat hain.",
+    "en": "Al-Baqarah has 286 verses."
+   }
+  },
+  {
+   "id": "q4",
+   "cat": "quran",
+   "kid": false,
+   "q": {
+    "ro": "Quran ki sab se chhoti surat kaun si hai?",
+    "en": "Which is the shortest surah?",
+    "ur": "قرآن کی سب سے چھوٹی سورت کون سی ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Al-Kawthar",
+     "Al-Asr",
+     "Al-Ikhlas",
+     "An-Nasr"
+    ],
+    "en": [
+     "Al-Kawthar",
+     "Al-Asr",
+     "Al-Ikhlas",
+     "An-Nasr"
+    ],
+    "ur": [
+     "الکوثر",
+     "العصر",
+     "الاخلاص",
+     "النصر"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Al-Kawthar mein sirf 3 ayaat hain.",
+    "en": "Al-Kawthar has only 3 verses."
+   }
+  },
+  {
+   "id": "q5",
+   "cat": "quran",
+   "kid": true,
+   "q": {
+    "ro": "Quran kis mahine mein nazil hona shuru hua?",
+    "en": "In which month did the Quran begin to be revealed?",
+    "ur": "قرآن کس مہینے میں نازل ہونا شروع ہوا؟"
+   },
+   "o": {
+    "ro": [
+     "Ramazan",
+     "Shaban",
+     "Muharram",
+     "Rajab"
+    ],
+    "en": [
+     "Ramadan",
+     "Sha'ban",
+     "Muharram",
+     "Rajab"
+    ],
+    "ur": [
+     "رمضان",
+     "شعبان",
+     "محرم",
+     "رجب"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Al-Baqarah 2:185 — Ramazan mein Quran nazil hua.",
+    "en": "Al-Baqarah 2:185 — the Quran was revealed in Ramadan."
+   }
+  },
+  {
+   "id": "q6",
+   "cat": "quran",
+   "kid": false,
+   "q": {
+    "ro": "Quran ke kitne pare (juz) hain?",
+    "en": "How many juz are in the Quran?",
+    "ur": "قرآن کے کتنے پارے ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "30",
+     "40",
+     "20",
+     "60"
+    ],
+    "en": [
+     "30",
+     "40",
+     "20",
+     "60"
+    ],
+    "ur": [
+     "30",
+     "40",
+     "20",
+     "60"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Quran 30 paron mein taqseem hai.",
+    "en": "The Quran is divided into 30 juz."
+   }
+  },
+  {
+   "id": "q7",
+   "cat": "quran",
+   "kid": false,
+   "q": {
+    "ro": "Kis surat ko 'Quran ka dil' kaha jata hai?",
+    "en": "Which surah is often called the 'heart of the Quran'?",
+    "ur": "کس سورت کو 'قرآن کا دل' کہا جاتا ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Yasin",
+     "Ar-Rahman",
+     "Al-Mulk",
+     "Al-Kahf"
+    ],
+    "en": [
+     "Yasin",
+     "Ar-Rahman",
+     "Al-Mulk",
+     "Al-Kahf"
+    ],
+    "ur": [
+     "یٰسین",
+     "الرحمٰن",
+     "الملک",
+     "الکہف"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Yasin ko mashhoor taur par Quran ka dil kaha jata hai.",
+    "en": "Surah Yasin is commonly called the heart of the Quran."
+   }
+  },
+  {
+   "id": "q8",
+   "cat": "quran",
+   "kid": false,
+   "q": {
+    "ro": "Kaun si surat 'Bismillah' ke baghair shuru hoti hai?",
+    "en": "Which surah does not begin with Bismillah?",
+    "ur": "کون سی سورت بسم اللہ کے بغیر شروع ہوتی ہے؟"
+   },
+   "o": {
+    "ro": [
+     "At-Tawbah",
+     "Al-Anfal",
+     "Yunus",
+     "Hud"
+    ],
+    "en": [
+     "At-Tawbah",
+     "Al-Anfal",
+     "Yunus",
+     "Hud"
+    ],
+    "ur": [
+     "التوبہ",
+     "الانفال",
+     "یونس",
+     "ہود"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah At-Tawbah (9) Bismillah ke baghair hai.",
+    "en": "Surah At-Tawbah (9) has no Bismillah."
+   }
+  },
+  {
+   "id": "q9",
+   "cat": "quran",
+   "kid": false,
+   "q": {
+    "ro": "Surah Al-Ikhlas Quran ke kitne hisse ke barabar hai?",
+    "en": "Surah Al-Ikhlas equals what part of the Quran?",
+    "ur": "سورۃ الاخلاص قرآن کے کتنے حصے کے برابر ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Ek tihai (1/3)",
+     "Aadha",
+     "Chautha hissa",
+     "Poora"
+    ],
+    "en": [
+     "One third",
+     "Half",
+     "One quarter",
+     "All of it"
+    ],
+    "ur": [
+     "ایک تہائی",
+     "آدھا",
+     "چوتھائی",
+     "پورا"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Sahih Bukhari 5013.",
+    "en": "Sahih Bukhari 5013."
+   }
+  },
+  {
+   "id": "q10",
+   "cat": "nabi",
+   "kid": true,
+   "q": {
+    "ro": "Hamare Nabi ﷺ kis shehar mein paida hue?",
+    "en": "In which city was the Prophet ﷺ born?",
+    "ur": "ہمارے نبی ﷺ کس شہر میں پیدا ہوئے؟"
+   },
+   "o": {
+    "ro": [
+     "Makkah",
+     "Madinah",
+     "Taif",
+     "Yerushalem"
+    ],
+    "en": [
+     "Makkah",
+     "Madinah",
+     "Taif",
+     "Jerusalem"
+    ],
+    "ur": [
+     "مکہ",
+     "مدینہ",
+     "طائف",
+     "بیت المقدس"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Nabi ﷺ Makkah mein Aam-ul-Feel mein paida hue.",
+    "en": "He ﷺ was born in Makkah in the Year of the Elephant."
+   }
+  },
+  {
+   "id": "q11",
+   "cat": "nabi",
+   "kid": true,
+   "q": {
+    "ro": "Nabi ﷺ ki walida ka naam kya tha?",
+    "en": "What was the name of the Prophet's ﷺ mother?",
+    "ur": "نبی ﷺ کی والدہ کا نام کیا تھا؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Aminah",
+     "Hazrat Khadijah",
+     "Hazrat Halimah",
+     "Hazrat Fatimah"
+    ],
+    "en": [
+     "Aminah",
+     "Khadijah",
+     "Halimah",
+     "Fatimah"
+    ],
+    "ur": [
+     "حضرت آمنہ",
+     "حضرت خدیجہ",
+     "حضرت حلیمہ",
+     "حضرت فاطمہ"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Hazrat Aminah bint Wahb.",
+    "en": "Aminah bint Wahb."
+   }
+  },
+  {
+   "id": "q12",
+   "cat": "nabi",
+   "kid": false,
+   "q": {
+    "ro": "Pehli wahi kis ghaar mein aayi?",
+    "en": "In which cave did the first revelation come?",
+    "ur": "پہلی وحی کس غار میں آئی؟"
+   },
+   "o": {
+    "ro": [
+     "Ghaar-e-Hira",
+     "Ghaar-e-Saur",
+     "Ghaar-e-Kahf",
+     "Koh-e-Toor"
+    ],
+    "en": [
+     "Cave of Hira",
+     "Cave of Thawr",
+     "Cave of Kahf",
+     "Mount Tur"
+    ],
+    "ur": [
+     "غارِ حرا",
+     "غارِ ثور",
+     "غارِ کہف",
+     "کوہِ طور"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Sahih Bukhari 3.",
+    "en": "Sahih Bukhari 3."
+   }
+  },
+  {
+   "id": "q13",
+   "cat": "nabi",
+   "kid": false,
+   "q": {
+    "ro": "Hijrat mein Nabi ﷺ ne 3 din kis ghaar mein qayam kiya?",
+    "en": "During Hijrah, in which cave did the Prophet ﷺ stay 3 days?",
+    "ur": "ہجرت میں نبی ﷺ نے تین دن کس غار میں قیام کیا؟"
+   },
+   "o": {
+    "ro": [
+     "Ghaar-e-Saur",
+     "Ghaar-e-Hira",
+     "Uhud ka ghaar",
+     "Badr ka ghaar"
+    ],
+    "en": [
+     "Cave of Thawr",
+     "Cave of Hira",
+     "A cave at Uhud",
+     "A cave at Badr"
+    ],
+    "ur": [
+     "غارِ ثور",
+     "غارِ حرا",
+     "احد کا غار",
+     "بدر کا غار"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Hazrat Abu Bakr (RA) saath thay.",
+    "en": "Abu Bakr (RA) was with him."
+   }
+  },
+  {
+   "id": "q14",
+   "cat": "nabi",
+   "kid": false,
+   "q": {
+    "ro": "Islam ki pehli jang kaun si thi?",
+    "en": "What was the first major battle of Islam?",
+    "ur": "اسلام کی پہلی جنگ کون سی تھی؟"
+   },
+   "o": {
+    "ro": [
+     "Badr",
+     "Uhud",
+     "Khandaq",
+     "Hunain"
+    ],
+    "en": [
+     "Badr",
+     "Uhud",
+     "Khandaq",
+     "Hunain"
+    ],
+    "ur": [
+     "بدر",
+     "احد",
+     "خندق",
+     "حنین"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "2 Hijri mein Ghazwa-e-Badr.",
+    "en": "The Battle of Badr, 2 AH."
+   }
+  },
+  {
+   "id": "q15",
+   "cat": "nabi",
+   "kid": true,
+   "q": {
+    "ro": "Nabi ﷺ ki pehli zauja kaun thin?",
+    "en": "Who was the Prophet's ﷺ first wife?",
+    "ur": "نبی ﷺ کی پہلی زوجہ کون تھیں؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Khadijah",
+     "Hazrat Aishah",
+     "Hazrat Sawdah",
+     "Hazrat Hafsah"
+    ],
+    "en": [
+     "Khadijah",
+     "Aishah",
+     "Sawdah",
+     "Hafsah"
+    ],
+    "ur": [
+     "حضرت خدیجہ",
+     "حضرت عائشہ",
+     "حضرت سودہ",
+     "حضرت حفصہ"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Hazrat Khadijah (RA) sab se pehle imaan layin.",
+    "en": "Khadijah (RA) was the first to believe."
+   }
+  },
+  {
+   "id": "q16",
+   "cat": "nabi",
+   "kid": false,
+   "q": {
+    "ro": "Nabi ﷺ ki umar mubarak wisal ke waqt kitni thi?",
+    "en": "How old was the Prophet ﷺ when he passed away?",
+    "ur": "وصال کے وقت نبی ﷺ کی عمر مبارک کتنی تھی؟"
+   },
+   "o": {
+    "ro": [
+     "63 saal",
+     "60 saal",
+     "65 saal",
+     "70 saal"
+    ],
+    "en": [
+     "63",
+     "60",
+     "65",
+     "70"
+    ],
+    "ur": [
+     "63 سال",
+     "60 سال",
+     "65 سال",
+     "70 سال"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Sahih Bukhari 3536.",
+    "en": "Sahih Bukhari 3536."
+   }
+  },
+  {
+   "id": "q17",
+   "cat": "sahaba",
+   "kid": true,
+   "q": {
+    "ro": "Pehle Khalifa kaun thay?",
+    "en": "Who was the first Caliph?",
+    "ur": "پہلے خلیفہ کون تھے؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Abu Bakr",
+     "Hazrat Umar",
+     "Hazrat Usman",
+     "Hazrat Ali"
+    ],
+    "en": [
+     "Abu Bakr",
+     "Umar",
+     "Uthman",
+     "Ali"
+    ],
+    "ur": [
+     "حضرت ابوبکر",
+     "حضرت عمر",
+     "حضرت عثمان",
+     "حضرت علی"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Hazrat Abu Bakr Siddeeq (RA).",
+    "en": "Abu Bakr as-Siddiq (RA)."
+   }
+  },
+  {
+   "id": "q18",
+   "cat": "sahaba",
+   "kid": false,
+   "q": {
+    "ro": "'Farooq' kis sahabi ka laqab hai?",
+    "en": "Who is known as 'al-Farooq'?",
+    "ur": "'فاروق' کس صحابی کا لقب ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Umar",
+     "Hazrat Ali",
+     "Hazrat Usman",
+     "Hazrat Hamza"
+    ],
+    "en": [
+     "Umar",
+     "Ali",
+     "Uthman",
+     "Hamzah"
+    ],
+    "ur": [
+     "حضرت عمر",
+     "حضرت علی",
+     "حضرت عثمان",
+     "حضرت حمزہ"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Haq aur baatil mein farq karne wale.",
+    "en": "The one who distinguishes truth from falsehood."
+   }
+  },
+  {
+   "id": "q19",
+   "cat": "sahaba",
+   "kid": false,
+   "q": {
+    "ro": "Islam ke pehle muazzin kaun thay?",
+    "en": "Who was the first muezzin of Islam?",
+    "ur": "اسلام کے پہلے مؤذن کون تھے؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Bilal",
+     "Hazrat Ammar",
+     "Hazrat Salman",
+     "Hazrat Zaid"
+    ],
+    "en": [
+     "Bilal",
+     "Ammar",
+     "Salman",
+     "Zaid"
+    ],
+    "ur": [
+     "حضرت بلال",
+     "حضرت عمار",
+     "حضرت سلمان",
+     "حضرت زید"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Hazrat Bilal bin Rabah (RA).",
+    "en": "Bilal ibn Rabah (RA)."
+   }
+  },
+  {
+   "id": "q20",
+   "cat": "sahaba",
+   "kid": false,
+   "q": {
+    "ro": "'Zun-Noorain' (do noor wale) kaun hain?",
+    "en": "Who is 'Dhun-Nurayn' (possessor of two lights)?",
+    "ur": "'ذوالنورین' کون ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Usman",
+     "Hazrat Ali",
+     "Hazrat Abu Bakr",
+     "Hazrat Umar"
+    ],
+    "en": [
+     "Uthman",
+     "Ali",
+     "Abu Bakr",
+     "Umar"
+    ],
+    "ur": [
+     "حضرت عثمان",
+     "حضرت علی",
+     "حضرت ابوبکر",
+     "حضرت عمر"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Nabi ﷺ ki do sahibzadiyon se nikah ki wajah se.",
+    "en": "He married two daughters of the Prophet ﷺ."
+   }
+  },
+  {
+   "id": "q21",
+   "cat": "sahaba",
+   "kid": false,
+   "q": {
+    "ro": "'Saifullah' (Allah ki talwar) kis ka laqab hai?",
+    "en": "Who was called 'Sword of Allah'?",
+    "ur": "'سیف اللہ' کس کا لقب ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Khalid bin Waleed",
+     "Hazrat Hamza",
+     "Hazrat Ali",
+     "Hazrat Saad"
+    ],
+    "en": [
+     "Khalid ibn al-Walid",
+     "Hamzah",
+     "Ali",
+     "Sa'd"
+    ],
+    "ur": [
+     "حضرت خالد بن ولید",
+     "حضرت حمزہ",
+     "حضرت علی",
+     "حضرت سعد"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Sahih Bukhari 3757.",
+    "en": "Sahih Bukhari 3757."
+   }
+  },
+  {
+   "id": "q22",
+   "cat": "ibadat",
+   "kid": true,
+   "q": {
+    "ro": "Din mein kitni farz namazein hain?",
+    "en": "How many obligatory prayers are there in a day?",
+    "ur": "دن میں کتنی فرض نمازیں ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "5",
+     "3",
+     "7",
+     "4"
+    ],
+    "en": [
+     "5",
+     "3",
+     "7",
+     "4"
+    ],
+    "ur": [
+     "5",
+     "3",
+     "7",
+     "4"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Fajr, Zuhr, Asr, Maghrib, Isha.",
+    "en": "Fajr, Dhuhr, Asr, Maghrib, Isha."
+   }
+  },
+  {
+   "id": "q23",
+   "cat": "ibadat",
+   "kid": true,
+   "q": {
+    "ro": "Islam ke kitne arkan hain?",
+    "en": "How many pillars of Islam are there?",
+    "ur": "اسلام کے کتنے ارکان ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "5",
+     "6",
+     "4",
+     "3"
+    ],
+    "en": [
+     "5",
+     "6",
+     "4",
+     "3"
+    ],
+    "ur": [
+     "5",
+     "6",
+     "4",
+     "3"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Kalima, namaz, zakat, roza, hajj — Bukhari 8.",
+    "en": "Shahadah, prayer, zakat, fasting, hajj — Bukhari 8."
+   }
+  },
+  {
+   "id": "q24",
+   "cat": "ibadat",
+   "kid": false,
+   "q": {
+    "ro": "Fajr ki farz namaz mein kitni rakaat hain?",
+    "en": "How many fard rak'ahs in Fajr?",
+    "ur": "فجر کی فرض نماز میں کتنی رکعات ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "2",
+     "4",
+     "3",
+     "1"
+    ],
+    "en": [
+     "2",
+     "4",
+     "3",
+     "1"
+    ],
+    "ur": [
+     "2",
+     "4",
+     "3",
+     "1"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Fajr ke 2 farz.",
+    "en": "Fajr has 2 fard."
+   }
+  },
+  {
+   "id": "q25",
+   "cat": "ibadat",
+   "kid": false,
+   "q": {
+    "ro": "Maghrib ki farz namaz mein kitni rakaat hain?",
+    "en": "How many fard rak'ahs in Maghrib?",
+    "ur": "مغرب کی فرض نماز میں کتنی رکعات ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "3",
+     "2",
+     "4",
+     "5"
+    ],
+    "en": [
+     "3",
+     "2",
+     "4",
+     "5"
+    ],
+    "ur": [
+     "3",
+     "2",
+     "4",
+     "5"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Maghrib ke 3 farz.",
+    "en": "Maghrib has 3 fard."
+   }
+  },
+  {
+   "id": "q26",
+   "cat": "ibadat",
+   "kid": false,
+   "q": {
+    "ro": "Zakat ka aam nisab-e-zakat par shara kya hai?",
+    "en": "What is the general rate of zakat on savings?",
+    "ur": "بچت پر زکوٰۃ کی عام شرح کیا ہے؟"
+   },
+   "o": {
+    "ro": [
+     "2.5%",
+     "5%",
+     "10%",
+     "1%"
+    ],
+    "en": [
+     "2.5%",
+     "5%",
+     "10%",
+     "1%"
+    ],
+    "ur": [
+     "2.5%",
+     "5%",
+     "10%",
+     "1%"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Ek saal guzarne par 2.5% (chaliswan hissa).",
+    "en": "2.5% after one lunar year."
+   }
+  },
+  {
+   "id": "q27",
+   "cat": "ibadat",
+   "kid": false,
+   "q": {
+    "ro": "Laylat-ul-Qadr kis mahine mein hai?",
+    "en": "In which month is Laylat al-Qadr?",
+    "ur": "لیلۃ القدر کس مہینے میں ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Ramazan",
+     "Shaban",
+     "Zil-Hajj",
+     "Muharram"
+    ],
+    "en": [
+     "Ramadan",
+     "Sha'ban",
+     "Dhul-Hijjah",
+     "Muharram"
+    ],
+    "ur": [
+     "رمضان",
+     "شعبان",
+     "ذی الحج",
+     "محرم"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Ramazan ki aakhri taaq raaton mein — Bukhari 2017.",
+    "en": "In the odd nights of the last ten of Ramadan — Bukhari 2017."
+   }
+  },
+  {
+   "id": "q28",
+   "cat": "ibadat",
+   "kid": false,
+   "q": {
+    "ro": "Laylat-ul-Qadr kitne mahinon se behtar hai?",
+    "en": "Laylat al-Qadr is better than how many months?",
+    "ur": "لیلۃ القدر کتنے مہینوں سے بہتر ہے؟"
+   },
+   "o": {
+    "ro": [
+     "1000",
+     "100",
+     "70",
+     "40"
+    ],
+    "en": [
+     "1000",
+     "100",
+     "70",
+     "40"
+    ],
+    "ur": [
+     "1000",
+     "100",
+     "70",
+     "40"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Al-Qadr 97:3.",
+    "en": "Surah Al-Qadr 97:3."
+   }
+  },
+  {
+   "id": "q29",
+   "cat": "ibadat",
+   "kid": true,
+   "q": {
+    "ro": "Hajj kis mahine mein hota hai?",
+    "en": "In which month is Hajj performed?",
+    "ur": "حج کس مہینے میں ہوتا ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Zil-Hajj",
+     "Ramazan",
+     "Muharram",
+     "Shawwal"
+    ],
+    "en": [
+     "Dhul-Hijjah",
+     "Ramadan",
+     "Muharram",
+     "Shawwal"
+    ],
+    "ur": [
+     "ذی الحج",
+     "رمضان",
+     "محرم",
+     "شوال"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "8 se 13 Zil-Hajj.",
+    "en": "8th–13th Dhul-Hijjah."
+   }
+  },
+  {
+   "id": "q30",
+   "cat": "anbiya",
+   "kid": true,
+   "q": {
+    "ro": "Sab se pehle Nabi kaun thay?",
+    "en": "Who was the first prophet?",
+    "ur": "سب سے پہلے نبی کون تھے؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Adam",
+     "Hazrat Nooh",
+     "Hazrat Ibrahim",
+     "Hazrat Moosa"
+    ],
+    "en": [
+     "Adam",
+     "Nuh",
+     "Ibrahim",
+     "Musa"
+    ],
+    "ur": [
+     "حضرت آدم",
+     "حضرت نوح",
+     "حضرت ابراہیم",
+     "حضرت موسیٰ"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Hazrat Adam (AS) pehle insaan aur pehle Nabi.",
+    "en": "Adam (AS), the first human and prophet."
+   }
+  },
+  {
+   "id": "q31",
+   "cat": "anbiya",
+   "kid": true,
+   "q": {
+    "ro": "Kis Nabi ne kashti banayi?",
+    "en": "Which prophet built the Ark?",
+    "ur": "کس نبی نے کشتی بنائی؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Nooh",
+     "Hazrat Yunus",
+     "Hazrat Moosa",
+     "Hazrat Ibrahim"
+    ],
+    "en": [
+     "Nuh",
+     "Yunus",
+     "Musa",
+     "Ibrahim"
+    ],
+    "ur": [
+     "حضرت نوح",
+     "حضرت یونس",
+     "حضرت موسیٰ",
+     "حضرت ابراہیم"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Hud 11:37.",
+    "en": "Surah Hud 11:37."
+   }
+  },
+  {
+   "id": "q32",
+   "cat": "anbiya",
+   "kid": true,
+   "q": {
+    "ro": "Kis Nabi ko machhli ne nigla?",
+    "en": "Which prophet was swallowed by a whale?",
+    "ur": "کس نبی کو مچھلی نے نگلا؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Yunus",
+     "Hazrat Yusuf",
+     "Hazrat Ayub",
+     "Hazrat Isa"
+    ],
+    "en": [
+     "Yunus",
+     "Yusuf",
+     "Ayyub",
+     "Isa"
+    ],
+    "ur": [
+     "حضرت یونس",
+     "حضرت یوسف",
+     "حضرت ایوب",
+     "حضرت عیسیٰ"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah As-Saffat 37:142.",
+    "en": "Surah As-Saffat 37:142."
+   }
+  },
+  {
+   "id": "q33",
+   "cat": "anbiya",
+   "kid": true,
+   "q": {
+    "ro": "Kis Nabi ko aag mein daala gaya aur aag thandi ho gayi?",
+    "en": "Which prophet was thrown into fire that became cool?",
+    "ur": "کس نبی کو آگ میں ڈالا گیا اور آگ ٹھنڈی ہو گئی؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Ibrahim",
+     "Hazrat Ismail",
+     "Hazrat Ishaq",
+     "Hazrat Lut"
+    ],
+    "en": [
+     "Ibrahim",
+     "Ismail",
+     "Ishaq",
+     "Lut"
+    ],
+    "ur": [
+     "حضرت ابراہیم",
+     "حضرت اسماعیل",
+     "حضرت اسحاق",
+     "حضرت لوط"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Al-Anbiya 21:69.",
+    "en": "Surah Al-Anbiya 21:69."
+   }
+  },
+  {
+   "id": "q34",
+   "cat": "anbiya",
+   "kid": false,
+   "q": {
+    "ro": "Kis Nabi se Allah ne Koh-e-Toor par kalaam kiya?",
+    "en": "To which prophet did Allah speak at Mount Tur?",
+    "ur": "کس نبی سے اللہ نے کوہِ طور پر کلام کیا؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Moosa",
+     "Hazrat Haroon",
+     "Hazrat Isa",
+     "Hazrat Dawood"
+    ],
+    "en": [
+     "Musa",
+     "Harun",
+     "Isa",
+     "Dawud"
+    ],
+    "ur": [
+     "حضرت موسیٰ",
+     "حضرت ہارون",
+     "حضرت عیسیٰ",
+     "حضرت داؤد"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Isi liye Kaleemullah kehlate hain.",
+    "en": "Hence called Kalimullah."
+   }
+  },
+  {
+   "id": "q35",
+   "cat": "anbiya",
+   "kid": false,
+   "q": {
+    "ro": "Kis Nabi ki qissa Quran mein 'ahsan-ul-qasas' (behtareen qissa) kaha gaya?",
+    "en": "Whose story is called 'the best of stories' in the Quran?",
+    "ur": "کس نبی کے قصے کو قرآن میں 'احسن القصص' کہا گیا؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Yusuf",
+     "Hazrat Moosa",
+     "Hazrat Ibrahim",
+     "Hazrat Sulaiman"
+    ],
+    "en": [
+     "Yusuf",
+     "Musa",
+     "Ibrahim",
+     "Sulaiman"
+    ],
+    "ur": [
+     "حضرت یوسف",
+     "حضرت موسیٰ",
+     "حضرت ابراہیم",
+     "حضرت سلیمان"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Yusuf 12:3.",
+    "en": "Surah Yusuf 12:3."
+   }
+  },
+  {
+   "id": "q36",
+   "cat": "anbiya",
+   "kid": false,
+   "q": {
+    "ro": "Kis Nabi ko jaanwaron aur jinnaat par hukumat di gayi?",
+    "en": "Which prophet was given rule over animals and jinn?",
+    "ur": "کس نبی کو جانوروں اور جنات پر حکومت دی گئی؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Sulaiman",
+     "Hazrat Dawood",
+     "Hazrat Zakariya",
+     "Hazrat Yahya"
+    ],
+    "en": [
+     "Sulaiman",
+     "Dawud",
+     "Zakariya",
+     "Yahya"
+    ],
+    "ur": [
+     "حضرت سلیمان",
+     "حضرت داؤد",
+     "حضرت زکریا",
+     "حضرت یحییٰ"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah An-Naml 27:16-17.",
+    "en": "Surah An-Naml 27:16-17."
+   }
+  },
+  {
+   "id": "q37",
+   "cat": "aqeedah",
+   "kid": true,
+   "q": {
+    "ro": "Allah ke kitne naam (Asma-ul-Husna) mashhoor hain?",
+    "en": "How many Names of Allah are well known (Asma-ul-Husna)?",
+    "ur": "اللہ کے کتنے نام مشہور ہیں؟"
+   },
+   "o": {
+    "ro": [
+     "99",
+     "100",
+     "50",
+     "1000"
+    ],
+    "en": [
+     "99",
+     "100",
+     "50",
+     "1000"
+    ],
+    "ur": [
+     "99",
+     "100",
+     "50",
+     "1000"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Sahih Bukhari 2736.",
+    "en": "Sahih Bukhari 2736."
+   }
+  },
+  {
+   "id": "q38",
+   "cat": "aqeedah",
+   "kid": true,
+   "q": {
+    "ro": "Wahi lane wale farishte ka naam kya hai?",
+    "en": "Which angel brought revelation?",
+    "ur": "وحی لانے والے فرشتے کا نام کیا ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Jibraeel",
+     "Hazrat Mikaeel",
+     "Hazrat Israfeel",
+     "Hazrat Izraeel"
+    ],
+    "en": [
+     "Jibril",
+     "Mika'il",
+     "Israfil",
+     "Angel of Death"
+    ],
+    "ur": [
+     "حضرت جبرائیل",
+     "حضرت میکائیل",
+     "حضرت اسرافیل",
+     "ملک الموت"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Surah Al-Baqarah 2:97.",
+    "en": "Surah Al-Baqarah 2:97."
+   }
+  },
+  {
+   "id": "q39",
+   "cat": "aqeedah",
+   "kid": false,
+   "q": {
+    "ro": "Qayamat ke din Soor kaun phoonkega?",
+    "en": "Who will blow the Trumpet?",
+    "ur": "قیامت کے دن صور کون پھونکے گا؟"
+   },
+   "o": {
+    "ro": [
+     "Hazrat Israfeel",
+     "Hazrat Jibraeel",
+     "Hazrat Mikaeel",
+     "Malik"
+    ],
+    "en": [
+     "Israfil",
+     "Jibril",
+     "Mika'il",
+     "Malik"
+    ],
+    "ur": [
+     "حضرت اسرافیل",
+     "حضرت جبرائیل",
+     "حضرت میکائیل",
+     "مالک"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Jamhoor ulama ke mutabiq Hazrat Israfeel.",
+    "en": "According to most scholars, Israfil."
+   }
+  },
+  {
+   "id": "q40",
+   "cat": "akhlaq",
+   "kid": true,
+   "q": {
+    "ro": "Muskurana kya hai?",
+    "en": "What is smiling, according to the hadith?",
+    "ur": "مسکرانا کیا ہے؟"
+   },
+   "o": {
+    "ro": [
+     "Sadqa",
+     "Gunah",
+     "Makrooh",
+     "Kuch nahin"
+    ],
+    "en": [
+     "Charity",
+     "A sin",
+     "Disliked",
+     "Nothing"
+    ],
+    "ur": [
+     "صدقہ",
+     "گناہ",
+     "مکروہ",
+     "کچھ نہیں"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Jami' Tirmidhi 1956.",
+    "en": "Jami' Tirmidhi 1956."
+   }
+  },
+  {
+   "id": "q41",
+   "cat": "akhlaq",
+   "kid": false,
+   "q": {
+    "ro": "Qayamat ke din mizaan mein sab se bhaari cheez kya hogi?",
+    "en": "What will be heaviest on the Scale?",
+    "ur": "قیامت کے دن میزان میں سب سے بھاری چیز کیا ہوگی؟"
+   },
+   "o": {
+    "ro": [
+     "Achha akhlaq",
+     "Maal",
+     "Taqat",
+     "Khoobsurti"
+    ],
+    "en": [
+     "Good character",
+     "Wealth",
+     "Strength",
+     "Beauty"
+    ],
+    "ur": [
+     "اچھا اخلاق",
+     "مال",
+     "طاقت",
+     "خوبصورتی"
+    ]
+   },
+   "a": 0,
+   "x": {
+    "ro": "Jami' Tirmidhi 2002.",
+    "en": "Jami' Tirmidhi 2002."
+   }
+  }
+ ]
+}

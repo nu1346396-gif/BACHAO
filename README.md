@@ -30,6 +30,9 @@ APK install karte waqt phone "unknown apps" ka poochhe to **Allow from this sour
 - 🔄 **App ke andar update:** naya version khud batati hai, ek tap mein download + install
 - 💬 **Admin paigham:** app khulte hi animation ke saath; admin ka aasan password
 - ☝️ Chhe Kalme (Arabic + tarjuma + awaaz)
+- 📊 **Ibadat Tracker:** namaz, roza (Sehri/Iftar timer), Quran, azkar, badges, 30 din ka naqsha
+- 🧠 **Quiz aur Games:** daily quiz, speed round, bachon ka quiz, Asma-ul-Husna jodiyan; admin se naye sawal
+- 🌐 **Download website:** `download.html`
 - 🆘 SOS button — khwahish ke waqt 10 minute ka plan (A'oozu billah, saans, jagah badlo, wuzu, ayaat, apni wajahein)
 - 🤲 Tauba screen — ghalti par mayoosi nahin, naya aaghaz
 - ✅ Rozana nekiyon ki checklist + 📿 tasbeeh

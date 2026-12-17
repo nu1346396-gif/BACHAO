@@ -52,7 +52,8 @@ function renderGreet(){
   const home = document.getElementById('home'); if(!home) return;
   let el = document.getElementById('greetCard');
   if(!el){ el = document.createElement('div'); el.id='greetCard'; el.className='greet-card'; const hero = home.querySelector('.hero'); home.insertBefore(el, hero || home.firstChild); }
-  el.innerHTML = `<div class="gc-orb"></div><div class="gc-top"><span class="gc-salam">السَّلَامُ عَلَيْكُمْ</span><span class="gc-time">${esc(timeSalam())}</span></div><div class="gc-line"><span id="gcType"></span><i class="gc-caret"></i></div>`;
+  el.innerHTML = `<div class="gc-orb"></div><div class="gc-top"><span class="gc-salam">السَّلَامُ عَلَيْكُمْ</span><span class="gc-time">${esc(timeSalam())}</span></div><div class="gc-line"><span id="gcType"></span><i class="gc-caret"></i></div>
+    <div class="gc-btns"><button data-fxo="tracker">📊 ${T('Tracker')}</button><button data-fxo="quiz">🧠 ${T('Quiz')}</button><button data-fxo="azaab">🎬 ${T('Aakhirat')}</button><button data-fxo="kalme">☝️ ${T('Kalme')}</button></div>`;
   const lines = greetLines(); let li = Math.floor(Math.random()*lines.length), ci = 0, del = false;
   clearInterval(greetT);
   greetT = setInterval(()=>{
