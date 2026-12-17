@@ -78,6 +78,7 @@ public class AlarmReceiver extends BroadcastReceiver {
             Log.i(AlarmScheduler.TAG, "receiver error " + ex);
             try { AlarmScheduler.scheduleAll(c); } catch (Exception ignored) {}
         }
+        try { ShieldService.watchdog(c); } catch (Throwable ignored) {}
         boolean fetch = RemoteSync.due(c);
         if (clip != null) {
             PendingResult pr = goAsync();

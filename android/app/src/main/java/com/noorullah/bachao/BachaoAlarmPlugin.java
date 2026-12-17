@@ -447,6 +447,7 @@ public class BachaoAlarmPlugin extends Plugin {
         o.put("custom", sp.getString("custom", "[]"));
         o.put("ignoreWords", sp.getString("ignoreWords", "[]"));
         o.put("ignorePkgs", sp.getString("ignorePkgs", "[]"));
+        o.put("wasOn", sp.getBoolean("wasOn", false));
         String lp = sp.getString("lastPkg", "");
         o.put("lastPkg", lp);
         o.put("lastHit", sp.getString("lastHit", ""));

@@ -624,7 +624,9 @@ async function renderShieldCard(){
   el.classList.toggle('ok', !!on);
   el.innerHTML = on
     ? `<span>🛡️</span><span><b>${T('Bachao Shield ON')}</b><small>${T('Aaj bachaya')}: ${st.today} • ${T('Kul')}: ${st.total}</small></span>`
-    : `<span>⚠️</span><span><b>${T('Bachao Shield ON karein')}</b><small>${T('Gandi cheez poore phone mein khud block ho')}</small></span>`;
+    : (st && st.wasOn && st.on
+      ? `<span>🚨</span><span><b>${T('Shield band ho gaya! Dobara ON karein')}</b><small>${T('Phone ne band kar diya — tap karein, phir "Hamesha chalu" wale 3 kaam karein')}</small></span>`
+      : `<span>⚠️</span><span><b>${T('Bachao Shield ON karein')}</b><small>${T('Gandi cheez poore phone mein khud block ho')}</small></span>`);
 }
 setTimeout(renderShieldCard, 800);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) setTimeout(renderShieldCard, 400); });

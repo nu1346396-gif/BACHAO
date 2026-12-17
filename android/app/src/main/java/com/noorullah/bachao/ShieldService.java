@@ -140,8 +140,8 @@ public class ShieldService extends AccessibilityService {
     private static long builtAt = 0;
 
     private final Handler h = new Handler(Looper.getMainLooper());
-    private long lastScan = 0, lastBlock = 0;
-    private boolean pending = false;
+    private volatile long lastScan = 0, lastBlock = 0;
+    private volatile boolean pending = false;
     private String lastPkg = "";
 
     /** Shield alag process (":shield") mein chalta hai — app band ho tab bhi. MULTI_PROCESS se dono taraf ki settings taaza rehti hain. */
@@ -228,7 +228,13 @@ public class ShieldService extends AccessibilityService {
     protected void onServiceConnected() {
         super.onServiceConnected();
         instance = this;
+        final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((th, ex) -> {
+            try { prefs(ShieldService.this).edit().putString("lastCrash", System.currentTimeMillis() + " " + android.util.Log.getStackTraceString(ex).substring(0, Math.min(600, android.util.Log.getStackTraceString(ex).length()))).commit(); } catch (Throwable ignored) {}
+            if (prev != null) prev.uncaughtException(th, ex);
+        });
         build(this);
+        try { prefs(this).edit().putBoolean("wasOn", true).apply(); } catch (Throwable ignored) {}
         keepAlive();
         try {
             android.content.IntentFilter f = new android.content.IntentFilter(ACTION_TEST);
@@ -276,27 +282,60 @@ public class ShieldService extends AccessibilityService {
         } catch (Throwable t) { /* notification na bhi bane to Shield chalta rahe */ }
     }
 
+    /* ---- Tez aur mazboot: screen parhna alag thread par (main thread kabhi na atke → Android Shield band na kare) ---- */
+    private android.os.HandlerThread bgThread;
+    private Handler bg;
+    private volatile boolean onCached = true;
+    private volatile long prefCheckedAt = 0;
+
+    private Handler bg() {
+        if (bg == null) {
+            bgThread = new android.os.HandlerThread("shield-scan");
+            bgThread.start();
+            bg = new Handler(bgThread.getLooper());
+        }
+        return bg;
+    }
+
+    private void refreshPrefs() {
+        long now = SystemClock.uptimeMillis();
+        if (now - prefCheckedAt < 2000) return;
+        prefCheckedAt = now;
+        try { onCached = isOn(this); build(this); } catch (Throwable ignored) {}
+    }
+
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
-        if (e == null || !isOn(this) || overlay != null) return;
-        CharSequence p = e.getPackageName();
-        String pkg = p == null ? "" : p.toString();
-        if (pkg.isEmpty() || skip(pkg)) return;
-        lastPkg = pkg;
+        try {
+            if (e == null || overlay != null) return;
+            refreshPrefs();
+            if (!onCached) return;
+            CharSequence p = e.getPackageName();
+            final String pkg = p == null ? "" : p.toString();
+            if (pkg.isEmpty() || skip(pkg)) return;
+            lastPkg = pkg;
 
-        // Search / address bar mein typing — foran check
-        if (e.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) {
-            StringBuilder t = new StringBuilder();
-            for (CharSequence cs : e.getText()) if (cs != null) t.append(cs).append(' ');
-            // Chat apps mein message likhna: sirf pakki websites
-            String hit = findCustom(t);
-            if (hit == null) hit = in(pkg, CHAT) ? find(pDomain, t) : matchField(t.toString());
-            if (hit != null) { block(pkg, hit); return; }
-        }
-        long now = SystemClock.uptimeMillis();
-        if (pending) return;
-        pending = true;
-        h.postDelayed(this::scanNow, Math.max(120, 500 - (now - lastScan)));
+            // Search / address bar mein typing — foran check (worker par)
+            if (e.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) {
+                final StringBuilder t = new StringBuilder();
+                for (CharSequence cs : e.getText()) if (cs != null) t.append(cs).append(' ');
+                if (t.length() > 1) bg().post(() -> {
+                    try {
+                        String hit = findCustom(t);
+                        if (hit == null) hit = in(pkg, CHAT) ? find(pDomain, t) : matchField(t.toString());
+                        if (hit != null) block(pkg, hit);
+                    } catch (Throwable ignored) {}
+                });
+            }
+            long now = SystemClock.uptimeMillis();
+            if (pending) return;
+            pending = true;
+            bg().postDelayed(this::scanSafe, Math.max(150, 550 - (now - lastScan)));
+        } catch (Throwable ignored) { pending = false; }
+    }
+
+    private void scanSafe() {
+        try { scanNow(); } catch (Throwable t) { pending = false; }
     }
 
     private static boolean in(String pkg, String[] list) {
@@ -305,7 +344,6 @@ public class ShieldService extends AccessibilityService {
     }
 
     private boolean skip(String pkg) {
-        build(this);
         if (in(pkg, SKIP_PKG) || ignorePkgs.contains(pkg.toLowerCase(Locale.ROOT))) return true;
         return pkg.contains("inputmethod") || pkg.contains("keyboard") || pkg.contains("launcher");
     }
@@ -323,14 +361,17 @@ public class ShieldService extends AccessibilityService {
         if (skip(pkg)) return;
         StringBuilder field = new StringBuilder(512), page = new StringBuilder(4096);
         int[] count = {0};
+        scanDeadline = SystemClock.uptimeMillis() + 350;   // zyada se zyada 0.35 second
         collect(root, field, page, count, 0);
         String hit = decide(pkg, field.toString(), page.toString());
         if (hit != null) block(pkg, hit);
     }
 
+    private volatile long scanDeadline = 0;
+
     /** Address bar / search box alag, baaqi screen alag */
     private void collect(AccessibilityNodeInfo n, StringBuilder field, StringBuilder page, int[] count, int depth) {
-        if (n == null || count[0] > 1800 || depth > 40 || page.length() > 60000) return;
+        if (n == null || count[0] > 1200 || depth > 40 || page.length() > 40000 || SystemClock.uptimeMillis() > scanDeadline) return;
         count[0]++;
         try {
             CharSequence t = n.getText();
@@ -345,7 +386,7 @@ public class ShieldService extends AccessibilityService {
                 AccessibilityNodeInfo ch = n.getChild(i);
                 if (ch != null) collect(ch, field, page, count, depth + 1);
             }
-        } catch (Exception ignored) {}
+        } catch (Throwable ignored) {}
     }
 
     private static String find(Pattern p, CharSequence text) {
@@ -480,6 +521,7 @@ public class ShieldService extends AccessibilityService {
         closeOverlay(false);
         try { unregisterReceiver(rx); } catch (Exception ignored) {}
         if (instance == this) instance = null;
+        try { if (bgThread != null) bgThread.quitSafely(); } catch (Throwable ignored) {}
         super.onDestroy();
     }
 
@@ -490,6 +532,29 @@ public class ShieldService extends AccessibilityService {
         if (s == null) return false;
         s.h.post(() -> s.showOverlay("test"));
         return true;
+    }
+
+    /** Shield band ho jaye (phone ne maar diya) to notification: "dobara ON karein" — har 30 minute mein zyada se zyada ek dafa */
+    static void watchdog(Context c) {
+        SharedPreferences sp = prefs(c);
+        if (!sp.getBoolean("wasOn", false) || !sp.getBoolean("on", true) || isEnabledInSystem(c)) return;
+        long now = System.currentTimeMillis();
+        if (now - sp.getLong("dogAt", 0) < 30 * 60 * 1000L) return;
+        sp.edit().putLong("dogAt", now).apply();
+        android.app.NotificationManager nm = (android.app.NotificationManager) c.getSystemService(NOTIFICATION_SERVICE);
+        if (android.os.Build.VERSION.SDK_INT >= 26)
+            nm.createNotificationChannel(new android.app.NotificationChannel("shield_alert", "Shield alert", android.app.NotificationManager.IMPORTANCE_HIGH));
+        Intent i = new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        android.app.PendingIntent pi = android.app.PendingIntent.getActivity(c, 4402, i,
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
+        android.app.Notification.Builder b = android.os.Build.VERSION.SDK_INT >= 26
+                ? new android.app.Notification.Builder(c, "shield_alert") : new android.app.Notification.Builder(c);
+        b.setSmallIcon(c.getApplicationInfo().icon)
+         .setContentTitle("⚠️ Bachao Shield band ho gaya")
+         .setContentText("Phone ne Shield band kar diya — yahan tap kar ke dobara ON karein 🛡️")
+         .setAutoCancel(true).setContentIntent(pi);
+        nm.notify(4402, b.build());
     }
 
     static String dayKey() {
