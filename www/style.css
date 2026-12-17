@@ -777,3 +777,19 @@ body.pal-ocean .aurora i:nth-child(1){background:radial-gradient(circle,rgba(6,1
 .sa-row input{width:22px;height:22px;accent-color:#1ba886}
 .gc-btns{position:relative;display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}.gc-btns::-webkit-scrollbar{display:none}
 .gc-btns button{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,226,154,.35);background:rgba(0,0,0,.2);color:var(--txt);font-size:.78rem;font-weight:600}
+
+/* ================= PERFORMANCE v2 — GPU memory bachao (kamzor phones) ================= */
+.aurora{display:none !important}                          /* body ka gradient hi kaafi hai */
+.btn::after,.az-playall::after{display:none !important}   /* har button par chalti chamak band */
+.az-home-wrap::before{animation:none !important;display:none !important}
+.sos{animation:none !important}
+.greet-card,.azp-card,.us-wrap,.pop-wrap{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.greet-card{background:linear-gradient(120deg,rgba(19,131,108,.55),rgba(11,61,51,.6))}
+.azp-card{background:rgba(10,5,5,.78)}.azp.neki .azp-card,.azp.jannat .azp-card{background:rgba(3,30,24,.8)}
+#bgfx i,.aurora i{will-change:auto !important}
+#bgfx i:nth-child(n+11){display:none}                     /* sirf 10 zarre */
+.fx-stars i{text-shadow:none}
+.greet-card .gc-orb{animation:none}
+.brand b{animation:none;background:none;-webkit-text-fill-color:currentColor}
+.sc .rays{animation-duration:60s}
+.card,.tile,.lcard,.player{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}

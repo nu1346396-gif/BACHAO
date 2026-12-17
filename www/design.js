@@ -25,7 +25,7 @@ function renderBgFx(){
   if(!el){ el = document.createElement('div'); el.id='bgfx'; document.body.insertBefore(el, document.body.firstChild); }
   const fx = curFx(); el.className = 'fx-'+fx;
   if(fx==='off'){ el.innerHTML=''; return; }
-  const N = fx==='rain' ? 26 : 18;
+  const N = 10;
   const ch = {stars:'✦', lanterns:'🏮', noor:'', rain:''}[fx];
   el.innerHTML = Array.from({length:N},(_,i)=>`<i style="left:${(i*53+7)%100}%;animation-delay:-${(i*1.7)%14}s;animation-duration:${(fx==='rain'?3:9)+(i%6)*(fx==='rain'?0.4:2)}s;font-size:${0.6+(i%4)*0.3}rem;opacity:${0.35+(i%5)*0.12}">${ch}</i>`).join('')
     + (fx==='stars' ? `<b class="shoot"></b><b class="shoot s2"></b>` : '');
