@@ -1,6 +1,6 @@
 /* Bachao service worker — offline + yaad-dihani notifications */
-const CACHE = 'siraaj-v9';
-const FILES = ['./','index.html','style.css','app.js','capacitor.js','islam.js','i18n.js','library.js','admin.js','features.js','azaab.js','extras.js','design.js','tracker.js','quiz.js','content/quiz.json','content/azaab.json','content/kalme.json','audio/hawa.mp3','audio/samandar.mp3','audio/aag.mp3','privacy.html','manifest.json','version.json','icons/icon-192.png','icons/icon-512.png','fonts/nastaliq.woff2','fonts/nastaliq-bold.woff2','fonts/amiri.woff2','content/i18n.json','quran/index.json','hadith/index.json','audio/manifest.json'];
+const CACHE = 'siraaj-v10';
+const FILES = ['./','index.html','style.css','app.js','capacitor.js','islam.js','i18n.js','library.js','admin.js','features.js','azaab.js','extras.js','design.js','tracker.js','quiz.js','morefeatures.js','content/quiz.json','content/islami-zindagi.ro.json','content/halal-haram.ro.json','content/masail-mard.ro.json','content/masail-aurat.ro.json','content/azaab.json','content/kalme.json','audio/rain.mp3','audio/hawa.mp3','audio/samandar.mp3','audio/aag.mp3','audio/parinde.mp3','audio/nehar.mp3','audio/jungle.mp3','audio/raat.mp3','audio/neend.mp3','privacy.html','manifest.json','version.json','icons/icon-192.png','icons/icon-512.png','fonts/nastaliq.woff2','fonts/nastaliq-bold.woff2','fonts/amiri.woff2','content/i18n.json','quran/index.json','hadith/index.json','audio/manifest.json'];
 const LINES = [
   'Allah dekh raha hai — aap mazboot hain 💪',
   'Aap ki streak qeemti hai — use bachaiye 🔥',

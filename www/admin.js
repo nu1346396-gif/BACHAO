@@ -131,7 +131,7 @@ const L3 = (obj, key, label, rows=2) => `<label class="lbl">${label}</label>` + 
 function renderAdmin(){
   draft.announcement = draft.announcement || {id:'', active:false};
   draft.daily = draft.daily || {}; draft.notifications = draft.notifications || []; draft.articles = draft.articles || []; draft.latest = draft.latest || {};
-  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['popup','💬 App khulte hi paigham'],['design','🎨 Design'],['quiz','❓ Quiz'],['azaab','🎬 Gunah/Jannat/Aakhirat'],['shield','🛡️ Shield alfaaz'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 Password/Token']];
+  const tabs = [['ann','📢 Elaan'],['daily','✨ Aaj ka paigham'],['push','⚡ Abhi bhejein'],['notif','🔔 Notifications'],['art','📚 Naya content'],['popup','💬 App khulte hi paigham'],['design','🎨 Design'],['quiz','❓ Quiz'],['azaab','🎬 Gunah/Jannat/Aakhirat'],['shield','🛡️ Shield alfaaz'],['sukoon','🎵 Sukoon/Naat'],['upd','🔄 Update'],['raw','🧩 JSON'],['key','🔑 Password/Token']];
   let body='';
   if(adTab==='ann') body = `<label class="switch"><input type="checkbox" id="adAnnOn" ${draft.announcement.active?'checked':''}><span class="sl"></span><span>Elaan sab ko dikhayein</span></label>${L3(draft.announcement,'announcement','Elaan ka text',2)}<label class="lbl">Link (ikhtiyari)</label><input class="adin1" id="adAnnLink" value="${esc(draft.announcement.link||'')}" placeholder="https://...">`;
   if(adTab==='daily') body = `${L3(draft.daily,'daily','Home par "Aaj ka paigham" (khaali chhorein to app ka apna)',3)}<label class="lbl">Arabic (ikhtiyari)</label><textarea class="adin1 arabic-in" id="adDailyAr" rows="2">${esc(draft.daily.ar||'')}</textarea><label class="lbl">Hawala</label><input class="adin1" id="adDailyRef" value="${esc(draft.daily.ref||'')}">`;
@@ -154,6 +154,16 @@ function renderAdmin(){
       <label class="switch"><input type="checkbox" id="qzRep" ${Z.replace?'checked':''}><span class="sl"></span><span>Sirf mere (admin ke) sawal dikhayein</span></label>
       ${Z.questions.map((q,i)=>`<div class="card adcard"><b>${i+1}. ${esc(tq(q))}</b><br><button class="chip" data-qze="${i}">✏️</button><button class="chip" data-qzd="${i}">🗑️</button></div>${qzEdit===i?ed:''}`).join('')}
       <button class="chip" id="qzAdd">+ Naya sawal</button>`; }
+  if(adTab==='sukoon'){ const N = draft.naats = draft.naats || []; const hide = draft.hideSections = draft.hideSections || [];
+    const secs = [['islami-zindagi','🌙 Islami Zindagi'],['halal-haram','⚖️ Halal/Haram'],['masail-mard','👨 Mardon ke Masail'],['masail-aurat','👩 Auraton ke Masail']];
+    body = `<p class="muted small">Sukoon ki awaazein (barish, parinde, chashma…) app mein pehle se hain. Yahan aap apni pasand ki <b>bina music wali naat</b> (jiski ijazat ho) URL ke zariye sab users ke liye add kar sakte hain.</p>
+      <h3>🕌 Naat / nasheed (URL)</h3>
+      ${N.map((n,i)=>`<div class="card adcard"><input class="adin1" data-naatn="${i}" value="${esc(n.name||'')}" placeholder="Naam (jaise: Tajdar-e-Haram)"><input class="adin1" data-naatu="${i}" value="${esc(n.url||'')}" placeholder="https://...mp3"><button class="chip" data-delnaat="${i}">🗑️ Hatao</button></div>`).join('')}
+      <button class="chip" id="adAddNaat">+ Naat add karein</button>
+      <p class="tiny muted">Direct mp3 link chahiye (archive.org jaisi free site se, jiski ijazat ho). YouTube ka link nahin chalega.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <h3>📚 Ilm ke hisse</h3><p class="muted small">Jo tick hatayenge woh Ilm mein chhup jayega.</p>
+      ${secs.map(([id,lbl])=>`<label class="switch"><input type="checkbox" data-sec="${id}" ${hide.includes(id)?'':'checked'}><span class="sl"></span><span>${lbl}</span></label>`).join('')}`; }
   if(adTab==='design'){ const U = draft.ui = draft.ui || {}; body = `<p class="muted small">Sab users ke liye default design (jo user khud Settings mein badal le, us ke liye uska apna).</p>
     <label class="lbl">Rang (theme)</label><select class="adin1" id="adUiPal">${[['emerald','💚 Zumurrud (Hara)'],['midnight','🌙 Raat aur Sona'],['royal','👑 Shahi Jamni'],['sunset','🌅 Maghrib'],['ocean','🌊 Samandar']].map(([v,l])=>`<option value="${v}" ${(U.palette||'emerald')===v?'selected':''}>${l}</option>`).join('')}</select>
     <label class="lbl">Background animation</label><select class="adin1" id="adUiFx">${[['stars','✨ Sitare'],['lanterns','🏮 Qandeel'],['noor','🌟 Noor ke zarre'],['rain','💧 Rehmat ki boondein'],['off','⭕ Band']].map(([v,l])=>`<option value="${v}" ${(U.bgfx||'stars')===v?'selected':''}>${l}</option>`).join('')}</select>
@@ -181,6 +191,8 @@ function renderAdmin(){
   $$('[data-delart]').forEach(b=>b.onclick=()=>{ if(confirm('Delete?')){ collect(); draft.articles.splice(+b.dataset.delart,1); renderAdmin(); } });
   on('#adRawApply', ()=>{ try{ draft=JSON.parse($('#adRaw').value); toast('JSON apply ✅'); renderAdmin(); }catch(e){ toast('JSON ghalat hai: '+e.message); } });
   on('#adTokSave', ()=>{ localStorage.setItem('siraaj_gh_token', $('#adTok').value.trim()); toast('Token save ✅'); });
+  on('#adAddNaat', ()=>{ collect(); draft.naats = draft.naats || []; draft.naats.push({name:'', url:''}); renderAdmin(); });
+  $$('[data-delnaat]').forEach(b=>b.onclick=()=>{ collect(); draft.naats.splice(+b.dataset.delnaat,1); renderAdmin(); });
   on('#adPublish', publish);
   on('#adPwSave', async ()=>{ const v=($('#adNewPw').value||'').trim(); if(v.length<4) return toast('Kam az kam 4 huroof'); const h = await sha256('siraaj-admin-v1:'+v); draft.adminHash = h; localStorage.setItem('siraaj_admin_hash', h); toast('✅ Password set — ab Publish dabayein'); });
   on('#adPopTest', ()=>{ collect(); window.showPopup && window.showPopup(draft.popup, true); });
@@ -299,6 +311,9 @@ function collect(){
   if(g('#adUiPal')){ const U = draft.ui = draft.ui || {}; U.palette = g('#adUiPal').value; U.bgfx = g('#adUiFx').value; U.greet = U.greet || {}; $$('[data-k="uigreet"]').forEach(t=>U.greet[t.dataset.l]=t.value); }
   if(g('#adPopE')){ const P = draft.popup = draft.popup || {}; P.active = g('#adPopOn').checked; P.e = g('#adPopE').value; P.link = g('#adPopLink').value.trim(); P.every = g('#adPopEvery').value; P.anim = g('#adPopAnim').value;
     ['title','text','btn'].forEach(f=>{ P[f] = P[f]||{}; $$(`[data-k="pop${f}"]`).forEach(t=>P[f][t.dataset.l]=t.value); }); P.id = 'p'+[P.title&&P.title.ro, P.text&&P.text.ro, P.text&&P.text.en].join('|').length+'-'+(P.text&&(P.text.ro||P.text.en||'')).slice(0,20); }
+  if($$('[data-naatu]').length || $$('[data-sec]').length){
+    draft.naats = []; $$('[data-naatu]').forEach(u=>{ const i=+u.dataset.naatu; const nm=$(`[data-naatn="${i}"]`); draft.naats.push({name:(nm?nm.value:'').trim(), url:u.value.trim()}); }); draft.naats = draft.naats.filter(n=>n.url);
+    draft.hideSections = []; $$('[data-sec]').forEach(c=>{ if(!c.checked) draft.hideSections.push(c.dataset.sec); }); }
   if(g('#adShWords')){ draft.shield = draft.shield || {}; draft.shield.words = [...new Set(g('#adShWords').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>=2))]; }
   if(g('#adAnnOn')){ draft.announcement.active = g('#adAnnOn').checked; draft.announcement.link = g('#adAnnLink').value.trim(); }
   $$('.adin').forEach(t=>{ const k=t.dataset.k, l=t.dataset.l, v=t.value;

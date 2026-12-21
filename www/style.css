@@ -793,3 +793,8 @@ body.pal-ocean .aurora i:nth-child(1){background:radial-gradient(circle,rgba(6,1
 .brand b{animation:none;background:none;-webkit-text-fill-color:currentColor}
 .sc .rays{animation-duration:60s}
 .card,.tile,.lcard,.player{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+
+/* ===== Sukoon: sleep timer row ===== */
+.sleep-row{margin-top:14px}
+.sleep-row .sleep-h{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sleep-row .sleep-left{font-weight:400;color:var(--gold2);font-size:.82rem}

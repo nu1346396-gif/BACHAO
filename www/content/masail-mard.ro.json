@@ -1,0 +1,39 @@
+{
+ "id": "masail-mard",
+ "emoji": "👨",
+ "title": "Mardon ke Zaroori Masail",
+ "sub": "Taharat, namaz, nikah aur zimmedariyan",
+ "note": "Fiqhi tafseelat Hanafi fiqh ke mutabiq, aam taur par. Har zaati maamle (talaq, wirasat, peechida masail) ke liye apne mustanad mufti se zaroor rujoo karein — yeh app sirf buniyadi taleem ke liye hai.",
+ "items": [
+  {
+   "h": "💧 Taharat aur Ghusl (mardon ke liye)",
+   "t": "Ghusl farz ho jata hai: ehtilam (khwab mein inzaal), mian-biwi ke milaap par. Ghusl ke 3 farz (Hanafi): (1) kulli, (2) naak mein paani, (3) poore jism par paani bahana — koi baal ya jagah khushk na rahe. Janabat ki haalat mein namaz, Quran ko haath lagana aur masjid mein thaharna mana hai. Pak rehna sunnat aur sehat dono ke liye behtar hai.",
+   "ar": "إِنَّ اللّٰهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+   "ref": "Surah Al-Baqarah 2:222; Hanafi fiqh; Bukhari 248"
+  },
+  {
+   "h": "🧔 Dari aur zaahiri sunnatein",
+   "t": "Nabi ﷺ ne moonchen pasat rakhne aur dari barhane ka hukm diya; jamhoor ulama ke nazdeek ek musht dari rakhna wajib/sunnat-e-mu'akkadah hai. Fitrat ki sunnatein: khatna, zer-e-naaf aur baghal ke baal saaf karna, nakhun katna — 40 din se ziyada na chhorein. Saaf-suthra rehna imaan ka hissa hai.",
+   "ar": "أَحْفُوا الشَّوَارِبَ وَأَعْفُوا اللِّحَى",
+   "ref": "Sahih Bukhari 5892; Sahih Muslim 258, 497"
+  },
+  {
+   "h": "🕌 Namaz ba-jamaat aur imamat",
+   "t": "Mardon par Jumu'ah farz hai aur panj-waqta namaz jamaat ke saath parhna sakht ta'keed ke saath hai — ba-jamaat namaz tanha se 27 darje afzal hai. Safein seedhi aur mila kar banayein. Jo imamat kare woh Quran ka sab se behtar qari aur mas'ala-faham ho. Mard ghar ka deeni sarbarah hai — ghar walon ko namaz aur deen ki taleem uski zimmedari hai.",
+   "ar": "صَلَاةُ الْجَمَاعَةِ أَفْضَلُ مِنْ صَلَاةِ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً",
+   "ref": "Sahih Bukhari 645; Surah At-Tahrim 66:6"
+  },
+  {
+   "h": "💍 Nikah aur biwi ke huqooq",
+   "t": "Shohar par biwi ka mahr ada karna farz hai, aur uski taaqat ke mutabiq roti-kapda-rehaish (nafaqah) dena uski zimmedari. Biwi se husn-e-sulook karein — Nabi ﷺ ne farmaya tum mein behtareen woh hai jo apne ghar walon ke liye behtar ho. Agar ek se ziyada biwiyan hon to adal (barabari) farz hai. Gussa, maar-peet aur zabaan daraazi se bachein.",
+   "ar": "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ",
+   "ref": "Surah An-Nisa 4:4,19; Tirmidhi 3895"
+  },
+  {
+   "h": "💵 Mardana zimmedariyan: rizq aur Zakat",
+   "t": "Ghar ka kharch halal tareeqe se uthana mard ki zimmedari hai, aur yeh bhi sadqa hai. Jis ke paas nisab (saadey 7 tola sona ya saadey 52 tola chandi ki maliyat) par saal guzar jaye, us par 2.5% Zakat farz hai. Haj istita'at (maali aur jismani taqat) par zindagi mein ek baar farz hai. Wirasat ki taqseem shariat ke mutabiq karein, kisi ka haq na dabayein.",
+   "ar": "وَالَّذِينَ فِي أَمْوَالِهِمْ حَقٌّ مَعْلُومٌ",
+   "ref": "Surah Al-Ma'arij 70:24-25; Bukhari 1395, 55"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "masail-aurat",
+ "emoji": "👩",
+ "title": "Auraton ke Zaroori Masail",
+ "sub": "Taharat, pardah, ibadat aur huqooq",
+ "note": "Fiqhi tafseelat Hanafi fiqh ke mutabiq, aam taur par. Har zaati maamle (talaq, wirasat, peechida masail) ke liye apne mustanad mufti se zaroor rujoo karein — yeh app sirf buniyadi taleem ke liye hai.",
+ "items": [
+  {
+   "h": "💧 Taharat aur Ghusl (khawateen ke liye)",
+   "t": "Ghusl farz hota hai: haiz aur nifaas ke khatam par, aur mian-biwi ke milaap par. Ghusl ke 3 farz (Hanafi): kulli, naak mein paani, poore jism par paani — guthe hue baalon ki jad tak paani pahunchana zaroori hai (khula ho to poora bhigona). Nel-polish aur aisi cheez jo paani ko jild tak na pahunchne de, ghusl/wudu se pehle utaarna zaroori hai.",
+   "ar": "وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ ۖ قُلْ هُوَ أَذًى",
+   "ref": "Surah Al-Baqarah 2:222; Hanafi fiqh"
+  },
+  {
+   "h": "🩸 Haiz aur Nifaas ke ahkam",
+   "t": "Haiz (Hanafi: kam az kam 3 din, ziyada se ziyada 10 din) aur nifaas (ziyada se ziyada 40 din) ke dauran: namaz muaaf hai (baad mein qaza bhi nahin), roza muaaf hai lekin baad mein Ramazan ke roze qaza karne hote hain. Quran ki tilawat aur chhoona, masjid mein thaharna aur tawaf is dauran mana hai. Pak hone par ghusl kar ke namaz shuru karein. Peechida soorat (beqaidgi, istihaza) mein mufti se rujoo karein.",
+   "ref": "Hanafi fiqh; Bukhari 304, 321"
+  },
+  {
+   "h": "🧕 Pardah aur ghair-mehram",
+   "t": "Ghair-mehram ke saamne poora jism (jamhoor: chehre aur hatheliyon ke siwa) dhankna farz hai; zeenat ka izhaar aur khushbu laga kar ghair-mehram ke paas se guzarna mana hai. Mehram woh hain jin se nikah hamesha haram hai (baap, bhai, beta, chacha, mamu, sasur, damaad wagaira). Safar-e-shar'i (lambay safar) mein mehram ka saath afzal hai. Ghair-mehram se be-zaroorat gup-shup se bachein.",
+   "ar": "وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ",
+   "ref": "Surah An-Nur 24:31; Al-Ahzab 33:33,59"
+  },
+  {
+   "h": "🕌 Khawateen ki namaz aur ibadat",
+   "t": "Aurat ki namaz ke faraid wahi hain, farq sirf baaz hai'aton mein (sajde/ruku mein jism simet kar). Ghar mein namaz parhna un ke liye masjid se afzal hai. Jumu'ah aur ba-jamaat un par farz nahin (parh lein to jaiz). Haiz ke dinon mein zikr, durood, dua aur deeni ilm jari rakh sakti hain. Apne zevar par bhi (nisab ho to) Zakat farz hai.",
+   "ar": "وَأَقِمْنَ الصَّلَاةَ وَآتِينَ الزَّكَاةَ",
+   "ref": "Hanafi fiqh; Abu Dawud 567; Bukhari 1404"
+  },
+  {
+   "h": "💍 Nikah mein aurat ke huqooq",
+   "t": "Nikah aurat ki raza-mandi ke baghair nahin hota. Mahr uska haq hai jo usi ka maal hai (koi aur nahin le sakta). Nan-o-nafaqah (kharch, rehaish) shohar ke zimme hai. Husn-e-sulook uska haq hai. Wirasat mein uska muqarrara hissa hai jo koi nahin maar sakta. Agar zulm ho to shariat ne khula/faskh ke raaste rakhe hain — aise maamlat mustanad mufti/darul-ifta ke zariye hon.",
+   "ar": "وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ",
+   "ref": "Surah Al-Baqarah 2:228; An-Nisa 4:19; Bukhari 5136"
+  }
+ ]
+}

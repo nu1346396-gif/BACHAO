@@ -1,0 +1,39 @@
+{
+ "id": "masail-mard",
+ "emoji": "👨",
+ "title": "Essential Rulings for Men",
+ "sub": "Purity, prayer, marriage and duties",
+ "note": "Fiqh details generally follow the Hanafi school. For any personal matter (divorce, inheritance, complex issues) always consult a qualified mufti — this app is for basic education only.",
+ "items": [
+  {
+   "h": "💧 Purity and Ghusl (for men)",
+   "t": "Ghusl becomes obligatory after a wet dream or marital relations. The 3 obligatory acts of ghusl (Hanafi): rinsing the mouth, water in the nose, and pouring water over the entire body so no spot stays dry. In a state of janabah, prayer, touching the Quran, and staying in the masjid are not allowed.",
+   "ar": "إِنَّ اللّٰهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+   "ref": "Surah Al-Baqarah 2:222; Hanafi fiqh; Bukhari 248"
+  },
+  {
+   "h": "🧔 Beard and outward sunnahs",
+   "t": "The Prophet ﷺ ordered trimming the moustache and letting the beard grow; most scholars hold a fist-length beard to be wajib/emphasised sunnah. Natural sunnahs: circumcision, removing pubic and underarm hair, trimming nails — not left beyond 40 days.",
+   "ar": "أَحْفُوا الشَّوَارِبَ وَأَعْفُوا اللِّحَى",
+   "ref": "Sahih Bukhari 5892; Sahih Muslim 258, 497"
+  },
+  {
+   "h": "🕌 Congregation and leading prayer",
+   "t": "Friday prayer is obligatory on men and the five daily prayers in congregation are strongly emphasised — congregation is 27 times better than praying alone. Keep the rows straight. The man is the religious head of the home — teaching the family prayer and deen is his responsibility.",
+   "ar": "صَلَاةُ الْجَمَاعَةِ أَفْضَلُ مِنْ صَلَاةِ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً",
+   "ref": "Sahih Bukhari 645; Surah At-Tahrim 66:6"
+  },
+  {
+   "h": "💍 Marriage and the wife's rights",
+   "t": "The husband must pay the mahr and is responsible for the wife's food, clothing and housing (nafaqah) according to his means. Treat her with kindness — the Prophet ﷺ said the best of you is the best to his family. If a man has more than one wife, justice between them is obligatory.",
+   "ar": "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ",
+   "ref": "Surah An-Nisa 4:4,19; Tirmidhi 3895"
+  },
+  {
+   "h": "💵 A man's duties: provision and Zakat",
+   "t": "Providing for the household through halal means is the man's duty and is itself charity. Whoever has wealth reaching the nisab for one year owes 2.5% Zakat. Hajj is obligatory once in a lifetime for those able. Distribute inheritance according to the Shariah and never suppress anyone's right.",
+   "ar": "وَالَّذِينَ فِي أَمْوَالِهِمْ حَقٌّ مَعْلُومٌ",
+   "ref": "Surah Al-Ma'arij 70:24-25; Bukhari 1395, 55"
+  }
+ ]
+}

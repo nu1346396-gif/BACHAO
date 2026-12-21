@@ -1,0 +1,38 @@
+{
+ "id": "masail-aurat",
+ "emoji": "👩",
+ "title": "Essential Rulings for Women",
+ "sub": "Purity, hijab, worship and rights",
+ "note": "Fiqh details generally follow the Hanafi school. For any personal matter (divorce, inheritance, complex issues) always consult a qualified mufti — this app is for basic education only.",
+ "items": [
+  {
+   "h": "💧 Purity and Ghusl (for women)",
+   "t": "Ghusl becomes obligatory at the end of menses (haiz) and post-natal bleeding (nifas), and after marital relations. The 3 obligatory acts (Hanafi): rinse the mouth, water in the nose, water over the whole body — reaching the roots of braided hair. Remove nail polish or anything that stops water reaching the skin before ghusl/wudu.",
+   "ar": "وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ ۖ قُلْ هُوَ أَذًى",
+   "ref": "Surah Al-Baqarah 2:222; Hanafi fiqh"
+  },
+  {
+   "h": "🩸 Rulings of menses & post-natal bleeding",
+   "t": "During haiz (Hanafi: min 3, max 10 days) and nifas (max 40 days): prayer is waived (and not made up), fasting is waived but Ramadan fasts are made up later. Reciting/touching the Quran, staying in the masjid, and tawaf are not allowed. After purity, perform ghusl and resume prayer. For irregular cases (istihada) consult a mufti.",
+   "ref": "Hanafi fiqh; Bukhari 304, 321"
+  },
+  {
+   "h": "🧕 Hijab and non-mahram",
+   "t": "Before a non-mahram the whole body must be covered (majority: except the face and hands); displaying adornment or passing by wearing perfume is not allowed. Mahrams are those forever unlawful to marry (father, brother, son, uncle, father-in-law, etc.). Avoid needless chatting with non-mahrams.",
+   "ar": "وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ",
+   "ref": "Surah An-Nur 24:31; Al-Ahzab 33:33,59"
+  },
+  {
+   "h": "🕌 Women's prayer and worship",
+   "t": "A woman's obligatory acts of prayer are the same, differing only in some postures. Praying at home is better for her than the masjid. Friday and congregational prayer are not obligatory on her. During menses she may continue dhikr, salawat, dua and learning. Zakat is due on her gold/jewellery if it reaches the nisab.",
+   "ar": "وَأَقِمْنَ الصَّلَاةَ وَآتِينَ الزَّكَاةَ",
+   "ref": "Hanafi fiqh; Abu Dawud 567; Bukhari 1404"
+  },
+  {
+   "h": "💍 A woman's rights in marriage",
+   "t": "Marriage is not valid without the woman's consent. The mahr is her right and her property alone. Maintenance (housing, expenses) is the husband's duty. Kind treatment is her right. Her fixed share of inheritance cannot be taken. If wronged, the Shariah provides khula/annulment — such matters through a reliable darul-ifta.",
+   "ar": "وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ",
+   "ref": "Surah Al-Baqarah 2:228; An-Nisa 4:19; Bukhari 5136"
+  }
+ ]
+}

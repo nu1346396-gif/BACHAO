@@ -1,0 +1,44 @@
+{
+ "id": "halal-haram",
+ "emoji": "⚖️",
+ "title": "Halal and Haram",
+ "sub": "Simple guidance for every part of life",
+ "note": "Fiqh details generally follow the Hanafi school. For any personal matter (divorce, inheritance, complex issues) always consult a qualified mufti — this app is for basic education only.",
+ "items": [
+  {
+   "h": "🍖 Food & drink: halal and haram",
+   "t": "In principle every pure thing is halal. Haram: pork, carrion, flowing blood, animals slaughtered without Allah's name or for idols, and every intoxicant. Meat must be slaughtered the halal way. When in doubt, leave it, as the Prophet ﷺ instructed.",
+   "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ",
+   "ref": "Surah Al-Baqarah 2:172-173, Al-Ma'idah 5:3; Bukhari 52"
+  },
+  {
+   "h": "💰 Earning: halal and haram income",
+   "t": "Allah made trade lawful and interest (riba) forbidden. Haram income: interest, bribery, cheating, theft, gambling, dealing in haram goods, usurping rights. Haram wealth blocks the acceptance of worship and dua. Earning halal is itself worship.",
+   "ar": "وَأَحَلَّ اللّٰهُ الْبَيْعَ وَحَرَّمَ الرِّبَا",
+   "ref": "Surah Al-Baqarah 2:275; Sahih Muslim 1015"
+  },
+  {
+   "h": "👕 Clothing & adornment",
+   "t": "Covering the awrah is obligatory. Silk and gold are forbidden for men but permitted for women. Dragging a garment out of pride is prohibited. Avoid imitating the immodest or religious dress of others. Clean, dignified clothing is encouraged.",
+   "ar": "يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِنْدَ كُلِّ مَسْجِدٍ",
+   "ref": "Surah Al-A'raf 7:31; Bukhari 5831, 5783"
+  },
+  {
+   "h": "👁️ Gaze, non-mahram & modesty",
+   "t": "Both men and women are commanded to lower their gaze. Needless seclusion (khalwah) with a non-mahram is forbidden, for the third present is Shaytan. Modesty is part of faith. The same applies online — guard the gaze and the heart.",
+   "ar": "قُلْ لِلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ",
+   "ref": "Surah An-Nur 24:30-31; Tirmidhi 1171; Bukhari 24"
+  },
+  {
+   "h": "🎵 Entertainment: what is allowed?",
+   "t": "Much recreation is permitted: lawful sport, swimming, archery, horse-riding, travel, nature, good books, hamd and naat. The majority of scholars regard instrumental music and immodest content as impermissible. Avoid what wastes time and causes heedlessness.",
+   "ref": "Sunan an-Nasa'i 3578; general fiqh"
+  },
+  {
+   "h": "⚠️ The principle for doubtful matters",
+   "t": "The Prophet ﷺ said: the halal is clear and the haram is clear, and between them are doubtful matters. Whoever avoids the doubtful safeguards his religion and honour. When in doubt, take the cautious path and ask a scholar — this is taqwa.",
+   "ar": "الْحَلَالُ بَيِّنٌ وَالْحَرَامُ بَيِّنٌ",
+   "ref": "Sahih Bukhari 52; Sahih Muslim 1599"
+  }
+ ]
+}

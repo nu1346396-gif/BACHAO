@@ -1,0 +1,44 @@
+{
+ "id": "halal-haram",
+ "emoji": "⚖️",
+ "title": "Halal aur Haram",
+ "sub": "Zindagi ke har pehlu mein aasan rehnumai",
+ "note": "Fiqhi tafseelat Hanafi fiqh ke mutabiq, aam taur par. Har zaati maamle (talaq, wirasat, peechida masail) ke liye apne mustanad mufti se zaroor rujoo karein — yeh app sirf buniyadi taleem ke liye hai.",
+ "items": [
+  {
+   "h": "🍖 Khana-peena: halal aur haram",
+   "t": "Asal mein har paak cheez halal hai. Haram hai: khinzeer (soor), murdaar, behta hua khoon, woh jaanwar jo Allah ke naam ke baghair ya but ke naam par zibah ho, aur har nasha-aawar (sharab, drugs). Gosht halal tareeqe se (Bismillah keh kar, rag kaat kar) zibah shuda ho. Shak ho to chhor dein — Nabi ﷺ ne mashkook cheez chhorne ka hukm diya.",
+   "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ",
+   "ref": "Surah Al-Baqarah 2:172-173, Al-Ma'idah 5:3; Bukhari 52"
+  },
+  {
+   "h": "💰 Kamai: halal rizq aur haram",
+   "t": "Allah ne khareed-o-farokht halal aur sood (byaj) haram kiya hai. Haram kamai: sood, rishwat, dhoka/milawat, chori, juaa, haram cheezon ka karobar, aur kisi ka haq maarna. Haram maal se ki gayi ibadat aur dua qubool mein rukawat banti hai. Halal kamana ibadat hai — mehnat, diyanat aur sachhai ke saath rizq talash karein.",
+   "ar": "وَأَحَلَّ اللّٰهُ الْبَيْعَ وَحَرَّمَ الرِّبَا",
+   "ref": "Surah Al-Baqarah 2:275; Sahih Muslim 1015"
+  },
+  {
+   "h": "👕 Libaas aur zeenat",
+   "t": "Satr dhankna farz hai (mard: naaf se ghutne tak kam az kam; aurat: chehre aur hatheliyon ke siwa poora jism ghair-mehram se). Mardon par reshm (silk) aur sona pehanna haram hai, auraton ke liye jaiz. Takabbur se kapda zameen par ghaseetna mana hai. Doosri qaumon ki mazhabi/behaya mushabehat se bachein. Saaf-suthra aur ba-waqar libaas pasandeeda hai.",
+   "ar": "يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِنْدَ كُلِّ مَسْجِدٍ",
+   "ref": "Surah Al-A'raf 7:31; Bukhari 5831, 5783"
+  },
+  {
+   "h": "👁️ Nazar, ghair-mehram aur haya",
+   "t": "Mard aur aurat dono ko nigah neechi rakhne ka hukm hai. Ghair-mehram se be-zaroorat tanhai (khalwat) aur be-parda mel-jol haram hai, kyunki teesra shaitan hota hai. Haya imaan ka hissa hai. Internet aur mobile par bhi yehi hukm hai — isi liye nazar aur dil ki hifazat ke liye parde aur Shield ko apnayein.",
+   "ar": "قُلْ لِلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ",
+   "ref": "Surah An-Nur 24:30-31; Tirmidhi 1171; Bukhari 24"
+  },
+  {
+   "h": "🎵 Tafreeh: kya jaiz hai?",
+   "t": "Jaiz tafreeh bohat hai: halal khel-kood, tairaki, teerandazi, ghudsawari, sehatmand muqabley, safar, fitrat ka nazara, achhi kitabein, hamd-o-naat. Ulama ki aksariyat gaane-bajane wale music aur fahash/behaya content ko na-jaiz kehti hai. Waqt barbaad karne wali aur gaflat mein daalne wali cheezon se bachein. Niyyat saaf ho to mubah tafreeh bhi sawab ban jati hai.",
+   "ref": "Sunan an-Nasa'i 3578; general fiqh"
+  },
+  {
+   "h": "⚠️ Shak door karne ka usool",
+   "t": "Nabi ﷺ ne farmaya: halal wazeh hai aur haram wazeh hai, aur in ke darmiyan kuch mushtaba (shak wali) cheezein hain. Jo mushtaba cheezon se bacha, us ne apne deen aur izzat ko bacha liya. Jab kisi cheez ke halal/haram mein shak ho to ehtiyat ka pehlu ikhtiyar karein aur mustanad aalim se poochein — yehi taqwa hai.",
+   "ar": "الْحَلَالُ بَيِّنٌ وَالْحَرَامُ بَيِّنٌ",
+   "ref": "Sahih Bukhari 52; Sahih Muslim 1599"
+  }
+ ]
+}

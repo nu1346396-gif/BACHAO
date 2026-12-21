@@ -1,0 +1,68 @@
+{
+ "id": "islami-zindagi",
+ "emoji": "🌙",
+ "title": "Islami Zindagi — Sunnat ka Din",
+ "sub": "Subah se raat tak Nabi ﷺ ka tareeqa",
+ "note": "Yeh Quran aur sahih ahadees se aam rehnumai hai. Fiqhi tafseelat Hanafi fiqh ke mutabiq hain; apni khaas soorat-e-haal ke liye mustanad aalim/mufti se rujoo karein.",
+ "items": [
+  {
+   "h": "☀️ Aankh khulte hi",
+   "t": "Neend se uthte hi yeh dua parhein: 'Alhamdulillahil-lazi ahyana ba'da ma amatana wa ilaihin-nushoor.' Phir chehre se neend ke asraat door karein, miswak karein aur Surah Aal-e-Imran ki aakhri ayaat (190-200) par ghaur karein. Nabi ﷺ uth kar yeh amal karte.",
+   "ar": "الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+   "ref": "Sahih Bukhari 6312, 183"
+  },
+  {
+   "h": "🚻 Baitul-khala (washroom) ke adab",
+   "t": "Dakhil hone se pehle yeh dua parhein aur ulta (baayan) qadam pehle rakhein. Qibla ki taraf munh ya peeth na karein. Istinja (paani/dhela se safai) achhi tarah karein — Nabi ﷺ ne farmaya azaab-e-qabr ki ek bari wajah pishaab ke chheenton se na bachna hai. Nikalte waqt 'Ghufranaka' parhein.",
+   "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+   "ref": "Sahih Bukhari 142, 216; Tirmidhi 7"
+  },
+  {
+   "h": "💧 Wudu — har namaz ka noor",
+   "t": "Bismillah se shuru karein. Faraid 4 hain: (1) poora chehra dhona, (2) dono haath kuhniyon samet, (3) sar ka masah, (4) dono paon takhnon samet. Sunnat: miswak, teen teen baar, tarteeb. Wudu ke baad Shahadat parhne wale ke liye Jannat ke aathon darwaze khul jate hain. Wudu ke saath rehna (ba-wudu) barkat hai.",
+   "ar": "أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+   "ref": "Sahih Muslim 234; Hanafi fiqh"
+  },
+  {
+   "h": "🕌 Fajr — din ki sab se bari kamyabi",
+   "t": "Fajr ba-jamaat parhne wala Allah ki zimmedari mein aa jata hai. Munafiq ke liye Isha aur Fajr sab se bhaari hain — inhein jamaat se parhein. Fajr ki 2 sunnatein duniya-o-maafiha se behtar hain. Fajr ke baad ishraq tak masjid/jaa-namaz par zikr karne wale ko ek mukammal Hajj-o-Umrah ka sawab milta hai.",
+   "ar": "حَيَّ عَلَى الْفَلَاحِ",
+   "ref": "Sahih Muslim 657; Tirmidhi 586; Bukhari 1163"
+  },
+  {
+   "h": "🌅 Subah ke azkar aur rizq ki talash",
+   "t": "Subah Ayat-ul-Kursi, teen Quls, aur 'Bismillahil-lazi la yadurru...' teen baar parhein — din bhar har nuqsan se hifazat. Phir halal rizq ki talash mein niklein: Nabi ﷺ ne farmaya halal kamana har musalman par farz ke baad ek farz hai. Kaam mein diyanat, sachhai aur mehnat ko sunnat samjhein.",
+   "ar": "بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+   "ref": "Abu Dawud 5088; Tirmidhi 3388; Bayhaqi"
+  },
+  {
+   "h": "🍽️ Khane ke adab",
+   "t": "Bismillah se shuru karein, daayein haath se khayein, apne saamne se khayein. Shuru mein Bismillah bhool jayein to 'Bismillahi awwalahu wa aakhirahu' keh lein. Khatm par 'Alhamdulillah' — Allah bande se raazi hota hai. Nabi ﷺ kabhi khane mein aib nahin nikalte the; pasand aata to khate, warna chhor dete. Ziyada khane se bachein — pet ka teesra hissa khana, teesra paani, teesra saans ke liye.",
+   "ar": "بِسْمِ اللّٰهِ وَعَلَى بَرَكَةِ اللّٰهِ",
+   "ref": "Sahih Bukhari 5376; Tirmidhi 2380"
+  },
+  {
+   "h": "🤝 Logon ke saath muamalat",
+   "t": "Sachcha musalman woh hai jis ki zubaan aur haath se doosre mehfooz rahein. Salam phailayein, waada poora karein, amanat lautayein, naap-tol poora karein, jhoot aur gheebat se bachein. Muskura kar milna sadqa hai. Kisi ka dil na dukhayein — Nabi ﷺ ne gussa na karne ki baar baar naseehat ki.",
+   "ar": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
+   "ref": "Sahih Bukhari 10, 6116; Tirmidhi 1956"
+  },
+  {
+   "h": "👨‍👩‍👧 Ghar waapsi aur walidain ka haq",
+   "t": "Ghar dakhil hote waqt salam karein — ghar walon par barkat aur shaitan ke liye rukawat. Maa-baap ke saath narmi se pesh aayein, unhein 'uff' tak na kahein, un ke liye dua karein: 'Rabbir hamhuma kama rabbayani sagheera.' Biwi-bachon ke saath waqt guzarna, un se narmi karna sunnat aur sadqa hai.",
+   "ar": "وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا",
+   "ref": "Surah Al-Isra 17:23-24; Sahih Muslim 2018"
+  },
+  {
+   "h": "🌙 Sone se pehle ka amal",
+   "t": "Ba-wudu sone ki koshish karein. Bistar jhaad lein, Ayat-ul-Kursi parhein (subah tak hifazat), teen Quls par phoonk kar jism par pherein, Surah Al-Mulk parhein (azaab-e-qabr se hifazat). Din bhar ke gunahon par tauba karein (muhasaba) aur sab ko maaf kar ke soyein. Daayein karwat, haath gaal ke neeche rakh kar: 'Bismika Allahumma amootu wa ahya.'",
+   "ar": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+   "ref": "Sahih Bukhari 247, 5010; Tirmidhi 2892"
+  },
+  {
+   "h": "📅 Hafte aur zindagi ke aham amal",
+   "t": "Juma: ghusl, achhe kapde, jaldi masjid, Surah Al-Kahf, kasrat se durood. Rozana: Quran ka kuch hissa, maa-baap/rishtedaron se rabta (sila-rehmi umar aur rizq barhati hai), thoda sadqa. Saal mein: Ramazan ke roze, Zakat, aur istita'at ho to Hajj. Har waqt tauba ka darwaza khula hai — girne par mayoos na hon, foran lautein.",
+   "ref": "Sahih Muslim 857; Bukhari 5985; Tirmidhi 3540"
+  }
+ ]
+}
