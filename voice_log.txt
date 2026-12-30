@@ -1,0 +1,8 @@
+--------- beginning of main
+12-30 12:09:53.999  2753  2753 I BachaoAlarm: fired android.intent.action.BOOT_COMPLETED
+12-30 12:10:25.269  2753  2753 I BachaoAlarm: fired com.noorullah.bachao.TEST_PRAYER
+12-30 12:10:25.426  2753  2753 I BachaoAlarm: voice playing tone_noor
+12-30 12:10:28.619  2753  2753 I BachaoAlarm: voice playing v_at_asr
+12-30 12:10:48.717  2753  2753 I BachaoAlarm: fired com.noorullah.bachao.INTERVAL
+12-30 12:10:48.845  2753  2753 I BachaoAlarm: voice playing tone_noor
+12-30 12:10:52.126  2753  2753 I BachaoAlarm: voice playing v_remind_15

@@ -1,0 +1,4 @@
+12-30 12:15:48.791   518   552 I ActivityManager: Start proc 6313:com.siraaj.app/u0a192 for broadcast {com.siraaj.app/com.noorullah.bachao.AlarmReceiver}
+12-30 12:15:48.878  6313  6313 I BachaoAlarm: fired com.noorullah.bachao.INTERVAL
+12-30 12:15:48.929  6313  6313 I BachaoAlarm: voice playing tone_noor
+12-30 12:15:51.639  6313  6313 I BachaoAlarm: voice playing v_remind_1
