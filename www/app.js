@@ -219,6 +219,7 @@ function showSOS(step='start'){
     move: `${dots('move')}<h2>Jagah badal dijiye 🚶</h2>
       <p>${T('✔️ Phone neeche rakhiye ya band kar dijiye<br>✔️ Kamre se bahar niklein, logon ke beech jayen<br>✔️ <b>Wuzu</b> kijiye — thanda paani chehre par<br>✔️ 2 rakat nafl padhiye')}</p>
       <div class="timer" id="sosTime">10:00</div><p>Timer khatam hone tak in mein se koi kaam kijiye.</p>
+      ${(S.partner && S.partner.phone)?`<button class="chip sos-partner" data-go="callpartner">🆘 ${T('Apne saathi ko bulao — "mujhe roko"')}</button><br>`:''}
       ${st?`<button class="chip" data-story="${st.id}">📖 Tab tak ek waqia sunein</button><br>`:''}
       <button class="btn" data-go="remind">Aage ›</button>`,
     remind: `${dots('remind')}<h2>Yaad rakhiye ✨</h2><p class="arabic">${m.ar}</p><p>${m.ur}</p><p style="opacity:.7">— ${m.ref}</p>
@@ -235,7 +236,9 @@ function showSOS(step='start'){
       <button class="btn" data-go="close">InshaAllah, naye sire se 💪</button>`
   };
   box.innerHTML = steps[step];
-  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ vib(15); const g=b.dataset.go; g==='close'?closeSOS():(g==='won'?logWin():showSOS(g)); });
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ vib(15); const g=b.dataset.go;
+    if(g==='callpartner'){ const ph=(S.partner||{}).phone; if(ph && typeof instantHelpMsg==='function'){ window.open(`https://wa.me/${ph}?text=${encodeURIComponent(instantHelpMsg())}`, '_blank'); toast(T('Saathi ko paigham ja raha hai — ab uska intezar karo, gunah mat karo 🤲')); } return; }
+    g==='close'?closeSOS():(g==='won'?logWin():showSOS(g)); });
   box.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>{ if(S.log[0]) S.log[0].feel=b.dataset.feel; save(); closeSOS(); toast('Jazak Allah! Aap mazboot hain 💪'); });
   box.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{ closeSOS(); openStory(STORIES.findIndex(s=>s.id==b.dataset.story), true); });
   if(step==='breath'){ runTimer(60); const c=$('#breathCircle'); let inn=false; const f=()=>{inn=!inn; c.classList.toggle('in',inn); c.textContent=inn?'Saans andar':'Saans bahar'; vib(inn?30:0);}; f(); breathTimer=setInterval(f,4000); }

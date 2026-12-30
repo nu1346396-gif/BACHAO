@@ -638,10 +638,14 @@ function weekReport(){
   let good=0, tot=0; for(let i=0;i<7;i++){ const d=addDays(new Date(),-i); const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); const x=(S.daily||{})[k]; if(x){ const v=Object.values(x).filter(Boolean).length; good+=v; } tot+=CHECKS.length; }
   return `🪔 Siraaj — ${T('Hafta-war report')}\n${new Date().toLocaleDateString('en-GB')}\n\n🔥 ${T('Saaf streak')}: ${days} ${T('din')}\n🕌 ${T('Is hafte namazein (app mein "Padh li")')}: ${prayed}/35\n✅ ${T('Nekiyon ki checklist')}: ${good}/${tot}\n🏅 ${T('Sab se lambi streak')}: ${Math.max(S.best||0, days)} ${T('din')}\n\n${T('Meri istiqamat ke liye dua karein 🤲')}`;
 }
+function instantHelpMsg(){
+  return `🆘 ${T('Assalamu alaikum bhai')}\n\n${T('Is waqt mujhe nafs gunah ki taraf bula raha hai. Mujhe roko aur mere liye dua karo — bas yaad dila do ke Allah dekh raha hai. Main is waqt aap ki madad chahta hoon.')}\n\n🤲 ${T('Siraaj se bheja gaya')}`;
+}
 function openPartner(){
   const P = S.partner || {};
   FX.open(T('🤝 Hisaab ka saathi'), `
-    <div class="card"><p class="small">${T('Kisi bharose wale dost, bhai ya ustad ko apna "saathi" banayein. Har hafte apni report bhejein — kisi ke saamne jawabdehi istiqamat deti hai.')}</p>
+    ${(S.partner && S.partner.phone) ? `<div class="card help-now"><h3>🆘 ${T('Abhi khwahish aa rahi hai?')}</h3><p class="small">${T('Ek tap — aap ka saathi foran jaan jayega aur aap ko rokega. Isi lamhe ki madad sab se zyada kaam aati hai.')}</p><button class="btn danger wide" id="ptHelp">🆘 ${T('Saathi ko foran paigham: "mujhe roko"')}</button></div>` : ''}
+    <div class="card"><p class="small">${T('Kisi bharose wale dost, bhai ya ustad ko apna "saathi" banayein. Har hafte apni report bhejein — kisi ke saamne jawabdehi istiqamat deti hai. Jab kisi ko pata ho, to insaan ruk jata hai.')}</p>
       <label class="lbl">${T('Saathi ka naam')}</label><input id="ptName" value="${esc(P.name||'')}"/>
       <label class="lbl">${T('WhatsApp number (country code ke saath, jaise 923001234567)')}</label><input id="ptPhone" inputmode="tel" value="${esc(P.phone||'')}"/>
       <label class="switch"><input type="checkbox" id="ptRemind" ${P.remind!==false?'checked':''}/><span class="sl"></span><span>${T('Har Jumma ko report bhejne ki yaad dilayein')}</span></label>
@@ -652,6 +656,8 @@ function openPartner(){
     b.querySelector('#ptSave').onclick = () => { store(); toast(T('Mehfooz ho gaya ✅')); };
     b.querySelector('#ptSend').onclick = () => { store(); const ph=S.partner.phone; const url=`https://wa.me/${ph}?text=${encodeURIComponent(weekReport())}`; S.partner.lastSent=Date.now(); save(); window.open(url, '_blank'); };
     b.querySelector('#ptShare').onclick = () => shareText(weekReport());
+    const hb = b.querySelector('#ptHelp');
+    if(hb) hb.onclick = () => { const ph=(S.partner||{}).phone; if(!ph){ toast(T('Pehle saathi ka number save karein')); return; } if(typeof vib==='function') vib([40,30,40]); const url=`https://wa.me/${ph}?text=${encodeURIComponent(instantHelpMsg())}`; window.open(url, '_blank'); };
   });
 }
 function partnerNudge(){

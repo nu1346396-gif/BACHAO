@@ -798,3 +798,9 @@ body.pal-ocean .aurora i:nth-child(1){background:radial-gradient(circle,rgba(6,1
 .sleep-row{margin-top:14px}
 .sleep-row .sleep-h{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .sleep-row .sleep-left{font-weight:400;color:var(--gold2);font-size:.82rem}
+
+/* ===== Hisaab ka saathi: foran madad ===== */
+.help-now{border:1px solid rgba(232,93,74,.5);background:linear-gradient(135deg,rgba(232,93,74,.18),rgba(0,0,0,.05))}
+.btn.danger{background:linear-gradient(135deg,#e85d4a,#c0392b);color:#fff}
+.btn.danger::after{display:none}
+.sos-partner{background:rgba(232,93,74,.25)!important;border:1px solid rgba(232,93,74,.6)!important;color:#fff!important;font-weight:700}
